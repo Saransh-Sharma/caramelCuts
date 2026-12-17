@@ -9,7 +9,8 @@
     "render": "node tools/render.mjs",
     "posters": "node tools/proof.mjs --posters",
     "proof": "node tools/proof.mjs",
-    "verify": "node tools/verify.mjs"
+    "verify": "node tools/verify.mjs",
+    "cues": "node tools/cues.mjs"
   },
   "engines": {
     "node": ">=22.19.0"

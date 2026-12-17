@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Still Talking · Caramel Cuts · Bits &amp; Breath</title>
+    <link rel="icon" href="../Brand/Marks/symbol.svg" />
+    <style>
+      @font-face {
+        font-family: Geist;
+        src: url(../Brand/Fonts/Geist-variable.ttf);
+      }
+      @font-face {
+        font-family: Instrument;
+        src: url(../Brand/Fonts/InstrumentSerif-Regular.ttf);
+      }
+      @font-face {
+        font-family: Instrument;
+        font-style: italic;
+        src: url(../Brand/Fonts/InstrumentSerif-Italic.ttf);
+      }
+      @font-face {
+        font-family: Mono;
+        src: url(../Brand/Fonts/GeistMono-variable.ttf);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: light;
+        --ink: #281810;
+        --page: #fcf6e9;
+        --rule: #d9cebc;
+        --leaf: #174c3c;
+        --rust: #a04113;
+      }
+      body {
+        margin: 0 auto;
+        padding: 0 4%;
+        max-width: 1620px;
+        background: var(--page);
+        color: var(--ink);
+        font:
+          16px/1.5 Geist,
+          system-ui,
+          sans-serif;
+      }
+      header,
+      footer,
+      .row,
+      nav,
+      section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      header,
+      footer {
+        border-bottom: 1px solid var(--rule);
+        padding: 24px 0;
+      }
+      header img {
+        width: 192px;
+        max-width: 40%;
+      }
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        text-underline-offset: 0.24em;
+        cursor: pointer;
+      }
+      button {
+        border: none;
+        background: transparent;
+        padding: 0;
+      }
+      :focus-visible {
+        outline: 3px solid #ce520c;
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      nav {
+        gap: 24px;
+      }
+      nav button {
+        border-bottom: 2px solid transparent;
+        padding: 8px 0;
+      }
+      nav button[aria-pressed="true"] {
+        border-color: var(--rust);
+        color: var(--rust);
+        font-weight: 620;
+      }
+      h1 {
+        font:
+          normal clamp(54px, 6vw, 105px) / 1 Instrument,
+          serif;
+        letter-spacing: -0.035em;
+        margin: 0;
+      }
+      em {
+        color: var(--rust);
+      }
+      section {
+        padding: 28px 0;
+      }
+      .group {
+        display: flex;
+        gap: 4px;
+        border-radius: 90px;
+        border: 1px solid var(--rule);
+        padding: 4px;
+      }
+      .group button {
+        padding: 9px 18px;
+        border-radius: 90px;
+        white-space: nowrap;
+      }
+      .group button[aria-pressed="true"] {
+        background: var(--leaf);
+        color: var(--page);
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 2.5fr) minmax(310px, 1fr);
+        gap: 3%;
+      }
+      .screen {
+        background: #160d09;
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+      }
+      video,
+      .screen img {
+        object-fit: contain;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      video {
+        background: #120b07;
+      }
+      audio {
+        display: block;
+        border-radius: 30px;
+        width: 92%;
+        position: absolute;
+        bottom: 6%;
+        left: 4%;
+        color-scheme: dark;
+      }
+      body.tall .screen {
+        aspect-ratio: 9/16;
+        max-height: 74vh;
+        margin: auto;
+        width: min(100%, 41.625vh);
+      }
+      .row {
+        flex-wrap: wrap;
+        font-size: 14px;
+        padding: 16px 0;
+        color: var(--leaf);
+      }
+      .row a {
+        white-space: nowrap;
+      }
+      aside {
+        min-width: 0;
+      }
+      h2 {
+        font:
+          normal 32px/1 Instrument,
+          serif;
+        margin: 0 0 16px 0;
+      }
+      #lines {
+        overflow-y: auto;
+        max-height: min(65vh, 32vw);
+        min-height: 255px;
+        overscroll-behavior: contain;
+        border-top: 1px solid var(--rule);
+      }
+      .take {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        text-align: left;
+        gap: 5px 13px;
+        width: 100%;
+        padding: 14px 8px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      .take:hover {
+        background: #f7ead6;
+      }
+      .take[aria-current="true"] {
+        background: #f7e7cf;
+        box-shadow: inset 3px 0 var(--rust);
+      }
+      .take[data-actor="Breath"][aria-current="true"] {
+        background: #e1ebdd;
+        box-shadow: inset 3px 0 var(--leaf);
+      }
+      .take time {
+        font:
+          13px/1.65 Mono,
+          monospace;
+        color: #695242;
+        grid-row: span 2;
+        text-align: center;
+      }
+      .take b {
+        font-weight: 650;
+        font-size: 14px;
+        color: var(--rust);
+      }
+      .take[data-actor="Breath"] b {
+        color: var(--leaf);
+      }
+      aside p {
+        font-size: 14px;
+        color: #6c5647;
+        margin-top: 12px;
+      }
+      footer {
+        border-top: 1px solid var(--rule);
+        border-bottom: 0;
+        font-size: 14px;
+        margin-top: 16px;
+        align-items: baseline;
+        flex-wrap: wrap;
+      }
+      footer p {
+        margin: 0;
+        max-width: 62ch;
+      }
+      @media (max-width: 860px) {
+        body {
+          padding: 0 5%;
+        }
+        header,
+        section {
+          padding: 17px 0;
+        }
+        nav {
+          gap: 15px;
+        }
+        header,
+        nav {
+          font-size: 14px;
+        }
+        section {
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        main {
+          display: block;
+        }
+        h2 {
+          margin-top: 15px;
+        }
+        #lines {
+          max-height: 48vh;
+        }
+        .take {
+          grid-template-columns: 52px 1fr;
+        }
+        .group button {
+          font-size: 14px;
+          padding: 9px 15px;
+        }
+        .row {
+          gap: 12px;
+        }
+        footer {
+          gap: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="../Brand/Marks/primary.svg" alt="Bits &amp; Breath" />
+      <nav aria-label="Choose a film">
+        <button data-cut="launch" aria-pressed="true">Launch · 55s</button
+        ><button data-cut="teaser" aria-pressed="false">Teaser · 15s</button>
+      </nav>
+    </header>
+    <section aria-label="Playback format">
+      <h1>Still <em>talking.</em></h1>
+      <div class="group" role="group" aria-label="Choose a version">
+        <button data-mode="wide" aria-pressed="true">Wide</button>
+        <button data-mode="tall" aria-pressed="false">Vertical</button>
+        <button data-mode="dialogue" aria-pressed="false">Voices only</button>
+      </div>
+    </section>
+    <main>
+      <div>
+        <div class="screen">
+          <video
+            aria-label="Film with on-screen dialogue"
+            playsinline
+            controls
+            preload="metadata"
+          ></video>
+          <img id="still" alt="" hidden />
+          <audio
+            aria-label="Dialogue without music or effects"
+            controls
+            hidden
+            preload="metadata"
+          ></audio>
+        </div>
+        <div class="row">
+          <a id="save" download>Save MP4</a>
+          <a id="subs" download>Captions</a>
+          <a id="source" download>Original mix</a>
+        </div>
+      </div>
+      <aside>
+        <h2>Jump to a line</h2>
+        <div id="lines" aria-label="Dialogue"></div>
+        <p>
+          Switch to <strong>Voices only</strong> to hear the same takes and
+          pauses without music or effects.
+        </p>
+      </aside>
+    </main>
+    <footer>
+      <p>
+        Bit and Breath use the two voices in
+        <a href="../Reports/Models/Balanced-4D.md">Caramel Cuts Core 4D</a>. All
+        27 lines were generated locally on a Mac with
+        <a href="https://cloudy.so/caramel">Caramel-2 by Cloudy</a>.
+      </p>
+      <a href="voices/takes.json">Recording settings</a>
+    </footer>
+    <script src="player/cues.js"></script>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const video = $("video"),
+        audio = $("audio"),
+        box = $("#lines");
+      let cut = "launch",
+        mode = "wide",
+        media = video,
+        last = -1;
+      function highlight() {
+        const i = cuts[cut].findIndex(
+          ({ start, end }) =>
+            start <= media.currentTime && end + 0.08 > media.currentTime,
+        );
+        if (last === i) return;
+        box.children[last]?.removeAttribute("aria-current");
+        last = i;
+        const row = box.children[i];
+        if (!row) return;
+        row.setAttribute("aria-current", "true");
+        const a = row.getBoundingClientRect(),
+          b = box.getBoundingClientRect();
+        if (a.top < b.top || a.bottom > b.bottom)
+          box.scrollTop += a.top - b.top - 15;
+      }
+      function choose(next, format) {
+        const rewind = next !== cut,
+          offset = rewind ? 0 : media.currentTime,
+          playing = !media.paused;
+        media.pause();
+        cut = next;
+        mode = format;
+        const dry = mode === "dialogue",
+          name = cut + "-" + (dry ? "wide" : mode);
+        media = dry ? audio : video;
+        document.body.classList.toggle("tall", mode === "tall");
+        $("h1").innerHTML =
+          cut === "launch"
+            ? "Still <em>talking.</em>"
+            : "One tiny <em>suggestion.</em>";
+        document.title =
+          $("h1").textContent + " · Caramel Cuts · Bits & Breath";
+        document
+          .querySelectorAll("[data-cut],[data-mode]")
+          .forEach((b) =>
+            b.setAttribute(
+              "aria-pressed",
+              String(b.dataset.cut === cut || b.dataset.mode === mode),
+            ),
+          );
+        video.hidden = dry;
+        audio.hidden = !dry;
+        $("#still").hidden = !dry;
+        video.poster = $("#still").src = "posters/" + name + ".jpg";
+        media.src = dry
+          ? "sound/" + cut + "-dialogue.flac"
+          : "release/" + name + ".mp4";
+        $("#save").href = media.src;
+        $("#save").textContent = dry
+          ? "Save dialogue · FLAC"
+          : "Save film · MP4";
+        $("#subs").href = "sound/" + cut + ".srt";
+        $("#source").href = "sound/" + cut + ".flac";
+        $("#source").textContent = "Full mix · FLAC";
+        box.replaceChildren();
+        box.scrollTop = 0;
+        last = -1;
+        for (const l of cuts[cut]) {
+          const row = document.createElement("button");
+          row.className = "take";
+          row.dataset.actor = l.speaker;
+          row.innerHTML = "<time></time><b></b><span></span>";
+          row.children[0].textContent =
+            "0:" + String(Math.floor(l.start)).padStart(2, "0");
+          row.children[1].textContent = l.speaker;
+          row.children[2].textContent = l.text;
+          row.onclick = () => {
+            media.currentTime = l.start;
+            media.play().catch(() => {});
+          };
+          box.append(row);
+        }
+        media.currentTime = offset;
+        if (playing) media.play().catch(() => {});
+        highlight();
+      }
+      for (const player of [video, audio])
+        player.addEventListener("timeupdate", () => {
+          if (player === media) highlight();
+        });
+      document.querySelectorAll("[data-cut]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            if (cut !== b.dataset.cut) choose(b.dataset.cut, mode);
+          }),
+      );
+      document.querySelectorAll("[data-mode]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            if (mode !== b.dataset.mode) choose(cut, b.dataset.mode);
+          }),
+      );
+      choose(cut, mode);
+    </script>
+  </body>
+</html>

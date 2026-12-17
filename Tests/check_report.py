@@ -26,6 +26,18 @@ def dashboard(root):
     assert all(p['coverage']['complete'] and p['all']['n'] == 4 for p in data['runs']['pilot'].values())
     with (reports/'native.csv').open() as f:
         assert len(list(csv.DictReader(f))) == 19
+    # A concurrent study may have advanced since the publication snapshot.
+    # Never deliver its newer CSV alongside a frozen dashboard.
+    expected = {(split, model, group): values
+                for split, models_by_id in data['runs'].items()
+                for model, results in models_by_id.items()
+                for group, values in results.items() if group != 'coverage'}
+    with (reports/'comparison.csv').open() as f:
+        for row in csv.DictReader(f):
+            key = row['split'], row['model'], row['group']
+            for metric,value in expected.pop(key).items():
+                assert row[metric] == ('' if value is None else str(value)), (key,metric)
+    assert not expected, 'Incomplete measurement export'
     for suffix in ('stream', 'default'):
         assert (reports/'Audio'/('Original-'+suffix+'.wav')).read_bytes().startswith(b'RIFF')
     seen = {}
@@ -158,9 +170,10 @@ def browser(chrome, page, checks, width):
 <script>
 (async()=>{
  const check=(ok,why)=>{if(!ok)throw Error(why)};
- const end=msg=>{document.head.replaceChildren();document.body.replaceChildren(msg)};
+ const end=msg=>{parent.postMessage(msg,'*')};
  try{
   await document.fonts.ready;
+  check(innerWidth===Number(window.name),'unexpected viewport '+innerWidth);
   check(document.documentElement.scrollWidth<=innerWidth,'horizontal overflow');
   check(named('Balanced-4D','wrong').evidence==='Unverified','hash mismatch');
   chooseTheme('dark');check(document.documentElement.dataset.theme==='dark','theme');
@@ -169,6 +182,13 @@ def browser(chrome, page, checks, width):
     sound.addEventListener('loadedmetadata',ok);sound.addEventListener('error',()=>fail(Error('decode')));
   })));
   check(audioPlayers.every(p=>p.sound.duration>0),'no audio');
+  const buttons=document.querySelectorAll('.play-control');
+  await buttons[0].onclick();
+  check(!audioPlayers[0].sound.paused,'first play');
+  await buttons[1].onclick();
+  check(audioPlayers[0].sound.paused&&!audioPlayers[1].sound.paused,'exclusive play');
+  await buttons[1].onclick();
+  check(audioPlayers[1].sound.paused,'pause');
 """
     suffix = """
   check(document.documentElement.scrollWidth<=innerWidth,'overflow after interaction');
@@ -181,12 +201,26 @@ def browser(chrome, page, checks, width):
             mode='w', dir=page.parent, suffix='.html') as temp:
         temp.write(page.read_text().replace('</body>', prefix+checks+suffix))
         temp.flush()
+        # Desktop Chrome clamps narrow window sizes. Force the actual layout viewport
+        # in an iframe, and keep the source file relative to its playable audio.
+        wrapper = Path(profile)/'viewport.html'
+        wrapper.write_text('''<!doctype html><body>
+<script>addEventListener('message',e=>{
+ if(e.source===document.querySelector('iframe')?.contentWindow)document.body.replaceChildren(e.data);
+});</script>''' + f'<iframe width="{width}" height="900" name="{width}" allow="autoplay" '
+              f'src="{Path(temp.name).as_uri()}"></iframe>')
         args = [str(chrome),'--headless','--disable-extensions','--no-first-run','--disable-background-networking',
                 '--disable-gpu','--mute-audio','--no-default-browser-check','--force-prefers-reduced-motion',
-                '--user-data-dir='+profile,'--dump-dom','--window-size='+str(width)+',920',
-                '--virtual-time-budget=10000',Path(temp.name).as_uri()]
-        run = subprocess.run(args, capture_output=True, timeout=90)
-        if run.returncode or b'<body>PASS_BROWSER' not in run.stdout and b'>PASS_BROWSER</body>' not in run.stdout:
+                '--autoplay-policy=no-user-gesture-required','--user-data-dir='+profile,'--dump-dom',
+                '--window-size=1440,980','--virtual-time-budget=15000',wrapper.as_uri()]
+        run = subprocess.run(args, capture_output=True, timeout=120)
+        # On a busy Mac Chrome may hit a shutdown watchdog *after* dumping
+        # the completed document. Require a fresh, clean exit on retry.
+        if (run.returncode and b'>PASS_BROWSER</body>' in run.stdout
+                and b'Teardown watchdog expired' in run.stderr):
+            print('Retrying after Chrome shutdown timeout',page.name,width)
+            run = subprocess.run(args, capture_output=True, timeout=120)
+        if run.returncode or b'>PASS_BROWSER</body>' not in run.stdout:
             raise AssertionError((page.name, width, run.stdout[-500:], run.stderr[-300:]))
         print('PASS Chrome', page.name, width, 'px')
 

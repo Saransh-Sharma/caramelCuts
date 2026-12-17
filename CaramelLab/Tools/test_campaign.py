@@ -1,6 +1,8 @@
 """Run offline with python3 -B Tools/test_campaign.py. No hardware writes or builds."""
 import contextlib
 import io
+import json
+import shutil
 from pathlib import Path
 from types import SimpleNamespace
 import subprocess
@@ -25,6 +27,27 @@ def options(**kwargs):
 
 
 class CampaignTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Exercise the real catalog and checksum checks in a model-free checkout.
+        fixture = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(fixture.cleanup)
+        root = Path(fixture.name).resolve()
+        reports = root / "Reports"
+        reports.mkdir()
+        for name in ("models.json", "refinement.json"):
+            shutil.copyfile(c.ROOT / "Reports" / name, reports / name)
+        entries = json.loads((reports / "models.json").read_text())
+        entries.append(json.loads((reports / "refinement.json").read_text()))
+        for model in entries:
+            folder = root / model["path"]
+            folder.mkdir(parents=True)
+            source = c.ROOT / "Reports" / "Manifests" / (model["id"] + ".json")
+            shutil.copyfile(source, folder / "manifest.json")
+        switch = patch.object(c, "ROOT", root)
+        switch.start()
+        cls.addClassCleanup(switch.stop)
+
     def setUp(self):
         stream = contextlib.redirect_stdout(io.StringIO())
         stream.__enter__()
@@ -101,7 +124,8 @@ class CampaignTests(unittest.TestCase):
 
     def test_packages_from_catalog(self):
         self.assertEqual(c.packages(None, False)[0].name, "Balanced-5")
-        self.assertGreater(len(c.packages(None, True)), 10)
+        self.assertEqual(len(c.packages(None, True)), 19)
+        self.assertEqual(c.packages(["Balanced-4DPlus"], False)[0].name, "Balanced-4DPlus")
         with self.assertRaises(c.NotReady):
             c.packages(["../../bad"], False)
 

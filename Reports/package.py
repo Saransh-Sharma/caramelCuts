@@ -68,7 +68,9 @@ def pack_sources():
     entries={}
     for k in names:
         if not k or k.startswith(("Benchmarks/Mac/", "Benchmarks/iPhone/", "Benchmarks/iPad/")):continue
-        if k.startswith('Reports/') and not (k.endswith('.py') or k in ('Reports/template.html','Reports/LongScripts.md','Reports/Quality-Performance.md','Reports/startup-replay.md')):continue
+        if k.startswith('Reports/') and not (k.endswith('.py') or k.startswith('Reports/Manifests/') or
+                k in ('Reports/template.html','Reports/LongScripts.md','Reports/Quality-Performance.md',
+                      'Reports/startup-replay.md','Reports/models.json','Reports/refinement.json')):continue
         if k.startswith(('Calibration/','Benchmarks/','CaramelKit/','CaramelLab/','Conversion/','Tests/')) or '/' not in k or k.startswith('Reports/'):
             p=root/k
             assert p.is_file() and not p.is_symlink() and p.stat().st_size < 8_000_000, k

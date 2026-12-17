@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; img-src data:; font-src data:">
+<title>Blind comparison · The Listening Bench · Bits &amp; Breath</title>
+<link rel="icon" href="@@ICON@@">
+<style>@@STYLE@@</style>
+</head><body id="blind">
+<a class="skip" href="#main">Skip to the report</a>
+<header class="masthead"><div class="wrapper">
+<a class="identity" href="#main"><img src="@@ICON@@" alt=""><span class="brand-title">The Listening Bench</span></a>
+<nav aria-label="On this page"><a href="#listen">Listen</a><a id="results-link" href="#measurements" hidden>Results</a><a href="#method">Method</a></nav>
+<div class="top-tools">
+<details class="theme" id="theme"><summary aria-label="Appearance">
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path fill="currentColor" stroke="none" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg>
+</summary>
+<div class="theme-panel" role="group" aria-label="Appearance">
+<button data-value="system">System</button><button data-value="light">Light</button><button data-value="dark">Dark</button>
+</div></details>
+<div class="brand-mark"><img class="logo-primary" src="@@PRIMARY@@" alt="Bits &amp; Breath"><img class="logo-reverse" src="@@REVERSE@@" alt="Bits &amp; Breath"></div>
+</div></div></header>
+<main class="wrapper" id="main">
+<noscript>Enable JavaScript for this offline listening report.</noscript>
+<div class="hero row">
+ <div><div class="kicker">Blind comparison &nbsp; / &nbsp; Native Swift on Mac</div>
+ <h1>Trust your <em>ears.</em></h1>
+ <p class="note">Two takes, one voice. Listen for wording, timing and expression before revealing the models.</p></div>
+ <div class="hero-side"><div class="kicker" id="offline"></div><p class="note">Level matched · 48 kHz mono</p></div>
+</div>
+<div class="tabs" id="panels" role="group" aria-label="Recording set"></div>
+<section id="listen" aria-label="Blind listening comparison">
+ <div class="controls">
+  <label><span class="field-name">Passage</span><select id="prompt"></select></label>
+  <label><span class="field-name">Voice</span><select id="voice"></select></label>
+  <label><span class="field-name">Comparison</span><select id="pair"></select></label>
+ </div>
+ <div class="prompt"><div class="kicker">Script</div><blockquote id="quote"></blockquote></div>
+ <div class="players" id="players"></div>
+ <div class="actions">
+  <div class="choices" role="group" aria-label="Preference"><span>Which do you prefer?</span>
+   <button data-vote="A">A</button><button data-vote="tie">No preference</button><button data-vote="B">B</button>
+  </div>
+  <div><button id="shuffle">Shuffle</button><button class="primary" id="reveal">Reveal both</button></div>
+ </div>
+ <p id="match" aria-live="polite"></p><p id="problem" hidden role="alert"></p>
+</section>
+<section id="measurements" class="report-section" hidden>
+ <div class="row baseline"><div><div class="kicker" id="scope"></div><h2 id="heading">Measurements</h2></div>
+ <div class="tabs" id="modes" role="group" aria-label="Measurement mode"></div></div>
+ <p class="note" id="sub"></p>
+ <div class="scroll" tabindex="0" role="region" aria-label="All measurements, scroll horizontally">
+  <table><thead id="columns"></thead><tbody id="results"></tbody></table>
+ </div>
+ <div class="row"><p class="note">Lower RTF means faster synthesis. The fractions show edits per reference word.</p><button id="digits">Show exact values</button></div>
+ <p id="source" class="note mono"></p>
+</section>
+<section class="report-section" id="method">
+ <div class="kicker">How it works</div><h2>Behind the comparison</h2>
+ <div class="method-grid">
+  <div><h3>A fair listen</h3><p>The text, voice, seed and Swift executable match within each pair. A and B are randomized each time. A preference is optional, stays on this page and resets with a new pair or shuffle.</p></div>
+  <div><h3>Matched loudness</h3><p>Each 48 kHz mono take uses constant gain. All alternatives for a prompt and voice share a target of −20 LUFS or quieter. These 16-bit FLAC copies leave at least 1 dB of sample headroom. Measurements come from the original WAVs.</p></div>
+  <div><h3>Timing</h3><p>RTF is generation time divided by audio duration. First PCM is the time to generate the opening block. Earliest start estimates the minimum gap-free delay using the complete arrival trace. Timings exclude the first run, model load and output playback. The recordings use the first run.</p></div>
+  <div><h3>What the scores mean</h3><p>Whisper can miss laughter or invent words. Literal edits keep fillers and omit punctuation and pause tags. UTMOS predicts perceived quality. Voice similarity compares speaker embeddings against the matched original. A dash signals missing evidence.</p></div>
+  <div><h3>Compare within a set</h3><p>Both short sets cover four development texts, two voices and one seed. The full script is a separate five-part reading. Executables can differ between sets. These small Mac samples cannot establish mobile performance.</p></div>
+ </div>
+</section>
+
+</main>
+<footer class="wrapper foot">
+<div><p><strong>The Listening Bench</strong> by Bits &amp; Breath</p>
+<p>Built around <a href="https://cloudy.so/caramel" rel="noreferrer">Caramel-2 by Cloudy</a>. Modified for local MLX inference.</p>
+<p class="foot-links"><a href="https://www.rareui.com/components" rel="noreferrer">Interface references · RareUI</a><a href="https://www.rareui.com/components#new" rel="noreferrer">New components</a></p></div>
+<div><details><summary>Type and licenses</summary>
+<p>Instrument Serif, Geist and Geist Mono are included locally under the SIL Open Font License.</p>
+@@LICENSES@@</details></div></footer>
+<script type="application/json" id="bench-data">@@DATA@@</script>
+@@AUDIO@@
+<script>
+@@SHARED@@
+const ui={panel:D.panels[0],group:null,side:[],revealed:false,vote:'',mode:'live',exact:false};
+const unique=values=>Array.from(new Set(values));
+function selectPanel(key){
+  ui.panel=D.panels.find(p=>p.id===key);
+  tabs($('panels'),D.panels.map(p=>[p.id,p.title]),key,selectPanel);
+  const groups=ui.panel.groups;
+  options($('prompt'),unique(groups.map(g=>g.id)).map(id=>{
+    const g=groups.find(g=>g.id===id);return [id,caps(g.mode)+' · '+g.title];
+  }),$('prompt').value);
+  changePrompt();
+}
+function changePrompt(){
+  options($('voice'),unique(ui.panel.groups.filter(g=>g.id===$('prompt').value).map(g=>g.voice))
+    .map(v=>[v,caps(v)]),$('voice').value);
+  changeVoice();
+}
+function changeVoice(){
+  ui.group=ui.panel.groups.find(g=>g.id===$('prompt').value&&g.voice===$('voice').value);
+  const counts={};
+  options($('pair'),ui.group.pairs.map((p,i)=>{
+    counts[p.kind]=(counts[p.kind]||0)+1;return [i,p.kind+' · '+counts[p.kind]];
+  }),$('pair').value);
+  $('quote').classList.toggle('long',ui.group.text.length>170);
+  $('quote').replaceChildren();
+  for(const part of ui.group.text.split(/(<p:\d+>)/g)){
+    $('quote').append(part.startsWith('<p:')?node('span',part.slice(3,-1)+' ms pause','pause'):document.createTextNode(part));
+  }
+  shuffle();
+}
+function vote(selection){
+  ui.vote=selection;
+  for(const b of document.querySelectorAll('[data-vote]')){
+    b.setAttribute('aria-pressed',String(b.dataset.vote===selection));b.disabled=ui.revealed;
+  }
+  const label=selection==='tie'?'No preference':selection?'You chose '+selection:'';
+  $('match').textContent=(label?label+' · ':'')+(ui.revealed?'Identities revealed · Matched at '+fmt(ui.group.target)+' LUFS · Seed '+ui.group.seed:
+    'Random order · Voting is optional. Shuffle to start again.');
+}
+function shuffle(){
+  clearPlayers();
+  ui.revealed=false;ui.mode=ui.group.mode;ui.exact=false;
+  $('results-link').hidden=true;$('measurements').hidden=true;
+  for(const id of ['scope','heading','sub','results','columns','source','modes'])$(id).replaceChildren();
+  const pair=ui.group.pairs[Number($('pair').value)];
+  ui.side=pair.indices.map(i=>ui.group.clips[i]);
+  if(crypto.getRandomValues(new Uint8Array(1))[0]&1)ui.side.reverse();
+  ui.side.forEach((clip,i)=>{
+    const raw=atob($('sound-'+clip.key).textContent);
+    const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+    createPlayer(clip,'AB'[i],URL.createObjectURL(new Blob([bytes],{type:'audio/flac'})),true);
+  });
+  $('reveal').textContent='Reveal both';$('reveal').disabled=false;
+  vote('');markCurrent();
+}
+function reveal(){
+  if(ui.revealed)return;
+  ui.revealed=true;audioPlayers.forEach(p=>p.show());vote(ui.vote);
+  $('reveal').textContent='Revealed';$('reveal').disabled=true;
+  $('results-link').hidden=false;$('measurements').hidden=false;
+  measurements();markCurrent();
+}
+function measurements(){
+  if(!ui.revealed)return;
+  const p=ui.panel,full=p.id==='long',rows=p.summary.filter(r=>r.mode===ui.mode);
+  const schedules=['reference','fast','sprint'],order=['Original','Balanced-4D','Balanced-4DPlus','Balanced-5','Lite-Adaptive'];
+  const score=r=>100*schedules.indexOf(r.schedule)+order.indexOf(r.model);
+  rows.sort((a,b)=>score(a)-score(b));
+  const modes=unique(p.summary.map(r=>r.mode));
+  tabs($('modes'),modes.length<2?[]:modes.map(m=>[m,caps(m)]),ui.mode,key=>{ui.mode=key;measurements()});
+  $('scope').textContent=p.title+'  /  Mac only';
+  $('heading').textContent=full?'Full reading results':'Warm medians';
+  const count=rows.reduce((a,r)=>a+r.n,0),fail=rows.reduce((a,r)=>a+r.failed,0);
+  $('sub').textContent=(full?'One complete “Wrong car” reading per step count. Five authored lines, one female voice.':
+    'Two '+ui.mode+' passages, two voices and one seed per version. '+
+    (p.id==='validation'?'Core 4D Plus and reduced step counts are experimental.':'Keep these exploratory results separate from release checks.'))+
+    ' '+count+' takes · '+fail+' failed or capped.';
+  const header=node('tr');
+  for(const label of ['Model / steps',full?'Audio, s':'Takes','Warm RTF','First PCM, ms','Earliest start, ms','Edits','Literal edits','UTMOS','Voice similarity']){
+    const th=node('th',label);th.scope='col';header.append(th);
+  }
+  $('columns').replaceChildren(header);$('results').replaceChildren();
+  const precision=(n,digits)=>n==null?'—':ui.exact?String(n):fmt(n,digits);
+  for(const r of rows){
+    const match=c=>r.model===c.model&&r.schedule===c.schedule;
+    const take=p.groups.find(g=>g.mode===r.mode&&g.clips.some(match))?.clips.find(match);
+    const tr=node('tr'),name=node('td');const ix=ui.group.mode===ui.mode?ui.side.findIndex(match):-1;
+    if(ix>=0){tr.className='picked';name.append(node('b','AB'[ix]))}
+    const info=named(r.model,take?.model_hash);
+    name.append(document.createTextNode(info.short),node('small',r.model+' · '+caps(r.schedule)+(take?' · '+take.steps:'')));
+    tr.append(name);
+    for(const value of [full?precision(take?.duration,2):r.n,precision(r.warm_rtf,4),precision(r.first_pcm_ms,2),precision(r.min_preroll_ms,2),
+      r.edits+' / '+r.words,r.verbatim_edits+' / '+r.verbatim_words,precision(r.utmos,3),precision(r.speaker_cosine,4)]){
+      tr.append(node('td',value));
+    }
+    $('results').append(tr);
+  }
+  $('digits').textContent=ui.exact?'Round values':'Show exact values';
+  $('source').textContent='Source '+p.file+' · Swift '+p.binary.slice(0,12)+' · '+p.scorer;
+}
+$('digits').onclick=()=>{ui.exact=!ui.exact;measurements()};
+$('prompt').onchange=changePrompt;$('voice').onchange=changeVoice;$('pair').onchange=shuffle;
+$('reveal').onclick=reveal;$('shuffle').onclick=shuffle;
+for(const b of document.querySelectorAll('[data-vote]'))b.onclick=()=>vote(b.dataset.vote);
+$('offline').textContent=D.count+' recordings · Works offline';
+selectPanel(ui.panel.id);
+</script></body></html>

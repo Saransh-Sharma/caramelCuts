@@ -39,50 +39,65 @@ def export_model(mid):
     for key,value in manifest['sha256'].items():
         with (path/key).open('rb') as f:assert sha(f)==value
     save(mid,entries,ZIP_STORED)
-def pack_audio():
-    files=['LICENSE','NOTICE','Reports/Rankings.md','Reports/rankings.json','Reports/comparison.csv',
-        'Reports/native.csv','Reports/native-speech.json','Reports/native-parity.json','Reports/upstream.json',
-        'Reports/vocoders.json','Reports/models.json','AudioComparisons/Original-stream.wav','AudioComparisons/Original-default.wav']
-    for k in ['Reports/native-narration.csv','Reports/native-narration.json','Reports/devices.csv']:
-        if (root/k).exists():files.append(k)
-    upgrade=(root/'Reports/Upgrade.html').is_file()
-    if upgrade:
-        files.append('Reports/Upgrade.html')
-    local=root/'Reports/index.html'
-    html=local.read_text()
-    data=json.loads(html.split('const D=',1)[1].split(';\nconst el=',1)[0])
-    files.extend(r['wav'] for r in data['samples'] if r['wav'])
-    assert len(set(files))==len(files) and sum(r['id'] in ['dev_001','dev_013','swift_001'] for r in data['samples'])==95
-    html=html.replace('<a href="../Models/">Browse local models ↗</a>','')
-    entries={k:root/k for k in files}
-    entries['Reports/index.html']=html
-    entries['Read me.txt']=('Extract the whole folder, then open Reports/index.html in a browser.\n'
-        'Hear 76 Mac pilot clips, Mac Swift clips and sample pairs from the ongoing evaluation. Use the menu to switch between them.\n'
-        'Two separate reference recordings are in AudioComparisons. Start at low volume.\n'
-        'Figures in this copy are a snapshot. It contains no model weights.\n')
-    if upgrade:
-        entries['Read me.txt'] += 'Open Reports/Upgrade.html for the separate native development checks and blind listening comparisons.\n'
-    save('Caramel-Listening',{f'Caramel-Listening/{k}':v for k,v in entries.items()},ZIP_DEFLATED)
+def pack_audio(source_root=root, curated=False):
+    from bench_page import checked_bytes, media_path, render_dashboard
+    from build import curated_snapshot, full_snapshot
+    data=curated_snapshot() if curated else full_snapshot(source_root)
+    files=['LICENSE','NOTICE','README.md','Reports/Rankings.md','Reports/rankings.json','Reports/comparison.csv',
+           'Reports/native.csv','Reports/native-narration.csv','Reports/devices.csv','Reports/Upgrade.html',
+           'Reports/Quality-Performance.md','Reports/models.json','Reports/refinement.json',
+           'Reports/Audio/Original-stream.wav','Reports/Audio/Original-default.wav',
+           'Reports/upstream.json','Reports/vocoders.json','Brand/catalog.json']
+    for pattern in ('Brand/Fonts/*.txt','Brand/Headers/*.svg','Brand/Covers/*.svg','Brand/Samples/*',
+                    'Reports/Models/*.md','Reports/Manifests/*.json','Reports/native-*.json'):
+        files.extend(p.relative_to(root).as_posix() for p in root.glob(pattern) if not p.name.startswith('.'))
+    entries={name:root/name for name in files}
+    for take in data['samples']:
+        relative=take['media']
+        path=media_path(root if curated else source_root, relative)
+        if relative in entries:
+            raise ValueError('Duplicate recording '+relative)
+        checked_bytes(path,take['media_sha256'])
+        entries[relative]=path
+    entries['Reports/index.html']=render_dashboard(data,portable=True)
+    entries['Read me.txt']=(
+        'The Listening Bench · Bits & Breath\n\n'
+        'Extract the entire folder. Open Reports/index.html in a web browser. Start at low volume.\n'
+        f"{len(data['samples'])} dashboard recordings accompany this frozen study. The two upstream references are separate.\n"
+        'For blind listening, open Reports/Upgrade.html. Its 81 pairs use 58 embedded clips.\n'
+        'The numbers describe the published study, including partial panels. No weights are included.\n')
+    archive='Caramel-Listening'+('-curated' if curated else '')
+    save(archive,{f'Caramel-Listening/{k}':v for k,v in entries.items()},ZIP_DEFLATED)
+
 def pack_sources():
-    names=subprocess.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard'],cwd=root).decode().split('\0')
+    # Include only versioned project inputs. Ignored local models, user recordings,
+    # worktrees, provisioning profiles and build artifacts never belong here.
+    names=subprocess.check_output(['git','ls-files','-z','--cached'],cwd=root).decode().split('\0')
     entries={}
     for k in names:
-        if not k or k.startswith(("Benchmarks/Mac/", "Benchmarks/iPhone/", "Benchmarks/iPad/")):continue
-        if k.startswith('Reports/') and not (k.endswith('.py') or k.startswith('Reports/Manifests/') or
-                k in ('Reports/template.html','Reports/LongScripts.md','Reports/Quality-Performance.md',
-                      'Reports/startup-replay.md','Reports/models.json','Reports/refinement.json')):continue
-        if k.startswith(('Calibration/','Benchmarks/','CaramelKit/','CaramelLab/','Conversion/','Tests/')) or '/' not in k or k.startswith('Reports/'):
+        if not k or k.startswith(('Benchmarks/Mac/', 'Benchmarks/iPhone/', 'Benchmarks/iPad/')):continue
+        if k.startswith(('Calibration/','Benchmarks/','CaramelKit/','CaramelLab/','Conversion/','Tests/',
+                         'Brand/','Reports/','.github/','Docs/')) or '/' not in k:
             p=root/k
-            assert p.is_file() and not p.is_symlink() and p.stat().st_size < 8_000_000, k
+            if not p.is_file() or p.is_symlink() or p.stat().st_size >= 32_000_000:
+                raise ValueError('Unexpected source entry '+k)
+            if p.suffix in {'.p12','.pem','.mobileprovision','.key','.safetensors'} and p.name!='CaramelTables.safetensors':
+                raise ValueError('Private file or runtime weights in sources')
             entries['Caramel-Mobile/'+k]=p
-    assert 'Caramel-Mobile/CaramelKit/Sources/CaramelKit/Resources/CaramelTables.safetensors' in entries
+    for item in ['CaramelKit/Sources/CaramelKit/Resources/CaramelTables.safetensors','Brand/catalog.json',
+                 'Brand/Fonts/OFL-geist.txt','Reports/bench_page.py','Reports/Snapshots/dashboard.json',
+                 'CaramelLab/App/Assets.xcassets/AppIcon.appiconset/Contents.json']:
+        if 'Caramel-Mobile/'+item not in entries:raise ValueError('Missing '+item)
     save('Caramel-Mobile-source',entries,ZIP_DEFLATED)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model',action='append',default=[])
     p.add_argument('--listening',action='store_true')
     p.add_argument('--source',action='store_true')
+    p.add_argument('--source-root',type=Path,default=root,help='Root of the original 407 WAVs for a full listening archive')
+    p.add_argument('--curated',action='store_true',help='Create a separate 103-take listening archive from a fresh clone')
     args=p.parse_args()
     for m in args.model:export_model(m)
-    if args.listening:pack_audio()
+    if args.listening:pack_audio(args.source_root.resolve())
+    if args.curated:pack_audio(curated=True)
     if args.source:pack_sources()

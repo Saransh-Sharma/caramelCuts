@@ -135,6 +135,7 @@ def summarize(folder, names):
         values = {k: m[k] for k in ("first_pcm_ms", "first_render_ms", "rtf", "audio_seconds",
                                      "generation_ms", "underruns", "underrun_ms", "process_peak_bytes")}
         values["request_to_audible_ms"] = row["request_to_audible_ms"]
+        values["before_audio_ms"] = row["request_to_audible_ms"] - m["estimated_audible_ms"]
         values["action_to_ready_ms"] = float((home / f"{name}.ms").read_text())
         for key, value in values.items():
             series.setdefault(key, []).append(value)

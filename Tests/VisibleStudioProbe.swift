@@ -25,11 +25,35 @@ import Foundation
                 NSApp.activate()
                 try await Task.sleep(for: .seconds(2))
                 try await run(lab)
+                if Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String == "6" {
+                    try await cancelLoadedTake(lab)
+                }
                 try Data("complete\n".utf8).write(to: Library.home.appending(path: "finished"), options: .atomic)
             } catch {
                 try? Data(error.localizedDescription.utf8).write(to: Library.home.appending(path: "failed"))
             }
             NSApp.terminate(nil)
+        }
+    }
+
+    // With a prepared engine the worker can start before the main actor
+    // updates the editor. Test both an immediate Stop and a partial stream.
+    static func cancelLoadedTake(_ lab: Studio) async throws {
+        let files = try FileManager.default.contentsOfDirectory(atPath: Library.audio.path).sorted()
+        guard let wav = lab.audioURL, let record = lab.lastReportURL, lab.preparedForSelection else {
+            throw LabError("No previous take to protect.")
+        }
+        for delay in [0, 450] {
+            try visible()
+            lab.speak()
+            if delay > 0 { try await Task.sleep(for: .milliseconds(delay)) }
+            lab.stop()
+            await lab.task?.value
+            let after = try FileManager.default.contentsOfDirectory(atPath: Library.audio.path).sorted()
+            guard !lab.running, lab.status == "Stopped", lab.message == nil, after == files,
+                  lab.audioURL == wav, lab.lastReportURL == record else {
+                throw LabError("Stopping a loaded take changed the recording library or left work running.")
+            }
         }
     }
 

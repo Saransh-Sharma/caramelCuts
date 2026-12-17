@@ -1,0 +1,5 @@
+model,status,suite,device,build,protocol_version,schedule,profiled,playback,peak_bytes,load_ms,system,soak_seconds,count,failures,underruns,caps,live_rtf,onset_p50_ms,onset_p95_ms,narration_rtf
+Balanced-4D,complete,cold,"iPhone15,5",,,,,,1340524984,742.998083,Version 27.2.1 (Build 24B156),,0,0,,,,,,
+Balanced-4D,complete,quick,"iPhone15,5",,,,,,1327024664,2252.236541,Version 27.2.1 (Build 24B156),,4,0,66,0,1.2162220281015037,,,2.6324531362586807
+Lite-Adaptive,complete,cold,"iPhone15,5",,,,,,1231571456,1047.795625,Version 27.2.1 (Build 24B156),,0,0,,,,,,
+Balanced-5,complete,cold,"iPhone15,5",,,,,,1372015104,1006.564375,Version 27.2.1 (Build 24B156),,0,0,,,,,,

@@ -1,0 +1,2 @@
+job,device,model,phase,prompt,mode,voice,tone,seed,failure,first_pcm_ms,first_render_ms,speech_onset_ms,generation_ms,audio_seconds,rtf,underruns,underrun_ms,minimum_cushion_ms,process_peak_bytes,mlx_peak_bytes,thermal_before,thermal_after,cap_hit
+script-lite-adaptive-b3,"iPhone15,5",Lite-Adaptive,first,evaluation_021,live,caramel-2-female,normal,697,,796.253834,810.456875,923.113291,4101.3635,3.36,1.2206438988095238,8,234.66666666666666,0,1231571456,1025912060,serious,serious,False

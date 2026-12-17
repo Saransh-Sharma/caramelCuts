@@ -1,0 +1,2 @@
+job,device,model,phase,prompt,mode,voice,tone,seed,failure,first_pcm_ms,first_render_ms,speech_onset_ms,generation_ms,audio_seconds,rtf,underruns,underrun_ms,minimum_cushion_ms,process_peak_bytes,mlx_peak_bytes,thermal_before,thermal_after,cap_hit
+script-balanced-4d-b3,"iPhone15,5",Balanced-4D,first,evaluation_021,live,caramel-2-female,normal,697,,400.681917,405.223,517.861708,3443.876083,3.04,1.1328539746710526,8,298.6666666666667,0,1340524984,1134940748,serious,serious,False

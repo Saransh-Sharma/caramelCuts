@@ -1,0 +1,1688 @@
+{
+  "default_budget_mb": 1000,
+  "weights": {
+    "overall": {
+      "utmos": 30,
+      "wer_pct": 20,
+      "median_rtf": 15,
+      "first_audio_p95_ms": 10,
+      "peak_bytes": 10,
+      "disk_bytes": 10,
+      "energy_j_per_audio_minute": 5
+    },
+    "live": {
+      "utmos": 25,
+      "wer_pct": 15,
+      "median_rtf": 20,
+      "first_audio_p95_ms": 20,
+      "peak_bytes": 10,
+      "disk_bytes": 5,
+      "energy_j_per_audio_minute": 5
+    },
+    "narration": {
+      "utmos": 40,
+      "wer_pct": 25,
+      "median_rtf": 10,
+      "first_audio_p95_ms": 5,
+      "peak_bytes": 10,
+      "disk_bytes": 5,
+      "energy_j_per_audio_minute": 5
+    }
+  },
+  "models": {
+    "Nano-2": {
+      "bytes": 484320594,
+      "sha256": "2c20473ccec254cfcbd4479d1e32bf88e296e9e9c774c35bb2655a8b69f5b78e",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 4,
+          "safety_cutoffs": 4,
+          "wer_pct": 141.30434782608697,
+          "utmos": 1.2750390768051147,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 16,
+          "safety_cutoffs": 8,
+          "wer_pct": 130.09259259259258,
+          "utmos": 1.2814932018518448,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Nano-3V": {
+      "bytes": 497151344,
+      "sha256": "e85575699f5d450bd6ef54b443b0c3ababee7dc8e33bdb017a0e568154c76513",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 2,
+          "safety_cutoffs": 2,
+          "wer_pct": 41.30434782608695,
+          "utmos": 1.2666111886501312,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 8,
+          "safety_cutoffs": 5,
+          "wer_pct": 106.48148148148148,
+          "utmos": 1.4047520123422146,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Nano-3E": {
+      "bytes": 498271600,
+      "sha256": "6e6f1e4edaf8c1e26add3d65c79fb4af3100bba0ee16c0265071c0335808ef33",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 2,
+          "safety_cutoffs": 2,
+          "wer_pct": 65.21739130434783,
+          "utmos": 1.3486934006214142,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 10,
+          "safety_cutoffs": 6,
+          "wer_pct": 77.31481481481481,
+          "utmos": 1.4167639017105103,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Nano-Adaptive": {
+      "bytes": 499582494,
+      "sha256": "6aca8cc22869c5234a87e36dc3604aa17ac487d5da9d9d2d9da22b7aeb3f0c16",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 2,
+          "safety_cutoffs": 2,
+          "wer_pct": 45.65217391304348,
+          "utmos": 2.104107677936554,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 7,
+          "safety_cutoffs": 4,
+          "wer_pct": 42.129629629629626,
+          "utmos": 2.0086091682314873,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Lite-2": {
+      "bytes": 575712916,
+      "sha256": "86829ef477361c6dd2edc00b4c2e2877dddc21ccffb265e8a30ae29f449ad053",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 4,
+          "safety_cutoffs": 4,
+          "wer_pct": 141.30434782608697,
+          "utmos": 1.2750175297260284,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 16,
+          "safety_cutoffs": 8,
+          "wer_pct": 130.09259259259258,
+          "utmos": 1.2815029211342335,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Lite-3": {
+      "bytes": 710121200,
+      "sha256": "a1aed09d2980c65e20c989c6b4129ff3430b8e3f1feaa8fda5995330ba76f75f",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 2,
+          "safety_cutoffs": 2,
+          "wer_pct": 71.73913043478261,
+          "utmos": 1.4318913519382477,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 4,
+          "safety_cutoffs": 3,
+          "wer_pct": 46.75925925925926,
+          "utmos": 1.6149860583245754,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Lite-4C": {
+      "bytes": 719535198,
+      "sha256": "a5e970a3706d83b55fc945cc2db3a8e3a3d9dc0ffc28f8c9a8b0218d2f9bb759",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 4.3478260869565215,
+          "utmos": 3.087237596511841,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.314814814814815,
+          "utmos": 3.302721604704857,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Lite-4": {
+      "bytes": 748436513,
+      "sha256": "01ff4587b4ecb443674bc584aef6fa20c38c912da9063bb8a57d523c15352ec3",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.1739130434782608,
+          "utmos": 3.0953518450260162,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 4.166666666666667,
+          "utmos": 3.5787140876054764,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Lite-Adaptive": {
+      "bytes": 749574949,
+      "sha256": "e706fa29890dc3c8fc9bfbc793fd73975b7ad5421cc409063af749da2fd91731",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.0,
+          "utmos": 3.719517469406128,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.7777777777777777,
+          "utmos": 3.585636407136917,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Balanced-4": {
+      "bytes": 844529510,
+      "sha256": "882266130d1431def4ad137e122bf8db83ee3fe09ab5f5afce9f646f2c021f47",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.1739130434782608,
+          "utmos": 3.1386512517929077,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.7777777777777777,
+          "utmos": 3.581156075000763,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Balanced-4F": {
+      "bytes": 911733681,
+      "sha256": "9b9ade46d9d5887f2715acb25d601a9d92bc2108a4513d6ff139414157ba2f9a",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.0,
+          "utmos": 3.317205160856247,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 1.3888888888888888,
+          "utmos": 3.490816608071327,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Balanced-4D": {
+      "bytes": 948338575,
+      "sha256": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.0,
+          "utmos": 3.8022350072860718,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 1.3888888888888888,
+          "utmos": 3.7089460641145706,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Balanced-5": {
+      "bytes": 978937734,
+      "sha256": "3c019fd1ceaa633140847f2a0a86983837baccee3685a697921edd06fda962df",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.0,
+          "utmos": 3.8381218910217285,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.314814814814815,
+          "utmos": 3.4984865188598633,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Balanced-6C": {
+      "bytes": 988351664,
+      "sha256": "1061fdd6713dfa14bb846bf0e206d553f9b27c9e776d52f3f682816050a24f81",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.1739130434782608,
+          "utmos": 3.484287202358246,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.9259259259259259,
+          "utmos": 3.5427243411540985,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Balanced-Adaptive": {
+      "bytes": 999598928,
+      "sha256": "13cd6800358e4f18ee2eed29868699249e1145ccc5e3fc3a9d1bc82480054f44",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.1739130434782608,
+          "utmos": 3.7517284154891968,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 1.3888888888888888,
+          "utmos": 3.5124915540218353,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Studio-6": {
+      "bytes": 1113345960,
+      "sha256": "1275eb333aceb732eee343341a63bc8e207c2292b1b2d88eff62f80412e6f8cc",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.1739130434782608,
+          "utmos": 3.758736550807953,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.9259259259259259,
+          "utmos": 3.593036338686943,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Studio-8": {
+      "bytes": 1382162537,
+      "sha256": "25054ce3c376eee57f0982ebc81b41fba2796f15b35087652914095e13e8be5f",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.0,
+          "utmos": 3.4490157663822174,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.9259259259259259,
+          "utmos": 3.7759265899658203,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Studio-Adaptive": {
+      "bytes": 1499575756,
+      "sha256": "f52905f96ed14097472467425ec9b952de76551a635cbc1a06a7f2c1edfb59aa",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.1739130434782608,
+          "utmos": 3.8023581504821777,
+          "quality_evidence": "insufficient",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.46296296296296297,
+          "utmos": 3.6871272772550583,
+          "quality_evidence": "insufficient",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ],
+      "native_confirmation_issues": [
+        "native confirmation missing"
+      ]
+    },
+    "Original": {
+      "bytes": 2390184090,
+      "sha256": "349924e4315d6112227bc76f8154648f1e7db47c43f9915b9bc93f77b1d15249",
+      "panels": {
+        "pilot": {
+          "n": 4,
+          "n_prompts": 2,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 2.1739130434782608,
+          "utmos": 3.6056628227233887,
+          "quality_evidence": "baseline",
+          "complete": true
+        },
+        "evaluation": {
+          "n": 16,
+          "n_prompts": 4,
+          "n_failed": 0,
+          "cap_hits": 0,
+          "safety_cutoffs": 0,
+          "wer_pct": 0.46296296296296297,
+          "utmos": 3.689493238925934,
+          "quality_evidence": "baseline",
+          "complete": false
+        }
+      },
+      "devices": {
+        "iPhone": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        },
+        "iPad": {
+          "reasons": [
+            "no matching reference full and soak reports (protocol 2)"
+          ],
+          "reports": 0
+        }
+      },
+      "evaluation_issues": [
+        "evaluation incomplete"
+      ],
+      "confirmation_issues": [
+        "confirmation missing"
+      ]
+    }
+  },
+  "rankings": {
+    "Mac": {
+      "stage": "provisional",
+      "provisional_finalist": null,
+      "confirmed_winner": null,
+      "blocked": {
+        "Nano-2": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Nano-3V": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Nano-3E": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Nano-Adaptive": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Lite-2": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Lite-3": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Lite-4C": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Lite-4": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Lite-Adaptive": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Balanced-4": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Balanced-4F": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Balanced-4D": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Balanced-5": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Balanced-6C": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Balanced-Adaptive": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Studio-6": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Studio-8": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ],
+        "Studio-Adaptive": [
+          "baseline evaluation unavailable",
+          "evaluation incomplete"
+        ]
+      },
+      "metrics": {
+        "overall": {},
+        "live": {},
+        "narration": {}
+      },
+      "budgets_mb": {
+        "500": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        },
+        "750": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        },
+        "1000": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        },
+        "1500": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        }
+      }
+    },
+    "iPhone": {
+      "stage": "device",
+      "provisional_finalist": null,
+      "confirmed_winner": null,
+      "blocked": {
+        "Nano-2": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Nano-3V": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Nano-3E": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Nano-Adaptive": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-2": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-3": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-4C": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-4": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-Adaptive": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-4": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-4F": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-4D": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-5": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-6C": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-Adaptive": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Studio-6": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Studio-8": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Studio-Adaptive": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ]
+      },
+      "metrics": {
+        "overall": {},
+        "live": {},
+        "narration": {}
+      },
+      "budgets_mb": {
+        "500": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        },
+        "750": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        },
+        "1000": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        },
+        "1500": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        }
+      }
+    },
+    "iPad": {
+      "stage": "device",
+      "provisional_finalist": null,
+      "confirmed_winner": null,
+      "blocked": {
+        "Nano-2": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Nano-3V": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Nano-3E": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Nano-Adaptive": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-2": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-3": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-4C": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-4": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Lite-Adaptive": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-4": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-4F": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-4D": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-5": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-6C": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Balanced-Adaptive": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Studio-6": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Studio-8": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ],
+        "Studio-Adaptive": [
+          "baseline confirmation unavailable",
+          "baseline evaluation unavailable",
+          "confirmation missing",
+          "evaluation incomplete",
+          "native confirmation missing",
+          "no matching reference full and soak reports (protocol 2)"
+        ]
+      },
+      "metrics": {
+        "overall": {},
+        "live": {},
+        "narration": {}
+      },
+      "budgets_mb": {
+        "500": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        },
+        "750": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        },
+        "1000": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        },
+        "1500": {
+          "overall": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "live": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          },
+          "narration": {
+            "selected": null,
+            "eligible": [],
+            "pareto": [],
+            "scores": {},
+            "weights": {}
+          }
+        }
+      }
+    }
+  },
+  "targets": {
+    "iPhone": "iPhone15,5",
+    "iPad": "iPad13,4"
+  },
+  "native_files": {
+    "iPhone": 4,
+    "iPad": 0
+  }
+}

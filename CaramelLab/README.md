@@ -16,14 +16,17 @@ A SwiftUI player, blind listening test and benchmark runner for Caramel-2 on iPh
 
 Use Xcode 26.6 or a compatible Swift 6.3 toolchain with its Metal compiler installed. Open `CaramelLab.xcodeproj` and select the CaramelLab scheme. For an upgrade, keep the original team and bundle identifier. Use a distinct identifier for a separate development install. The deployment targets are iOS and iPadOS 17 and macOS 14.
 
-From this directory, build a Release app with either command.
+From this directory, choose the Release build for your platform.
 
 ```sh
 Tools/build.sh mac
 Tools/build.sh ios
+Tools/build.sh simulator
 ```
 
-The Mac executable is `.xcode/Build/Products/Release/CaramelLab.app/Contents/MacOS/CaramelLab`. The ARM64 device build is `.xcode/DeviceBuild/Release-iphoneos/CaramelLab.app`. Set `TEAM_ID` and optionally `BUNDLE_ID` for a signed device build. The device build script targets the installed iPhoneOS SDK directly and uses the shared asset catalog with standard, dark and tinted icons. It does not require a running simulator.
+The Mac executable is `.xcode/Build/Products/Release/CaramelLab.app/Contents/MacOS/CaramelLab`. The ARM64 device build is `.xcode/DeviceBuild/Release-iphoneos/CaramelLab.app`. Set `TEAM_ID` and optionally `BUNDLE_ID` for a signed device build. The device build script targets the installed iPhoneOS SDK directly and uses the shared asset catalog with standard, dark and tinted icons. It does not require a running simulator. The third command builds an unsigned Apple silicon simulator app under `.xcode/SimBuild/Release-iphonesimulator`. Use Simulator for interface checks. Use hardware for MLX measurements.
+
+Asset compilation requires an installed iOS simulator runtime that Xcode recognizes. When the 26.5.1 SDK (23F81a) is missing its matching runtime and the 26.5 image (23F73) is ready, the mobile build helper can temporarily pair them through `simctl`. This is a per-user setting while the build runs. The helper respects existing overrides and restores the default when it exits. After an uncatchable interruption, inspect `xcrun simctl runtime match list` and clear a leftover temporary pairing with `xcrun simctl runtime match set iphoneos26.5 --default`.
 
 - In **Models**, import the folder that contains `manifest.json`. The app copies only the required assets, verifies each SHA-256 digest and installs the package atomically. A matching digest detects damage, so use packages from a trusted source. Removing an entry leaves its original import source untouched.
 - In **Studio**, tap the script title to browse 32 editable scripts. Search by text or category, move through the dial, then choose **Use script** or **Use draft**. Edits are held in memory for this session. The first 16 are [longer voice notes, outtakes, quiet moments and stories](../Reports/LongScripts.md) of 78–153 words. The remaining 16 are quick tests for conversation, expression, names and numbers, and narration. Use **Preview first line** for a short sample, or **Generate speech** for every line. **Add cue** appends hesitations, written laughter or pause marks. Laughter is expressive text and can vary with model, voice and seed. It has no dedicated control token. Select a different model at the top to rerun the same script and settings. After two consecutive takes with identical settings and different models, tap **Blind test these takes**. The app keeps the seed fixed when you change scripts or models.

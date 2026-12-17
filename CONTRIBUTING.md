@@ -25,3 +25,5 @@ Edit the shared artwork and palette under [Brand](Brand/) and run `python Brand/
 For [Caramel Lab](CaramelLab/README.md) changes, check narrow and wide layouts, light and dark appearance, larger text, keyboard navigation, VoiceOver and Reduce Motion. Blind comparisons must hide identities from both the screen and spoken labels until the vote is saved.
 
 Keep each commit focused. In the pull request, describe how to repeat the checks and which devices you tested.
+
+After a Release Mac build, run `CaramelLab/Tools/test_studio.sh` to exercise all 32 scripts, state restoration, model identity fallbacks, long audio and the blind voting gate without loading any model.

@@ -14,6 +14,21 @@ The app still uses `studio.caramel.local.Lab`. The signing team, model IDs, eigh
 | Listening | Open an extracted archive without a server, try both appearances, switch sources and play both sides. Verify all CSV cells against the embedded measurement rows, all model and audio digests, all 81 pairings and all 58 embedded clips. |
 | Hardware | The physical iPhone 15 Plus and 11-inch iPad Pro were unavailable during this check. Installation, in-place upgrade and on-device performance remain open. Simulator screenshots cannot establish mobile speed or memory limits. |
 
+## Packaged Mac player
+
+The [Build 6 player run](build-6-player.json) used the packaged Release executable and Core 4D. On the complete run, all six muted previews matched the [Build 5 PCM hashes](player-smoke.json). They finished with zero buffer underruns, clipped samples or length caps. These are individual observations. The estimated audible time includes startup buffering and output latency. The visible Studio test below also counts work before the engine request.
+
+| Script and playback | First PCM | Estimated audible | Generation |
+|---|---:|---:|---:|
+| Coffee break · Buffered | 110 ms | 1,284 ms | 990 ms |
+| Coffee break · Adaptive | 117 ms | 519 ms | 997 ms |
+| Coffee break · Immediate | 118 ms | 402 ms | 991 ms |
+| Narration · Female · Adaptive | 157 ms | 712 ms | 3,941 ms |
+| Narration · Male · Adaptive | 164 ms | 710 ms | 3,689 ms |
+| Wrong car · Adaptive | 124 ms | 684 ms | 10,765 ms |
+
+An earlier run under load stopped during the Immediate Coffee preview. The temporary library had already been removed, so the cause is unknown. The table shows the complete retry. Keep Adaptive selected for uninterrupted narration. Both Quick and Profile intentionally use raw playback. Each recorded a gap in all three narration observations, including the warm-up, as in Build 5. Build 6 gaps lasted 53–75 ms. Live observations had no gaps. A successful protocol check alone does not certify smooth playback.
+
 ## Matched Studio runs on Mac
 
 Both builds produced **identical PCM for all 21 matched takes**. Adaptive playback finished without a gap in either build. This test covers Core 4D on one Mac. It does not establish a mobile ranking.

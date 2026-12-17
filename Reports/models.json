@@ -1,0 +1,202 @@
+[
+  {
+    "id": "Original",
+    "bytes": 2390184090,
+    "path": "Models/Original",
+    "sha256": "349924e4315d6112227bc76f8154648f1e7db47c43f9915b9bc93f77b1d15249",
+    "vocoder": "f32",
+    "matrices": {}
+  },
+  {
+    "id": "Balanced-4",
+    "bytes": 844529510,
+    "path": "Models/Balanced/Balanced-4",
+    "sha256": "882266130d1431def4ad137e122bf8db83ee3fe09ab5f5afce9f646f2c021f47",
+    "vocoder": "f32",
+    "matrices": {
+      "4": 169
+    }
+  },
+  {
+    "id": "Studio-8",
+    "bytes": 1382162537,
+    "path": "Models/Studio/Studio-8",
+    "sha256": "25054ce3c376eee57f0982ebc81b41fba2796f15b35087652914095e13e8be5f",
+    "vocoder": "f32",
+    "matrices": {
+      "8": 169
+    }
+  },
+  {
+    "id": "Lite-4",
+    "bytes": 748436513,
+    "path": "Models/Lite/Lite-4",
+    "sha256": "01ff4587b4ecb443674bc584aef6fa20c38c912da9063bb8a57d523c15352ec3",
+    "vocoder": "f16",
+    "matrices": {
+      "4": 169
+    }
+  },
+  {
+    "id": "Nano-3E",
+    "bytes": 498271600,
+    "path": "Models/Nano/Nano-3E",
+    "sha256": "6e6f1e4edaf8c1e26add3d65c79fb4af3100bba0ee16c0265071c0335808ef33",
+    "vocoder": "v8",
+    "matrices": {
+      "2": 1,
+      "3": 168,
+      "8": 11
+    }
+  },
+  {
+    "id": "Nano-3V",
+    "bytes": 497151344,
+    "path": "Models/Nano/Nano-3V",
+    "sha256": "e85575699f5d450bd6ef54b443b0c3ababee7dc8e33bdb017a0e568154c76513",
+    "vocoder": "v4",
+    "matrices": {
+      "3": 169,
+      "8": 11
+    }
+  },
+  {
+    "id": "Nano-2",
+    "bytes": 484320594,
+    "path": "Models/Nano/Nano-2",
+    "sha256": "2c20473ccec254cfcbd4479d1e32bf88e296e9e9c774c35bb2655a8b69f5b78e",
+    "vocoder": "f16",
+    "matrices": {
+      "2": 169
+    }
+  },
+  {
+    "id": "Lite-2",
+    "bytes": 575712916,
+    "path": "Models/Lite/Lite-2",
+    "sha256": "86829ef477361c6dd2edc00b4c2e2877dddc21ccffb265e8a30ae29f449ad053",
+    "vocoder": "f32",
+    "matrices": {
+      "2": 169
+    }
+  },
+  {
+    "id": "Lite-3",
+    "bytes": 710121200,
+    "path": "Models/Lite/Lite-3",
+    "sha256": "a1aed09d2980c65e20c989c6b4129ff3430b8e3f1feaa8fda5995330ba76f75f",
+    "vocoder": "f32",
+    "matrices": {
+      "3": 169
+    }
+  },
+  {
+    "id": "Lite-4C",
+    "bytes": 719535198,
+    "path": "Models/Lite/Lite-4C",
+    "sha256": "a5e970a3706d83b55fc945cc2db3a8e3a3d9dc0ffc28f8c9a8b0218d2f9bb759",
+    "vocoder": "f16",
+    "matrices": {
+      "4": 169
+    }
+  },
+  {
+    "id": "Balanced-4F",
+    "bytes": 911733681,
+    "path": "Models/Balanced/Balanced-4F",
+    "sha256": "9b9ade46d9d5887f2715acb25d601a9d92bc2108a4513d6ff139414157ba2f9a",
+    "vocoder": "f32",
+    "matrices": {
+      "4": 169
+    }
+  },
+  {
+    "id": "Balanced-4D",
+    "bytes": 948338575,
+    "path": "Models/Balanced/Balanced-4D",
+    "sha256": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+    "vocoder": "f32",
+    "matrices": {
+      "4": 121,
+      "8": 48
+    }
+  },
+  {
+    "id": "Balanced-5",
+    "bytes": 978937734,
+    "path": "Models/Balanced/Balanced-5",
+    "sha256": "3c019fd1ceaa633140847f2a0a86983837baccee3685a697921edd06fda962df",
+    "vocoder": "f32",
+    "matrices": {
+      "5": 169
+    }
+  },
+  {
+    "id": "Balanced-6C",
+    "bytes": 988351664,
+    "path": "Models/Balanced/Balanced-6C",
+    "sha256": "1061fdd6713dfa14bb846bf0e206d553f9b27c9e776d52f3f682816050a24f81",
+    "vocoder": "f16",
+    "matrices": {
+      "6": 169
+    }
+  },
+  {
+    "id": "Studio-6",
+    "bytes": 1113345960,
+    "path": "Models/Studio/Studio-6",
+    "sha256": "1275eb333aceb732eee343341a63bc8e207c2292b1b2d88eff62f80412e6f8cc",
+    "vocoder": "f32",
+    "matrices": {
+      "6": 169
+    }
+  },
+  {
+    "id": "Nano-Adaptive",
+    "bytes": 499582494,
+    "path": "Models/Nano/Nano-Adaptive",
+    "sha256": "6aca8cc22869c5234a87e36dc3604aa17ac487d5da9d9d2d9da22b7aeb3f0c16",
+    "vocoder": "v8",
+    "matrices": {
+      "2": 15,
+      "3": 99,
+      "4": 66
+    }
+  },
+  {
+    "id": "Lite-Adaptive",
+    "bytes": 749574949,
+    "path": "Models/Lite/Lite-Adaptive",
+    "sha256": "e706fa29890dc3c8fc9bfbc793fd73975b7ad5421cc409063af749da2fd91731",
+    "vocoder": "f16",
+    "matrices": {
+      "3": 4,
+      "4": 43,
+      "5": 99,
+      "2": 1,
+      "6": 33
+    }
+  },
+  {
+    "id": "Balanced-Adaptive",
+    "bytes": 999598928,
+    "path": "Models/Balanced/Balanced-Adaptive",
+    "sha256": "13cd6800358e4f18ee2eed29868699249e1145ccc5e3fc3a9d1bc82480054f44",
+    "vocoder": "f16",
+    "matrices": {
+      "5": 12,
+      "6": 103,
+      "8": 65
+    }
+  },
+  {
+    "id": "Studio-Adaptive",
+    "bytes": 1499575756,
+    "path": "Models/Studio/Studio-Adaptive",
+    "sha256": "f52905f96ed14097472467425ec9b952de76551a635cbc1a06a7f2c1edfb59aa",
+    "vocoder": "f32",
+    "matrices": {
+      "8": 134
+    }
+  }
+]

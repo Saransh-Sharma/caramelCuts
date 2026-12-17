@@ -1,0 +1,5 @@
+# Preserve the CSV writer's CRLF record delimiters and checksummed binary assets.
+*.csv -text whitespace=cr-at-eol
+*.wav binary
+*.png binary
+*.safetensors binary

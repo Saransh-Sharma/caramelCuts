@@ -1,0 +1,5 @@
+.xcode/
+.logs/
+.runs/
+.DS_Store
+xcuserdata/

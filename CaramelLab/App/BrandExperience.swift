@@ -66,6 +66,22 @@ struct BrandExperience: ViewModifier {
                 if empty && UserDefaults.standard.object(forKey: "selected") == nil { page = .welcome }
                 else { introduced = true }
             }
+            #if targetEnvironment(simulator) || LAB_REVIEW
+            .task {
+                guard let route = ProcessInfo.processInfo.environment["LAB_REVIEW_SCREEN"],
+                      ProcessInfo.processInfo.environment["CARAMEL_JOB"] == nil else { return }
+                lab.start()
+                try? await Task.sleep(for: .milliseconds(300))
+                if let tab = SectionID(rawValue: route) { lab.tab = tab }
+                else if route == "Settings" { page = .settings }
+                else if route == "Welcome" { page = .welcome }
+                else if let sheet = WorkspaceSheet(rawValue: route) { sheet.present() }
+                else if route == "Blind", lab.hasReference {
+                    lab.tab = .listen
+                    lab.compare([Studio.reference("Original", "live"), Studio.reference("Balanced-4D", "live")])
+                }
+            }
+            #endif
             .sheet(item: $page, onDismiss: {
                 introduced = true
                 if lab.playingSample { lab.stop() }

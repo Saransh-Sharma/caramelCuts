@@ -7,6 +7,7 @@
   "scripts": {
     "compose": "node tools/compose.mjs",
     "render": "node tools/render.mjs",
+    "posters": "node tools/proof.mjs --posters",
     "proof": "node tools/proof.mjs",
     "verify": "node tools/verify.mjs"
   },

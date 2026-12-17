@@ -413,7 +413,7 @@ final class Studio {
         }
     }
 
-    private func perform(_ purpose: String, _ action: @MainActor @escaping () async throws -> Void) {
+    private func perform(_ purpose: String, hasStartedWork: Bool = false, _ action: @MainActor @escaping () async throws -> Void) {
         guard task == nil else { return }
         busy = purpose
         status = "Preparing"
@@ -431,7 +431,9 @@ final class Studio {
                 comparisonProgress = 0
             }
             do {
-                try Task.checkCancellation()
+                // A prestarted request must always enter its cancellation
+                // handler and join the worker, even after an immediate Stop.
+                if !hasStartedWork { try Task.checkCancellation() }
                 try await action()
             } catch {
                 if Task.isCancelled || error is CancellationError {
@@ -535,7 +537,24 @@ final class Studio {
         // Muting affects the output samples only, never the saved file or a job.
         let muted = ProcessInfo.processInfo.environment["CARAMEL_UI_MUTE"] == "1"
         let requested = labClock(), preparedEarlier = preparedForSelection
-        perform("speak") { [self] in
+        let file = Library.audio.appending(path: "\(model.id)-\(prompt.steps)steps-\(UUID().uuidString).wav")
+        let sidecar = file.deletingPathExtension().appendingPathExtension("json")
+        let meter = StudioMeter()
+        // SwiftUI may spend several hundred milliseconds updating controls
+        // for the previous take. Start a loaded engine before invalidating
+        // those views. Only immutable inputs and the locked meter cross over.
+        let startAudio: @Sendable (CaramelEngine) -> Task<(AudioMetrics, Double), Error> = { engine in
+            Task.detached(priority: .userInitiated) {
+                let delay = millis(requested)
+                let metrics = try await Speech.synthesize(engine: engine, prompt: prompt, voice: readVoice,
+                    seed: useSeed, file: file, muted: muted, buffered: policy == .buffered,
+                    progressive: policy == .adaptive, meter: meter)
+                return (metrics, delay)
+            }
+        }
+        let cached = activeModelID == model.id ? engine : nil
+        let pending = cached.map(startAudio)
+        perform("speak", hasStartedWork: pending != nil) { [self] in
             let token = UUID()
             progressID = token
             let oldPosition = transport.playedSeconds
@@ -544,14 +563,11 @@ final class Studio {
             defer {
                 if !published { transport.ready(savedEnvelope, at: oldPosition) }
             }
-            let needsLoad = activeModelID != model.id || engine == nil
+            let engine: CaramelEngine
             let loadStart = labClock()
-            let engine = try await obtain(model)
-            let loadMs = needsLoad ? millis(loadStart) : 0
+            if let cached { engine = cached } else { engine = try await obtain(model) }
+            let loadMs = cached == nil ? millis(loadStart) : 0
             status = "Generating audio"
-            let file = Library.audio.appending(path: "\(model.id)-\(prompt.steps)steps-\(UUID().uuidString).wav")
-            let sidecar = file.deletingPathExtension().appendingPathExtension("json")
-            let meter = StudioMeter()
             let updates = observe(meter, token: token)
             defer {
                 updates.cancel()
@@ -560,10 +576,10 @@ final class Studio {
                     try? FileManager.default.removeItem(at: sidecar)
                 }
             }
-            let beforeAudioMs = millis(requested)
-            let result = try await Speech.synthesize(engine: engine, prompt: prompt, voice: readVoice,
-                seed: useSeed, file: file, muted: muted, buffered: policy == .buffered,
-                progressive: policy == .adaptive, meter: meter)
+            let worker = pending ?? startAudio(engine)
+            let (result, beforeAudioMs) = try await withTaskCancellationHandler {
+                try await worker.value
+            } onCancel: { worker.cancel() }
             try Task.checkCancellation()
             let textHash = SHA256.hash(data: Data(prompt.text.utf8)).map { String(format: "%02x", $0) }.joined()
             let waitMs = result.estimatedAudibleMs.map { beforeAudioMs + $0 }

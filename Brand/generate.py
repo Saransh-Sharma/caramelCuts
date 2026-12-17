@@ -27,7 +27,7 @@ def sources():
         for dark, value in enumerate(variants):
             rgb = bytes.fromhex(value[1:])
             components = {ch: f"{n / 255:.8f}" for ch, n in zip(("red","green","blue"), rgb)}
-            entry = {"idiom": "universal", "color": {"color-space": "srgb", "components": dict(components, alpha="1")}}
+            entry = {"idiom": "universal", "color": {"color-space": "srgb", "components": dict(components, alpha="1.000")}}
             if dark:
                 entry["appearances"] = DARK
             values.append(entry)

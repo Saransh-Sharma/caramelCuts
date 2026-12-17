@@ -1,0 +1,176 @@
+{
+  "config": {
+    "model": "Balanced-4D",
+    "model_hash": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+    "binary_sha256": "f2ea36cac0a64bd79f638651ed6d9526455eb1cdc0b622410d7880f13576dca1",
+    "prompt": {
+      "id": "dev_003",
+      "text": "Um, can we start that again?",
+      "mode": "live",
+      "tone": "normal",
+      "category": "repair"
+    },
+    "voice": "male",
+    "seed": 697,
+    "schedule": "reference",
+    "steps": 7,
+    "kind": "stream",
+    "repeats": 3,
+    "profiled": false,
+    "early": true
+  },
+  "runs": [
+    {
+      "audio_s": 2.24,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.08974991645663977,
+        0.20653216633945704,
+        0.3310889583081007,
+        0.4541740408167243,
+        0.5811780411750078,
+        0.7076015416532755,
+        0.8280008742585778,
+        0.8848056243732572
+      ],
+      "chunk_frames": [
+        7680,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        7680
+      ],
+      "early": true,
+      "load_ms": 177.29249969124794,
+      "load_peak_mlx_bytes": 1051845838,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1206465592,
+      "preroll_ms": 89.74991645663977,
+      "profiled": false,
+      "rtf": 0.3952900479946817,
+      "run": 1,
+      "script": false,
+      "seed": 697,
+      "segments": [
+        {
+          "frames": 107520,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 89.74991645663977,
+      "voice": "caramel-2-male",
+      "wall_s": 0.8854497075080872
+    },
+    {
+      "audio_s": 2.24,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.07221195846796036,
+        0.1948286248371005,
+        0.31767112482339144,
+        0.4404893331229687,
+        0.5643500834703445,
+        0.6859662085771561,
+        0.8089685831218958,
+        0.8655270412564278
+      ],
+      "chunk_frames": [
+        7680,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        7680
+      ],
+      "early": true,
+      "load_ms": 177.29249969124794,
+      "load_peak_mlx_bytes": 1051845838,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1206274520,
+      "preroll_ms": 72.21195846796036,
+      "profiled": false,
+      "rtf": 0.38644553569611156,
+      "run": 2,
+      "script": false,
+      "seed": 697,
+      "segments": [
+        {
+          "frames": 107520,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 72.21195846796036,
+      "voice": "caramel-2-male",
+      "wall_s": 0.86563799995929
+    },
+    {
+      "audio_s": 2.24,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.07250504102557898,
+        0.1941825831308961,
+        0.3195189582183957,
+        0.4507879167795181,
+        0.5710492497310042,
+        0.6929031666368246,
+        0.8156902082264423,
+        0.8746179584413767
+      ],
+      "chunk_frames": [
+        7680,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        7680
+      ],
+      "early": true,
+      "load_ms": 177.29249969124794,
+      "load_peak_mlx_bytes": 1051845838,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1206264520,
+      "preroll_ms": 72.50504102557898,
+      "profiled": false,
+      "rtf": 0.3905110119376331,
+      "run": 3,
+      "script": false,
+      "seed": 697,
+      "segments": [
+        {
+          "frames": 107520,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 72.50504102557898,
+      "voice": "caramel-2-male",
+      "wall_s": 0.8747446667402983
+    }
+  ],
+  "wav": "Benchmarks/Mac/native-screen/after-release/Balanced-4D__dev_003__male__reference.wav",
+  "wav_sha256": "15d7fc2b3045d7e803d61e604b62b55a294b18bb8c624a00fe8e9d9748260810"
+}

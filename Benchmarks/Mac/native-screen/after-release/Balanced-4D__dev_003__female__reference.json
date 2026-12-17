@@ -1,0 +1,164 @@
+{
+  "config": {
+    "model": "Balanced-4D",
+    "model_hash": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+    "binary_sha256": "f2ea36cac0a64bd79f638651ed6d9526455eb1cdc0b622410d7880f13576dca1",
+    "prompt": {
+      "id": "dev_003",
+      "text": "Um, can we start that again?",
+      "mode": "live",
+      "tone": "normal",
+      "category": "repair"
+    },
+    "voice": "female",
+    "seed": 697,
+    "schedule": "reference",
+    "steps": 7,
+    "kind": "stream",
+    "repeats": 3,
+    "profiled": false,
+    "early": true
+  },
+  "runs": [
+    {
+      "audio_s": 1.76,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.08502066601067781,
+        0.20741054136306047,
+        0.3326897080987692,
+        0.45693579129874706,
+        0.5843805409967899,
+        0.7029654160141945
+      ],
+      "chunk_frames": [
+        7680,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360
+      ],
+      "early": true,
+      "load_ms": 170.19920889288187,
+      "load_peak_mlx_bytes": 1051845838,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1206217208,
+      "preroll_ms": 85.02066601067781,
+      "profiled": false,
+      "rtf": 0.3994476563424211,
+      "run": 1,
+      "script": false,
+      "seed": 697,
+      "segments": [
+        {
+          "frames": 84480,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 85.02066601067781,
+      "voice": "caramel-2-female",
+      "wall_s": 0.7030278751626611
+    },
+    {
+      "audio_s": 1.76,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.07038554176688194,
+        0.19595891702920198,
+        0.31677095871418715,
+        0.4396742498502135,
+        0.5643864581361413,
+        0.680457666516304
+      ],
+      "chunk_frames": [
+        7680,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360
+      ],
+      "early": true,
+      "load_ms": 170.19920889288187,
+      "load_peak_mlx_bytes": 1051845838,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1206262872,
+      "preroll_ms": 70.38554176688194,
+      "profiled": false,
+      "rtf": 0.386703764194284,
+      "run": 2,
+      "script": false,
+      "seed": 697,
+      "segments": [
+        {
+          "frames": 84480,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 70.38554176688194,
+      "voice": "caramel-2-female",
+      "wall_s": 0.6805986249819398
+    },
+    {
+      "audio_s": 1.76,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.0730032492429018,
+        0.19406462460756302,
+        0.31520374957472086,
+        0.4384203748777509,
+        0.5654985001310706,
+        0.6827819580212235
+      ],
+      "chunk_frames": [
+        7680,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360
+      ],
+      "early": true,
+      "load_ms": 170.19920889288187,
+      "load_peak_mlx_bytes": 1051845838,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1206258264,
+      "preroll_ms": 73.0032492429018,
+      "profiled": false,
+      "rtf": 0.38833401949060237,
+      "run": 3,
+      "script": false,
+      "seed": 697,
+      "segments": [
+        {
+          "frames": 84480,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 73.0032492429018,
+      "voice": "caramel-2-female",
+      "wall_s": 0.6834678743034601
+    }
+  ],
+  "wav": "Benchmarks/Mac/native-screen/after-release/Balanced-4D__dev_003__female__reference.wav",
+  "wav_sha256": "4c37a88b412d207c1303be19c637fd267a4dcfb5d73ef64b03af3a4b7dff6d01"
+}

@@ -1,0 +1,113 @@
+{
+  "config": {
+    "model": "Balanced-4D",
+    "model_hash": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+    "binary_sha256": "72b03a021a29ad16e4d17189642ebcbdf2446b103e9607409293a0718134e400",
+    "prompt": {
+      "id": "dev_003",
+      "text": "Um, can we start that again?",
+      "mode": "live",
+      "tone": "normal",
+      "category": "repair"
+    },
+    "voice": "male",
+    "seed": 697,
+    "schedule": "reference",
+    "steps": 7,
+    "kind": "stream",
+    "repeats": 3,
+    "profiled": false,
+    "early": true
+  },
+  "runs": [
+    {
+      "audio_s": 2.24,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.08923520799726248,
+        0.2122011659666896,
+        0.33403699938207865,
+        0.4613644164055586,
+        0.5863206665962934,
+        0.7169398749247193,
+        0.8385929577052593,
+        0.9003759576007724
+      ],
+      "early": true,
+      "load_ms": 187.72508390247822,
+      "load_peak_mlx_bytes": 1051845760,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1203466676,
+      "preroll_ms": 89.23520799726248,
+      "rtf": 0.4022417224145361,
+      "run": 1,
+      "seed": 697,
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 89.23520799726248,
+      "voice": "caramel-2-male",
+      "wall_s": 0.9010214582085609
+    },
+    {
+      "audio_s": 2.24,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.0711038326844573,
+        0.19603204168379307,
+        0.3261504163965583,
+        0.49543945770710707,
+        0.621311791241169,
+        0.7474776664748788,
+        0.8732586661353707,
+        0.9373722914606333
+      ],
+      "early": true,
+      "load_ms": 187.72508390247822,
+      "load_peak_mlx_bytes": 1051845760,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1203483652,
+      "preroll_ms": 71.1038326844573,
+      "rtf": 0.4186621838016435,
+      "run": 2,
+      "seed": 697,
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 71.1038326844573,
+      "voice": "caramel-2-male",
+      "wall_s": 0.9378032917156816
+    },
+    {
+      "audio_s": 2.24,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.07523404154926538,
+        0.19894520845264196,
+        0.32731612492352724,
+        0.45256470888853073,
+        0.5802458757534623,
+        0.7040051249787211,
+        0.8281477922573686,
+        0.8953173756599426
+      ],
+      "early": true,
+      "load_ms": 187.72508390247822,
+      "load_peak_mlx_bytes": 1051845760,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1203500836,
+      "preroll_ms": 75.23404154926538,
+      "rtf": 0.39984434552025044,
+      "run": 3,
+      "seed": 697,
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 75.23404154926538,
+      "voice": "caramel-2-male",
+      "wall_s": 0.8956513339653611
+    }
+  ],
+  "wav": "Benchmarks/Mac/native-screen/before-release/Balanced-4D__dev_003__male__reference.wav",
+  "wav_sha256": "15d7fc2b3045d7e803d61e604b62b55a294b18bb8c624a00fe8e9d9748260810"
+}

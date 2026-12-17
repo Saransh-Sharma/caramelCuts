@@ -1,0 +1,148 @@
+{
+  "config": {
+    "model": "Balanced-4D",
+    "model_hash": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+    "binary_sha256": "f2ea36cac0a64bd79f638651ed6d9526455eb1cdc0b622410d7880f13576dca1",
+    "prompt": {
+      "id": "dev_003",
+      "text": "Um, can we start that again?",
+      "mode": "live",
+      "tone": "normal",
+      "category": "repair"
+    },
+    "voice": "male",
+    "seed": 697,
+    "schedule": "reference",
+    "steps": 7,
+    "kind": "stream",
+    "repeats": 2,
+    "profiled": true,
+    "early": true
+  },
+  "runs": [
+    {
+      "audio_s": 2.24,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.09003658313304186,
+        0.21360479202121496,
+        0.33851258363574743,
+        0.4636562913656235,
+        0.5868698330596089,
+        0.7092450838536024,
+        0.8324455004185438,
+        0.8909776248037815
+      ],
+      "chunk_frames": [
+        7680,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        7680
+      ],
+      "early": true,
+      "load_ms": 196.91087491810322,
+      "load_peak_mlx_bytes": 1051845838,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1206244216,
+      "preroll_ms": 90.03658313304186,
+      "profiled": true,
+      "rtf": 0.3978907180550907,
+      "run": 1,
+      "script": false,
+      "seed": 697,
+      "segments": [
+        {
+          "frames": 107520,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "stages": {
+        "autoregressive_ms": 131.057082,
+        "autoregressive_updates": 13,
+        "chunks": 8,
+        "flow_evaluations": 84,
+        "flow_ms": 578.64454,
+        "patches": 14,
+        "prefill_ms": 19.209584,
+        "segments": 1,
+        "vocoder_ms": 160.704541
+      },
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 90.03658313304186,
+      "voice": "caramel-2-male",
+      "wall_s": 0.8912752084434032
+    },
+    {
+      "audio_s": 2.24,
+      "cap_hit": false,
+      "chunk_arrivals_s": [
+        0.07704320829361677,
+        0.20087908394634724,
+        0.3239036248996854,
+        0.4494799170643091,
+        0.5702451672405005,
+        0.6933972500264645,
+        0.8170851254835725,
+        0.8736248752102256
+      ],
+      "chunk_frames": [
+        7680,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        15360,
+        7680
+      ],
+      "early": true,
+      "load_ms": 196.91087491810322,
+      "load_peak_mlx_bytes": 1051845838,
+      "model": "Balanced-4D",
+      "narration": false,
+      "peak_mlx_bytes": 1206252664,
+      "preroll_ms": 77.04320829361677,
+      "profiled": true,
+      "rtf": 0.39003084072776667,
+      "run": 2,
+      "script": false,
+      "seed": 697,
+      "segments": [
+        {
+          "frames": 107520,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "stages": {
+        "autoregressive_ms": 129.41133399999998,
+        "autoregressive_updates": 13,
+        "chunks": 8,
+        "flow_evaluations": 84,
+        "flow_ms": 578.1206249999999,
+        "patches": 14,
+        "prefill_ms": 9.476083,
+        "segments": 1,
+        "vocoder_ms": 155.631832
+      },
+      "steps": 7,
+      "tone": "normal",
+      "ttfa_ms": 77.04320829361677,
+      "voice": "caramel-2-male",
+      "wall_s": 0.8736690832301974
+    }
+  ],
+  "wav": "Benchmarks/Mac/native-screen/profile-release/Balanced-4D__dev_003__male__reference.wav",
+  "wav_sha256": "15d7fc2b3045d7e803d61e604b62b55a294b18bb8c624a00fe8e9d9748260810"
+}

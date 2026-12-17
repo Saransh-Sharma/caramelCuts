@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "Nano-2",
+      "sha256": "2c20473ccec254cfcbd4479d1e32bf88e296e9e9c774c35bb2655a8b69f5b78e",
+      "short": "Nano 2",
+      "name": "Caramel-2 Nano 2",
+      "family": "Nano",
+      "evidence": "Experimental",
+      "bytes": 484320594,
+      "cover": "Caramel-2-Nano-2-MLX.svg"
+    },
+    {
+      "id": "Nano-3V",
+      "sha256": "e85575699f5d450bd6ef54b443b0c3ababee7dc8e33bdb017a0e568154c76513",
+      "short": "Nano 3V",
+      "name": "Caramel-2 Nano 3V",
+      "family": "Nano",
+      "evidence": "Experimental",
+      "bytes": 497151344,
+      "cover": "Caramel-2-Nano-3V-MLX.svg"
+    },
+    {
+      "id": "Nano-3E",
+      "sha256": "6e6f1e4edaf8c1e26add3d65c79fb4af3100bba0ee16c0265071c0335808ef33",
+      "short": "Nano 3E",
+      "name": "Caramel-2 Nano 3E",
+      "family": "Nano",
+      "evidence": "Experimental",
+      "bytes": 498271600,
+      "cover": "Caramel-2-Nano-3E-MLX.svg"
+    },
+    {
+      "id": "Nano-Adaptive",
+      "sha256": "6aca8cc22869c5234a87e36dc3604aa17ac487d5da9d9d2d9da22b7aeb3f0c16",
+      "short": "Nano Adaptive",
+      "name": "Caramel-2 Nano Adaptive",
+      "family": "Nano",
+      "evidence": "Experimental",
+      "bytes": 499582494,
+      "cover": "Caramel-2-Nano-Adaptive-MLX.svg"
+    },
+    {
+      "id": "Lite-2",
+      "sha256": "86829ef477361c6dd2edc00b4c2e2877dddc21ccffb265e8a30ae29f449ad053",
+      "short": "Mini 2",
+      "name": "Caramel-2 Mini 2",
+      "family": "Mini",
+      "evidence": "Experimental",
+      "bytes": 575712916,
+      "cover": "Caramel-2-Mini-2-MLX.svg"
+    },
+    {
+      "id": "Lite-3",
+      "sha256": "a1aed09d2980c65e20c989c6b4129ff3430b8e3f1feaa8fda5995330ba76f75f",
+      "short": "Mini 3",
+      "name": "Caramel-2 Mini 3",
+      "family": "Mini",
+      "evidence": "Experimental",
+      "bytes": 710121200,
+      "cover": "Caramel-2-Mini-3-MLX.svg"
+    },
+    {
+      "id": "Lite-4C",
+      "sha256": "a5e970a3706d83b55fc945cc2db3a8e3a3d9dc0ffc28f8c9a8b0218d2f9bb759",
+      "short": "Mini 4C",
+      "name": "Caramel-2 Mini 4C",
+      "family": "Mini",
+      "evidence": "Mac pilot",
+      "bytes": 719535198,
+      "cover": "Caramel-2-Mini-4C-MLX.svg"
+    },
+    {
+      "id": "Lite-4",
+      "sha256": "01ff4587b4ecb443674bc584aef6fa20c38c912da9063bb8a57d523c15352ec3",
+      "short": "Mini 4",
+      "name": "Caramel-2 Mini 4",
+      "family": "Mini",
+      "evidence": "Mac pilot",
+      "bytes": 748436513,
+      "cover": "Caramel-2-Mini-4-MLX.svg"
+    },
+    {
+      "id": "Lite-Adaptive",
+      "sha256": "e706fa29890dc3c8fc9bfbc793fd73975b7ad5421cc409063af749da2fd91731",
+      "short": "Mini Adaptive",
+      "name": "Caramel-2 Mini Adaptive",
+      "family": "Mini",
+      "evidence": "iPhone sample",
+      "bytes": 749574949,
+      "cover": "Caramel-2-Mini-Adaptive-MLX.svg"
+    },
+    {
+      "id": "Balanced-4",
+      "sha256": "882266130d1431def4ad137e122bf8db83ee3fe09ab5f5afce9f646f2c021f47",
+      "short": "Core 4",
+      "name": "Caramel-2 Core 4",
+      "family": "Core",
+      "evidence": "Mac pilot",
+      "bytes": 844529510,
+      "cover": "Caramel-2-Core-4-MLX.svg"
+    },
+    {
+      "id": "Balanced-4F",
+      "sha256": "9b9ade46d9d5887f2715acb25d601a9d92bc2108a4513d6ff139414157ba2f9a",
+      "short": "Core 4F",
+      "name": "Caramel-2 Core 4F",
+      "family": "Core",
+      "evidence": "Mac pilot",
+      "bytes": 911733681,
+      "cover": "Caramel-2-Core-4F-MLX.svg"
+    },
+    {
+      "id": "Balanced-4D",
+      "sha256": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+      "short": "Core 4D",
+      "name": "Caramel-2 Core 4D",
+      "family": "Core",
+      "evidence": "iPhone sample",
+      "bytes": 948338575,
+      "cover": "Caramel-2-Core-4D-MLX.svg"
+    },
+    {
+      "id": "Balanced-5",
+      "sha256": "3c019fd1ceaa633140847f2a0a86983837baccee3685a697921edd06fda962df",
+      "short": "Core 5",
+      "name": "Caramel-2 Core 5",
+      "family": "Core",
+      "evidence": "iPhone sample",
+      "bytes": 978937734,
+      "cover": "Caramel-2-Core-5-MLX.svg"
+    },
+    {
+      "id": "Balanced-6C",
+      "sha256": "1061fdd6713dfa14bb846bf0e206d553f9b27c9e776d52f3f682816050a24f81",
+      "short": "Core 6C",
+      "name": "Caramel-2 Core 6C",
+      "family": "Core",
+      "evidence": "Mac pilot",
+      "bytes": 988351664,
+      "cover": "Caramel-2-Core-6C-MLX.svg"
+    },
+    {
+      "id": "Balanced-Adaptive",
+      "sha256": "13cd6800358e4f18ee2eed29868699249e1145ccc5e3fc3a9d1bc82480054f44",
+      "short": "Core Adaptive",
+      "name": "Caramel-2 Core Adaptive",
+      "family": "Core",
+      "evidence": "Mac pilot",
+      "bytes": 999598928,
+      "cover": "Caramel-2-Core-Adaptive-MLX.svg"
+    },
+    {
+      "id": "Studio-6",
+      "sha256": "1275eb333aceb732eee343341a63bc8e207c2292b1b2d88eff62f80412e6f8cc",
+      "short": "Studio 6",
+      "name": "Caramel-2 Studio 6",
+      "family": "Studio",
+      "evidence": "Mac pilot",
+      "bytes": 1113345960,
+      "cover": "Caramel-2-Studio-6-MLX.svg"
+    },
+    {
+      "id": "Studio-8",
+      "sha256": "25054ce3c376eee57f0982ebc81b41fba2796f15b35087652914095e13e8be5f",
+      "short": "Studio 8",
+      "name": "Caramel-2 Studio 8",
+      "family": "Studio",
+      "evidence": "Mac pilot",
+      "bytes": 1382162537,
+      "cover": "Caramel-2-Studio-8-MLX.svg"
+    },
+    {
+      "id": "Studio-Adaptive",
+      "sha256": "f52905f96ed14097472467425ec9b952de76551a635cbc1a06a7f2c1edfb59aa",
+      "short": "Studio Adaptive",
+      "name": "Caramel-2 Studio Adaptive",
+      "family": "Studio",
+      "evidence": "Mac pilot",
+      "bytes": 1499575756,
+      "cover": "Caramel-2-Studio-Adaptive-MLX.svg"
+    },
+    {
+      "id": "Balanced-4DPlus",
+      "short": "Core 4D Plus",
+      "name": "Caramel-2 Core 4D Plus",
+      "family": "Core",
+      "evidence": "Experimental",
+      "bytes": 999815041,
+      "sha256": "cd4c1ff95f936f8c8c600859e47dcf0a5209964d7fdca28cfc2717b3a264cbf9",
+      "cover": "Caramel-2-Core-4DPlus-MLX.svg"
+    },
+    {
+      "id": "Original",
+      "short": "Original",
+      "name": "Caramel-2 by Cloudy",
+      "family": "Reference",
+      "evidence": "Reference",
+      "bytes": 2390184090,
+      "sha256": "349924e4315d6112227bc76f8154648f1e7db47c43f9915b9bc93f77b1d15249",
+      "cover": null
+    }
+  ]
+}

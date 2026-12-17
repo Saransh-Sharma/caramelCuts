@@ -1,7 +1,7 @@
 .cache/
-.tools/
-.venv/
-.raters/
+/.tools
+/.venv
+/.raters
 .DS_Store
 __pycache__/
 *.pyc
@@ -12,12 +12,12 @@ logs/
 .build/
 DerivedData/
 xcuserdata/
-/Models/
+/Models
 AudioComparisons/
 Benchmarks/Mac/
 Benchmarks/iPhone/
 Benchmarks/iPad/
-upstream/
+/upstream
 *.safetensors
 *.wav
 

@@ -3,3 +3,6 @@
 *.wav binary
 *.png binary
 *.safetensors binary
+
+*.ttf binary
+*.flac binary

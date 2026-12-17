@@ -2,6 +2,9 @@
 from pathlib import Path
 from zipfile import ZipFile,ZIP_DEFLATED,ZIP_STORED
 import argparse,json,hashlib,subprocess,os
+import posixpath
+import re
+from urllib.parse import unquote, urlsplit
 root=Path(__file__).resolve().parents[1]
 dist=root/'Build/Transfer'
 def sha(stream):
@@ -56,11 +59,10 @@ def published_entries(files):
             entries[key]=root/key
     return entries
 
-def pack_audio(source_root=root, curated=False):
-    from bench_page import checked_bytes, media_path, render_dashboard
-    from build import curated_snapshot, full_snapshot
-    data=curated_snapshot() if curated else full_snapshot(source_root)
-    files=['LICENSE','NOTICE','README.md','Reports/Rankings.md','Reports/rankings.json','Reports/comparison.csv',
+def listening_files():
+    files=['LICENSE','NOTICE','Reports/Rankings.md','Reports/rankings.json','Reports/comparison.csv',
+           'Reports/player-smoke.json','Reports/iPhone.md','Reports/iphone-scripts.json',
+           'Reports/LongScripts.md','Reports/startup-replay.md','Brand/Samples/sources.json',
            'Reports/native.csv','Reports/native-narration.csv','Reports/devices.csv','Reports/Upgrade.html',
            'Reports/Quality-Performance.md','Reports/models.json','Reports/refinement.json',
            'Reports/Audio/Original-stream.wav','Reports/Audio/Original-default.wav',
@@ -69,6 +71,68 @@ def pack_audio(source_root=root, curated=False):
     for pattern in ('Brand/Fonts/*.txt','Brand/Headers/*.svg','Brand/Covers/*.svg','Brand/Samples/*',
                     'Reports/Models/*.md','Reports/Manifests/*.json','Reports/native-*.json'):
         files.extend(p.relative_to(root).as_posix() for p in root.glob(pattern) if not p.name.startswith('.'))
+    return sorted(set(files)), required
+
+
+def listening_docs(entries, count):
+    """Adapt archive navigation only. Keep source docs and measurement files intact."""
+    entries['README.md'] = f'''![The Listening Bench](Brand/Headers/the-listening-bench.svg)
+
+# The Listening Bench · Bits & Breath
+
+Extract the entire folder and start at low volume. Both pages play recordings offline.
+
+- [Compare editions](Reports/index.html) with {count} matched Mac recordings.
+- [Listen blind](Reports/Upgrade.html) with 81 comparisons and 58 embedded recordings.
+- [Browse Caramel Cuts](Reports/Models/README.md) for package names, sizes and evidence.
+- [Read the study](Reports/Quality-Performance.md) and [selection rules](Reports/Rankings.md).
+- [Check the iPhone examples](Reports/iPhone.md) or [read the longer scripts](Reports/LongScripts.md).
+
+This archive preserves a partial study. It omits model weights, developer tools and private
+device traces. External credits and upstream links require a network connection.
+
+Caramel-2 by Cloudy · [License](LICENSE) · [Notices](NOTICE)
+'''
+    def text(value):
+        if isinstance(value,Path):
+            return value.read_text(encoding='utf-8')
+        return value.decode('utf-8') if isinstance(value,bytes) else value
+
+    # The published iPhone examples are the same files under their public names.
+    samples = {s['source']:'Brand/Samples/'+s['file']
+               for s in json.loads(text(entries['Brand/Samples/sources.json']))}
+    for path in [k for k in entries if k.endswith('.md')]:
+        folder = posixpath.dirname(path)
+        def link(match):
+            label, ref = match.groups()
+            url = urlsplit(ref)
+            if url.scheme in ('https','http','mailto') or not url.path:
+                return match.group()
+            target = posixpath.normpath(posixpath.join(folder, unquote(url.path)))
+            if target in entries:
+                return match.group()
+            if target in samples and samples[target] in entries:
+                return f'[{label}]({posixpath.relpath(samples[target], folder)})'
+            if target.startswith(('Benchmarks/iPhone/','CaramelLab/')) or target.endswith('.command'):
+                # Preserve historical labels and observations without presenting
+                # local scripts or unpublished raw data as downloads.
+                return label + (' (local recording only)' if target.endswith('.wav') else '')
+            raise ValueError(f'Unresolved listening guide link in {path}: {ref}')
+
+        source = text(entries[path])
+        portable = re.sub(r'\[([^\]\n]+)\]\(([^)\n]+)\)', link, source)
+        if portable != source:
+            home = posixpath.relpath('README.md', folder)
+            note = ('> Offline edition · The app, setup commands and private device traces '
+                    f'are outside this archive. [Back to the listening guide]({home})')
+            entries[path] = portable.replace('\n', '\n\n'+note+'\n', 1)
+
+
+def pack_audio(source_root=root, curated=False):
+    from bench_page import checked_bytes, media_path, render_dashboard
+    from build import curated_snapshot, full_snapshot
+    data=curated_snapshot() if curated else full_snapshot(source_root)
+    files, required = listening_files()
     entries=published_entries(files)
     if not required <= entries.keys():
         raise ValueError('Missing published study exports')
@@ -80,6 +144,7 @@ def pack_audio(source_root=root, curated=False):
         checked_bytes(path,take['media_sha256'])
         entries[relative]=path
     entries['Reports/index.html']=render_dashboard(data,portable=True)
+    listening_docs(entries,len(data['samples']))
     entries['Read me.txt']=(
         'The Listening Bench · Bits & Breath\n\n'
         'Extract the entire folder. Open Reports/index.html in a web browser. Start at low volume.\n'

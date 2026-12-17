@@ -120,6 +120,70 @@ struct AudioProgress: Sendable {
     var rendering = false
 }
 
+extension PeakEnvelope {
+    /// Analyze a prerecorded example in small blocks, never on the UI actor.
+    static func read(_ url: URL) throws -> PeakEnvelope {
+        let input = try AVAudioFile(forReading: url)
+        guard input.processingFormat.sampleRate == 48_000, input.processingFormat.channelCount == 1,
+              input.length > 0, input.length <= 120 * 48_000,
+              let block = AVAudioPCMBuffer(pcmFormat: input.processingFormat, frameCapacity: 8192) else {
+            throw LabError("This example needs a mono 48 kHz recording.")
+        }
+        var envelope = PeakEnvelope()
+        while input.framePosition < input.length {
+            try Task.checkCancellation()
+            try input.read(into: block)
+            guard block.frameLength > 0, let data = block.floatChannelData?[0] else {
+                throw LabError("The example ended unexpectedly.")
+            }
+            envelope.append(UnsafeBufferPointer(start: data, count: Int(block.frameLength)))
+        }
+        return envelope
+    }
+}
+
+/// Only allocated by visible Studio sessions. The producer and UI share a
+/// short snapshot lock. The audio callback never sees or waits on this object.
+final class StudioMeter: @unchecked Sendable {
+    private let lock = NSLock()
+    private var queue: RingStorage?
+    private var envelope = PeakEnvelope()
+    private var finished = false
+    private var released = false
+    private var firstPCM = 0.0
+    private var rms: Float = 0
+
+    func attach(_ ring: RingStorage) {
+        lock.withLock { queue = ring }
+    }
+
+    func append(_ samples: [Float], first: Double, rms: Float, released: Bool) {
+        lock.withLock {
+            envelope.append(samples)
+            self.firstPCM = first
+            self.rms = rms
+            self.released = released
+        }
+    }
+
+    func finishGenerating(released: Bool) {
+        lock.withLock {
+            finished = true
+            self.released = released
+        }
+    }
+
+    func read() -> MeterReading {
+        lock.withLock {
+            let snapshot = queue.map { labSnapshot($0.pointer) }
+            let played = Int(snapshot?.consumed ?? 0)
+            return MeterReading(envelope: envelope, playedFrames: played,
+                queuedFrames: max(0, Int(snapshot?.written ?? 0) - played),
+                finishedGenerating: finished, released: released, firstPCM: firstPCM, rms: rms)
+        }
+    }
+}
+
 enum Speech {
     static func makeFile(_ url: URL) throws -> AVAudioFile {
         let settings: [String: Any] = [
@@ -132,7 +196,7 @@ enum Speech {
 
     static func synthesize(engine: CaramelEngine, prompt: Trial, voice: String, seed: Int,
                            file: URL?, muted: Bool, buffered: Bool = false, progressive: Bool = false,
-                           profile: Bool = false, progress: (@Sendable (AudioProgress) -> Void)? = nil)
+                           profile: Bool = false, meter: StudioMeter? = nil)
     async throws -> AudioMetrics {
         try Task.checkCancellation()
         let requested = labClock()
@@ -140,17 +204,18 @@ enum Speech {
         let output = try LiveOutput(muted: muted, primed: buffered || adaptive, adaptive: adaptive)
         defer { output.stop() }
         let queue = output.queue
+        meter?.attach(queue)
         return try await withTaskCancellationHandler {
             try await generate(engine: engine, prompt: prompt, voice: voice, seed: seed, file: file,
                                output: output, requested: requested, buffered: buffered,
-                               adaptive: adaptive, profile: profile, progress: progress)
+                               adaptive: adaptive, profile: profile, meter: meter)
         } onCancel: { labCancel(queue.pointer) }
     }
 
     private static func generate(engine: CaramelEngine, prompt: Trial, voice: String, seed: Int,
                                  file: URL?, output: LiveOutput, requested: UInt64,
                                  buffered: Bool, adaptive: Bool, profile: Bool,
-                                 progress: (@Sendable (AudioProgress) -> Void)?) async throws -> AudioMetrics {
+                                 meter: StudioMeter?) async throws -> AudioMetrics {
         try Task.checkCancellation()
         // Publish a take only after synthesis, frame-count verification and
         // playback succeed. A long adaptive preroll can spill to this same WAV.
@@ -248,9 +313,7 @@ enum Speech {
                 channel.update(from: samples, count: samples.count)
                 try sink.write(from: buffer)
             }
-            let s = output.stats
-            progress?(AudioProgress(rms: Float(sqrt(energy / Double(pcm.count))), seconds: Double(frameCount)/48000,
-                                    ttfa: arrivals[0], queueMs: Double(s.written - s.consumed)/48, rendering: !released))
+            meter?.append(samples, first: arrivals[0], rms: Float(sqrt(energy / Double(pcm.count))), released: released)
         }
         try Task.checkCancellation()
         let elapsed = millis(start)
@@ -260,6 +323,7 @@ enum Speech {
         if studio && capHit { throw LabError("The model reached its length limit. Try shorter lines. No take was saved.") }
         if studio && peak < 0.001 { throw LabError("The model produced no audible speech. No take was saved.") }
         let fallback = adaptive && !released
+        meter?.finishGenerating(released: released)
         sink = nil
         if let staging {
             let input = try AVAudioFile(forReading: staging)
@@ -269,8 +333,7 @@ enum Speech {
             if !released && output.stats.written == UInt64(frameCount) {
                 labStart(output.queue.pointer)
                 released = true
-                progress?(AudioProgress(rms: 0, seconds: Double(frameCount)/48000, ttfa: first,
-                                        queueMs: Double(frameCount)/48))
+                meter?.finishGenerating(released: true)
             } else if !released {
                 let queued = output.stats.written
                 input.framePosition = AVAudioFramePosition(queued)
@@ -285,8 +348,7 @@ enum Speech {
                     if !released && (written >= 61_440 || written == UInt64(frameCount)) {
                         labStart(output.queue.pointer)
                         released = true
-                        progress?(AudioProgress(rms: 0, seconds: Double(frameCount)/48000, ttfa: first,
-                                                queueMs: Double(written)/48))
+                        meter?.finishGenerating(released: true)
                     }
                     if input.framePosition >= input.length { break }
                     try input.read(into: block, frameCount: block.frameCapacity)
@@ -360,9 +422,12 @@ enum Speech {
 
 // BS.1770 K-weighting at 48 kHz, 400 ms windows, 75% overlap. Both clips
 // receive a common target adjustment if either would exceed -1 dBFS.
-struct ListeningPair {
-    struct Clip {
-        let name: String, samples: [Float], lufs: Double, peak: Double
+struct ListeningPair: Sendable {
+    struct Clip: Sendable {
+        let url: URL
+        let digest: String?
+        var name: String { url.lastPathComponent }
+        let samples: [Float], lufs: Double, peak: Double
     }
     let a: Clip, b: Clip, target: Double
     private static func read(_ url: URL) throws -> Clip {
@@ -380,7 +445,12 @@ struct ListeningPair {
         guard pcm.allSatisfy(\.isFinite) else { throw LabError("The recording contains invalid samples.") }
         let peak = Double(pcm.reduce(0) { max($0, abs($1)) })
         let lufs = try loudness(pcm)
-        return Clip(name: url.lastPathComponent, samples: pcm, lufs: lufs, peak: peak)
+        // Hash within the security scope on this worker, never on the render
+        // thread. An oversized metadata block must not trigger an unbounded read.
+        let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize
+        let digest = (size ?? .max) <= 32 << 20 ? try? Model.checksumOf(url) : nil
+        try Task.checkCancellation()
+        return Clip(url: url, digest: digest, samples: pcm, lufs: lufs, peak: peak)
     }
     static func loudness(_ pcm: [Float]) throws -> Double {
         struct Filter {
@@ -418,9 +488,10 @@ struct ListeningPair {
         target = min(-20, first.lufs - 1 - 20 * log10(first.peak), second.lufs - 1 - 20 * log10(second.peak))
     }
 
-    func play(_ clip: Clip) async throws {
+    func play(_ clip: Clip, meter: StudioMeter? = nil) async throws {
         let output = try LiveOutput(muted: false)
         defer { output.stop() }
+        meter?.attach(output.queue)
         let scale = Float(pow(10, (target - clip.lufs) / 20))
         for start in stride(from: 0, to: clip.samples.count, by: 15_360) {
             try Task.checkCancellation()
@@ -428,5 +499,9 @@ struct ListeningPair {
             try await output.write(clip.samples[start..<end].map { $0 * scale })
         }
         try await output.finish()
+        try Task.checkCancellation()
+        guard output.stats.consumed == UInt64(clip.samples.count) else {
+            throw LabError("The clip did not play all the way through.")
+        }
     }
 }

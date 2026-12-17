@@ -6,3 +6,4 @@
 
 *.ttf binary
 *.flac binary
+Brand/Fonts/OFL-*.txt whitespace=-blank-at-eol

@@ -1,4 +1,8 @@
-# Caramel Mobile model selection
+![The Listening Bench](../Brand/Headers/the-listening-bench.svg)
+
+# Caramel Cuts · Model selection
+
+[Bits & Breath](../README.md) · [Package index](Models/README.md) · [Study notes](Quality-Performance.md)
 
 The preferred package has a strict 1,000 MB storage ceiling. Each budget below includes smaller packages.
 
@@ -27,25 +31,25 @@ Pilot, development and incomplete results are exploratory. A cap hit means gener
 
 | Package | MB | Latest Mac panel | Clips | Caps | WER | Predicted MOS | Evaluation | Confirmation |
 |---|---:|---|---:|---:|---:|---:|---|---|
-| Nano-2 | 484.32 | evaluation | 16 | 16 | 130.09% | 1.28 | Partial | Pending |
-| Nano-3V | 497.15 | evaluation | 16 | 8 | 106.48% | 1.40 | Partial | Pending |
-| Nano-3E | 498.27 | evaluation | 16 | 10 | 77.31% | 1.42 | Partial | Pending |
-| Nano-Adaptive | 499.58 | evaluation | 16 | 7 | 42.13% | 2.01 | Partial | Pending |
-| Lite-2 | 575.71 | evaluation | 16 | 16 | 130.09% | 1.28 | Partial | Pending |
-| Lite-3 | 710.12 | evaluation | 16 | 4 | 46.76% | 1.61 | Partial | Pending |
-| Lite-4C | 719.54 | evaluation | 16 | 0 | 2.31% | 3.30 | Partial | Pending |
-| Lite-4 | 748.44 | evaluation | 16 | 0 | 4.17% | 3.58 | Partial | Pending |
-| Lite-Adaptive | 749.57 | evaluation | 16 | 0 | 2.78% | 3.59 | Partial | Pending |
-| Balanced-4 | 844.53 | evaluation | 16 | 0 | 2.78% | 3.58 | Partial | Pending |
-| Balanced-4F | 911.73 | evaluation | 16 | 0 | 1.39% | 3.49 | Partial | Pending |
-| Balanced-4D | 948.34 | evaluation | 16 | 0 | 1.39% | 3.71 | Partial | Pending |
-| Balanced-5 | 978.94 | evaluation | 16 | 0 | 2.31% | 3.50 | Partial | Pending |
-| Balanced-6C | 988.35 | evaluation | 16 | 0 | 0.93% | 3.54 | Partial | Pending |
-| Balanced-Adaptive | 999.60 | evaluation | 16 | 0 | 1.39% | 3.51 | Partial | Pending |
-| Studio-6 | 1,113.35 | evaluation | 16 | 0 | 0.93% | 3.59 | Partial | Pending |
-| Studio-8 | 1,382.16 | evaluation | 16 | 0 | 0.93% | 3.78 | Partial | Pending |
-| Studio-Adaptive | 1,499.58 | evaluation | 16 | 0 | 0.46% | 3.69 | Partial | Pending |
-| Original | 2,390.18 | evaluation | 16 | 0 | 0.46% | 3.69 | Partial | Pending |
+| [Nano 2](Models/Nano-2.md) (`Nano-2`) | 484.32 | evaluation | 16 | 16 | 130.09% | 1.28 | Partial | Pending |
+| [Nano 3V](Models/Nano-3V.md) (`Nano-3V`) | 497.15 | evaluation | 16 | 8 | 106.48% | 1.40 | Partial | Pending |
+| [Nano 3E](Models/Nano-3E.md) (`Nano-3E`) | 498.27 | evaluation | 16 | 10 | 77.31% | 1.42 | Partial | Pending |
+| [Nano Adaptive](Models/Nano-Adaptive.md) (`Nano-Adaptive`) | 499.58 | evaluation | 16 | 7 | 42.13% | 2.01 | Partial | Pending |
+| [Mini 2](Models/Lite-2.md) (`Lite-2`) | 575.71 | evaluation | 16 | 16 | 130.09% | 1.28 | Partial | Pending |
+| [Mini 3](Models/Lite-3.md) (`Lite-3`) | 710.12 | evaluation | 16 | 4 | 46.76% | 1.61 | Partial | Pending |
+| [Mini 4C](Models/Lite-4C.md) (`Lite-4C`) | 719.54 | evaluation | 16 | 0 | 2.31% | 3.30 | Partial | Pending |
+| [Mini 4](Models/Lite-4.md) (`Lite-4`) | 748.44 | evaluation | 16 | 0 | 4.17% | 3.58 | Partial | Pending |
+| [Mini Adaptive](Models/Lite-Adaptive.md) (`Lite-Adaptive`) | 749.57 | evaluation | 16 | 0 | 2.78% | 3.59 | Partial | Pending |
+| [Core 4](Models/Balanced-4.md) (`Balanced-4`) | 844.53 | evaluation | 16 | 0 | 2.78% | 3.58 | Partial | Pending |
+| [Core 4F](Models/Balanced-4F.md) (`Balanced-4F`) | 911.73 | evaluation | 16 | 0 | 1.39% | 3.49 | Partial | Pending |
+| [Core 4D](Models/Balanced-4D.md) (`Balanced-4D`) | 948.34 | evaluation | 16 | 0 | 1.39% | 3.71 | Partial | Pending |
+| [Core 5](Models/Balanced-5.md) (`Balanced-5`) | 978.94 | evaluation | 16 | 0 | 2.31% | 3.50 | Partial | Pending |
+| [Core 6C](Models/Balanced-6C.md) (`Balanced-6C`) | 988.35 | evaluation | 16 | 0 | 0.93% | 3.54 | Partial | Pending |
+| [Core Adaptive](Models/Balanced-Adaptive.md) (`Balanced-Adaptive`) | 999.60 | evaluation | 16 | 0 | 1.39% | 3.51 | Partial | Pending |
+| [Studio 6](Models/Studio-6.md) (`Studio-6`) | 1,113.35 | evaluation | 16 | 0 | 0.93% | 3.59 | Partial | Pending |
+| [Studio 8](Models/Studio-8.md) (`Studio-8`) | 1,382.16 | evaluation | 16 | 0 | 0.93% | 3.78 | Partial | Pending |
+| [Studio Adaptive](Models/Studio-Adaptive.md) (`Studio-Adaptive`) | 1,499.58 | evaluation | 16 | 0 | 0.46% | 3.69 | Partial | Pending |
+| [Caramel-2 by Cloudy](Models/Original.md) (`Original`) | 2,390.18 | evaluation | 16 | 0 | 0.46% | 3.69 | Partial | Pending |
 
 ## Selection rules
 

@@ -1,4 +1,4 @@
-"""Rank only verified Caramel Mobile candidates. Standard library, no inference."""
+"""Rank only verified Caramel Cuts candidates. Standard library, no inference."""
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
@@ -440,17 +440,28 @@ def build(root=ROOT):
 
 def markdown(result):
     models, ranking = result["models"], result["rankings"]
+    catalog = json.loads((Path(__file__).resolve().parents[1] / "Brand/catalog.json").read_text())
+    editions = {m["id"]: m for m in catalog["models"]}
+    def edition_label(name):
+        edition = editions.get(name)
+        row = models.get(name, {})
+        if not edition or (edition["sha256"], edition["bytes"]) != (row.get("sha256"), row.get("bytes")):
+            return name
+        title = edition["name"] if name == "Original" else edition["short"]
+        return f"[{title}](Models/{name}.md) (`{name}`)"
     phone,tablet = (ranking[d]["confirmed_winner"] for d in TARGETS)
     finalist = ranking["Mac"]["provisional_finalist"]
     lines = [
-        "# Caramel Mobile model selection", "",
+        "![The Listening Bench](../Brand/Headers/the-listening-bench.svg)", "",
+        "# Caramel Cuts · Model selection", "",
+        "[Bits & Breath](../README.md) · [Package index](Models/README.md) · [Study notes](Quality-Performance.md)", "",
         "The preferred package has a strict 1,000 MB storage ceiling. Each budget below includes smaller packages.", "",
         "| Target | Selection under 1 GB | Evidence |","|---|---|---|",
-        f"| Mac screening | {finalist or 'No finalist yet'} | {sum(not r['evaluation_issues'] for n,r in models.items() if n!='Original')} variants passed the full quality screen |"
+        f"| Mac screening | {edition_label(finalist) or 'No finalist yet'} | {sum(not r['evaluation_issues'] for n,r in models.items() if n!='Original')} variants passed the full quality screen |"
     ]
     for (label, hw),winner in zip((("iPhone 15 Plus","iPhone"),("11-inch iPad Pro, 3rd generation","iPad")),(phone,tablet)):
         records = result["native_files"][hw]
-        lines.append(f"| {label} | {winner or 'No confirmed winner'} | {records} native report files, "
+        lines.append(f"| {label} | {edition_label(winner) or 'No confirmed winner'} | {records} native report files, "
                      f"{len(ranking[hw]['metrics']['overall'])} variants qualified |")
     if not phone and not tablet:
         lines += ["","Mobile recommendations remain open until a variant passes held-out quality checks and the required tests on that physical device."]
@@ -461,7 +472,7 @@ def markdown(result):
         for budget in BUDGETS:
             for profile in WEIGHTS:
                 picks = [ranking[d]["budgets_mb"][str(budget)][profile]["selected"] or "—" for d in ("Mac",*TARGETS)]
-                lines.append(f"| < {budget:,} MB | {profile.title()} | " + " | ".join(picks) + " |")
+                lines.append(f"| < {budget:,} MB | {profile.title()} | " + " | ".join(map(edition_label, picks)) + " |")
     else:
         lines += ["No model has cleared the full evaluation and selection criteria. The pilot counts below show how often a package finished all four clips without a failure or a generation limit. They do not establish speech quality.","",
                   "| Storage ceiling | Packages | Complete pilots | Pilots without failures or caps |",
@@ -490,7 +501,7 @@ def markdown(result):
             if row[stage+"_issues"]:
                 return "Not qualified"
             return "Reference" if name=="Original" else "Passed"
-        lines.append(f"| {name} | {row['bytes']/1e6:,.2f} | {split or '—'} | {panel.get('n','—')} | "
+        lines.append(f"| {edition_label(name)} | {row['bytes']/1e6:,.2f} | {split or '—'} | {panel.get('n','—')} | "
                      f"{panel.get('cap_hits','—')} | {format_value('wer_pct','.2f') + '%' if finite(panel.get('wer_pct')) else '—'} | "
                      f"{format_value('utmos','.2f')} | {stage_status('evaluation')} | {stage_status('confirmation')} |")
     lines += ["","## Selection rules","",
@@ -509,6 +520,14 @@ def markdown(result):
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot", action="store_true", help="Render only the published rankings Markdown")
+    if parser.parse_args().snapshot:
+        folder = ROOT / "Reports"
+        report = json.loads((folder / "rankings.json").read_text())
+        (folder / "Rankings.md").write_text(markdown(report), encoding="utf-8")
+        return
     report=build()
     for filename,content in (("rankings.json",json.dumps(report,indent=2,allow_nan=False)+"\n"),
                              ("Rankings.md",markdown(report))):

@@ -14,6 +14,24 @@ The app still uses `studio.caramel.local.Lab`. The signing team, model IDs, eigh
 | Listening | Open an extracted archive without a server, try both appearances, switch sources and play both sides. Verify all CSV cells against the embedded measurement rows, all model and audio digests, all 81 pairings and all 58 embedded clips. |
 | Hardware | The physical iPhone 15 Plus and 11-inch iPad Pro were unavailable during this check. Installation, in-place upgrade and on-device performance remain open. Simulator screenshots cannot establish mobile speed or memory limits. |
 
+## Matched Studio runs on Mac
+
+Both builds produced **identical PCM for all 21 matched takes**. Adaptive playback finished without a gap in either build. This test covers Core 4D on one Mac. It does not establish a mobile ranking.
+
+The [captured summary](build-6-studio.json) records 20 warm Coffee runs and one 31.04-second Wrong car run in each visible app. Both used the same Release engine objects, model hash, voice, seed, Reference schedule, output rate and render queue, with audio muted at output. The reported thermal state was fair throughout. Build 5 ran first and system load fell during the sequence. The timing differences cannot be attributed to the interface. The last clock formatting, keyboard shortcut and import-message edits came after this comparison.
+
+| Measurement | Build 5 | Build 6 |
+|---|---:|---:|
+| Coffee, median time to first PCM | 285 ms | 227 ms |
+| Coffee, p95 time to first PCM | 476 ms | 330 ms |
+| Coffee, median estimated request-to-audible | 3,788 ms | 2,173 ms |
+| Coffee, median synthesis seconds per audio second | 1.371 | 1.053 |
+| Coffee, median process peak | 1,550 MB | 1,580 MB |
+| Wrong car, estimated request-to-audible | 20.70 s | 11.37 s |
+| Wrong car, process peak | 1,553 MB | 1,610 MB |
+
+**Remaining risks.** Audio can take several seconds to begin even when PCM arrives quickly. Adaptive mode reserves audio to avoid a gap. The extra 56.4 MB of peak process memory on the long take warrants repeat measurements under stable load and on mobile. Process peak includes the model, UI and runtime allocations. The run does not isolate their individual contributions.
+
 ## What stays on this Mac
 
 The publisher snapshot comes from [the last build 5 revision](https://github.com/Saransh-Sharma/caramelCuts/commit/291db5908f9c6caa94c5f4d5a98428b8eeaa715f). The local study has its own partial results. Live summaries continue to update from the verified scoring cache. With the matching WAVs, the full listening archive contains 407 dashboard recordings. The repository and curated ZIP contain 103. Each also includes the two upstream examples and the separate blind page.

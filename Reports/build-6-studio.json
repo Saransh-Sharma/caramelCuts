@@ -1,0 +1,404 @@
+{
+  "device": "Mac16,3",
+  "platform": "macOS",
+  "test": "Visible Studio · warm Adaptive · muted",
+  "order": [
+    5,
+    6
+  ],
+  "note": "Sequential runs under falling host load. The two comparison apps share the same release-built Swift and MLX engine objects. Compare PCM and gaps directly. Timing is observational. Build 6 preceded the final short-clock formatting, Mac shortcut and import copy refinements.",
+  "results": {
+    "coffee": {
+      "n": 20,
+      "build5": {
+        "stats": {
+          "first_pcm_ms": {
+            "median": 284.794708,
+            "p95": 475.958875
+          },
+          "first_render_ms": {
+            "median": 3549.5415000000003,
+            "p95": 4144.986916
+          },
+          "rtf": {
+            "median": 1.371447388235294,
+            "p95": 1.520979380882353
+          },
+          "audio_seconds": {
+            "median": 2.72,
+            "p95": 2.72
+          },
+          "generation_ms": {
+            "median": 3730.336896,
+            "p95": 4137.063916
+          },
+          "underruns": {
+            "median": 0.0,
+            "p95": 0
+          },
+          "underrun_ms": {
+            "median": 0.0,
+            "p95": 0
+          },
+          "process_peak_bytes": {
+            "median": 1550091968.0,
+            "p95": 1552500416
+          },
+          "request_to_audible_ms": {
+            "median": 3787.87902,
+            "p95": 4402.273458000001
+          },
+          "action_to_ready_ms": {
+            "median": 6439.4255835,
+            "p95": 7065.713208
+          }
+        },
+        "thermal": [
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ]
+        ],
+        "underruns": 0
+      },
+      "build6": {
+        "stats": {
+          "first_pcm_ms": {
+            "median": 227.04500000000002,
+            "p95": 329.790417
+          },
+          "first_render_ms": {
+            "median": 1571.145104,
+            "p95": 3164.918709
+          },
+          "rtf": {
+            "median": 1.0531167814338236,
+            "p95": 1.2768866577205882
+          },
+          "audio_seconds": {
+            "median": 2.72,
+            "p95": 2.72
+          },
+          "generation_ms": {
+            "median": 2864.4776455,
+            "p95": 3473.131709
+          },
+          "underruns": {
+            "median": 0.0,
+            "p95": 0
+          },
+          "underrun_ms": {
+            "median": 0.0,
+            "p95": 0
+          },
+          "process_peak_bytes": {
+            "median": 1579681496.0,
+            "p95": 1602782960
+          },
+          "request_to_audible_ms": {
+            "median": 2172.6423535000004,
+            "p95": 3601.180624
+          },
+          "action_to_ready_ms": {
+            "median": 4825.0964585,
+            "p95": 6261.263541
+          }
+        },
+        "thermal": [
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ],
+          [
+            "fair",
+            "fair"
+          ]
+        ],
+        "underruns": 0
+      },
+      "exact_pcm_matches": 20,
+      "settings": {
+        "manifest": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+        "model": "Balanced-4D",
+        "steps": 7,
+        "mode": "live",
+        "tone": "normal",
+        "seed": 697,
+        "voice": "caramel-2-female",
+        "schedule": "reference",
+        "script_hash": "6acbe1700fcc3228f7bbf8d23280f6a1d22329338f85225d137060e072bb0083",
+        "playback": "adaptive",
+        "output_hz": 48000
+      },
+      "first_pair_pcm24_sha256": "7b1819ef7d22bf318df49cce67f0fa0b53e32d274b542eda4bf2e4d47a118859"
+    },
+    "wrong-car": {
+      "n": 1,
+      "build5": {
+        "stats": {
+          "first_pcm_ms": {
+            "median": 582.932292,
+            "p95": 582.932292
+          },
+          "first_render_ms": {
+            "median": 20638.003125,
+            "p95": 20638.003125
+          },
+          "rtf": {
+            "median": 1.3120443258698453,
+            "p95": 1.3120443258698453
+          },
+          "audio_seconds": {
+            "median": 31.04,
+            "p95": 31.04
+          },
+          "generation_ms": {
+            "median": 40725.855875,
+            "p95": 40725.855875
+          },
+          "underruns": {
+            "median": 0,
+            "p95": 0
+          },
+          "underrun_ms": {
+            "median": 0,
+            "p95": 0
+          },
+          "process_peak_bytes": {
+            "median": 1553237720,
+            "p95": 1553237720
+          },
+          "request_to_audible_ms": {
+            "median": 20701.558334,
+            "p95": 20701.558334
+          },
+          "action_to_ready_ms": {
+            "median": 51872.887583,
+            "p95": 51872.887583
+          }
+        },
+        "thermal": [
+          [
+            "fair",
+            "fair"
+          ]
+        ],
+        "underruns": 0
+      },
+      "build6": {
+        "stats": {
+          "first_pcm_ms": {
+            "median": 572.793958,
+            "p95": 572.793958
+          },
+          "first_render_ms": {
+            "median": 11293.546333,
+            "p95": 11293.546333
+          },
+          "rtf": {
+            "median": 1.067217721746134,
+            "p95": 1.067217721746134
+          },
+          "audio_seconds": {
+            "median": 31.04,
+            "p95": 31.04
+          },
+          "generation_ms": {
+            "median": 33126.438083,
+            "p95": 33126.438083
+          },
+          "underruns": {
+            "median": 0,
+            "p95": 0
+          },
+          "underrun_ms": {
+            "median": 0,
+            "p95": 0
+          },
+          "process_peak_bytes": {
+            "median": 1609598704,
+            "p95": 1609598704
+          },
+          "request_to_audible_ms": {
+            "median": 11371.43225,
+            "p95": 11371.43225
+          },
+          "action_to_ready_ms": {
+            "median": 42528.994792,
+            "p95": 42528.994792
+          }
+        },
+        "thermal": [
+          [
+            "fair",
+            "fair"
+          ]
+        ],
+        "underruns": 0
+      },
+      "exact_pcm_matches": 1,
+      "settings": {
+        "manifest": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+        "model": "Balanced-4D",
+        "steps": 7,
+        "mode": "live",
+        "tone": "happy",
+        "seed": 697,
+        "voice": "caramel-2-female",
+        "schedule": "reference",
+        "script_hash": "df274354b56476595aa635ed01a7dd373babd6e265e3074068b3e9ed508dda07",
+        "playback": "adaptive",
+        "output_hz": 48000
+      },
+      "first_pair_pcm24_sha256": "2001c2195f1bcb6fc9e0a7ca7287495c7b2696b9bb84780e530c92961e820095"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{"id": "dev_001", "text": "Hey, how are you feeling today?", "mode": "live", "tone": "normal", "category": "greeting"}
+{"id": "dev_002", "text": "Did you say the blue one or the green one?", "mode": "live", "tone": "thinking", "category": "question"}
+{"id": "dev_003", "text": "Um, can we start that again?", "mode": "live", "tone": "normal", "category": "repair"}
+{"id": "dev_004", "text": "Guess what? <p:200> We have a puppy!", "mode": "live", "tone": "happy", "category": "pause", "reference": "Guess what? We have a puppy!"}
+{"id": "dev_005", "text": "Your pickup is scheduled for seven thirty.", "mode": "live", "tone": "normal", "category": "numbers"}
+{"id": "dev_006", "text": "Stop! The floor is wet!", "mode": "live", "tone": "shout", "category": "outburst"}
+{"id": "dev_007", "text": "Can I leave a message for Anika Patel?", "mode": "live", "tone": "normal", "category": "names"}
+{"id": "dev_008", "text": "Listen to me. <p:900> This is important.", "mode": "live", "tone": "serious", "category": "pause", "reference": "Listen to me. This is important."}
+{"id": "dev_009", "text": "That's amazing! When do you leave?", "mode": "live", "tone": "excited", "category": "dialogue"}
+{"id": "dev_010", "text": "The initials are J, R, and K.", "mode": "live", "tone": "normal", "category": "letters"}
+{"id": "dev_011", "text": "I thought... I thought you were coming, too.", "mode": "live", "tone": "thinking", "category": "repair"}
+{"id": "dev_012", "text": "Please move my next meeting back by half an hour.", "mode": "live", "tone": "normal", "category": "request"}
+{"id": "dev_013", "text": "The wind woke the little town before sunrise. Along the harbor, the fishing boats knocked gently together.", "mode": "narration", "tone": "normal", "category": "story"}
+{"id": "dev_014", "text": "Local schools will remain open throughout the week, although the afternoon bus service may be delayed.", "mode": "narration", "tone": "normal", "category": "news"}
+{"id": "dev_015", "text": "Rinse the leaves in cold water, shake off the excess, and spread them on a clean kitchen towel.", "mode": "narration", "tone": "normal", "category": "instructions"}
+{"id": "dev_016", "text": "The lights went out again. <p:500> This time, there was no sound from the generator in the basement.", "mode": "narration", "tone": "serious", "category": "pause", "reference": "The lights went out again. This time, there was no sound from the generator in the basement."}
+{"id": "dev_017", "text": "A family ticket costs thirty five dollars and includes admission for two adults and up to three children.", "mode": "narration", "tone": "normal", "category": "numbers"}
+{"id": "dev_018", "text": "When the snow began to fall, my sister pulled on her boots and hurried outside to catch the first flakes.", "mode": "narration", "tone": "happy", "category": "story"}
+{"id": "dev_019", "text": "If the letter was already here on Monday, how could it have been posted on Tuesday morning?", "mode": "narration", "tone": "thinking", "category": "dialogue"}
+{"id": "dev_020", "text": "A compass needle points roughly north because it lines up with the magnetic field surrounding the earth.", "mode": "narration", "tone": "normal", "category": "explanation"}
+{"id": "dev_021", "text": "From Florence, Elena and Daniel drove through the hills to visit a small village near Siena.", "mode": "narration", "tone": "normal", "category": "names"}
+{"id": "dev_022", "text": "A roar rose from the stands. With seconds left on the clock, the youngest player had scored the winning goal!", "mode": "narration", "tone": "excited", "category": "story"}
+{"id": "dev_023", "text": "By midnight the clouds had cleared, leaving a bright moon above the empty square. The last bus rolled away, and a cat emerged from under a parked car.", "mode": "narration", "tone": "normal", "category": "story"}
+{"id": "dev_024", "text": "When you compare two recordings, play them at a similar volume. A louder sound can seem clearer even when the detail is exactly the same.", "mode": "narration", "tone": "normal", "category": "explanation"}

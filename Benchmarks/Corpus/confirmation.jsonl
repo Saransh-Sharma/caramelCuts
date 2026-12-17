@@ -1,0 +1,40 @@
+{"id": "confirmation_001", "text": "Yes, that's fine.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "confirmation_002", "text": "Maybe next time.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "confirmation_003", "text": "Go ahead.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "confirmation_004", "text": "Any news yet?", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "confirmation_005", "text": "Perfect timing!", "mode": "live", "tone": "happy", "category": "short_reply"}
+{"id": "confirmation_006", "text": "It's all yours.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "confirmation_007", "text": "Is there somewhere nearby where I can charge my phone?", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "confirmation_008", "text": "I just spoke to the driver. They're waiting outside the main entrance.", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "confirmation_009", "text": "Could you pass me the salt when you're done with it?", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "confirmation_010", "text": "There are a few spots left in the afternoon class. Should I reserve one for you?", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "confirmation_011", "text": "I took the long way around because the park was closed.", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "confirmation_012", "text": "You made the team! We should celebrate tonight!", "mode": "live", "tone": "excited", "category": "expressive"}
+{"id": "confirmation_013", "text": "This is the last chance we have to put things right.", "mode": "live", "tone": "serious", "category": "expressive"}
+{"id": "confirmation_014", "text": "I missed that laugh of yours more than you know.", "mode": "live", "tone": "happy", "category": "expressive"}
+{"id": "confirmation_015", "text": "Grab the blue bag and get on the bus!", "mode": "live", "tone": "shout", "category": "expressive"}
+{"id": "confirmation_016", "text": "What if we tried putting the smaller pieces together first?", "mode": "live", "tone": "thinking", "category": "expressive"}
+{"id": "confirmation_017", "text": "Uh, can I... can I get back to you on that?", "mode": "live", "tone": "thinking", "category": "hesitation_pause"}
+{"id": "confirmation_018", "text": "Almost done. <p:200> Just one more step.", "mode": "live", "tone": "normal", "category": "hesitation_pause", "reference": "Almost done. Just one more step."}
+{"id": "confirmation_019", "text": "I saved you something. <p:500> Open the bottom drawer.", "mode": "live", "tone": "happy", "category": "hesitation_pause", "reference": "I saved you something. Open the bottom drawer."}
+{"id": "confirmation_020", "text": "Nobody answered. <p:900> Not even the dog made a sound.", "mode": "live", "tone": "serious", "category": "hesitation_pause", "reference": "Nobody answered. Not even the dog made a sound."}
+{"id": "confirmation_021", "text": "The missing button turned up inside a jar of coins. How it got there was a mystery no one could solve.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "confirmation_022", "text": "A pale mist drifted over the orchard. Across the lane, the first bus of the morning pulled up with a sigh.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "confirmation_023", "text": "The portrait looked ordinary until you noticed the mirror in the background. It showed a room with no doors.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "confirmation_024", "text": "He slipped a folded note between the pages and returned the book to the shelf, exactly where he'd found it.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "confirmation_025", "text": "At the end of the garden stood a little wooden gate, freshly painted the same shade of blue as the summer sky.", "mode": "narration", "tone": "happy", "category": "fiction"}
+{"id": "confirmation_026", "text": "The return journey follows a gentler route along the valley floor, passing several small farms and an old mill.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "confirmation_027", "text": "When light travels through a glass prism, the different colors bend by slightly different amounts and spread apart.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "confirmation_028", "text": "The front desk can store your luggage free of charge until the evening, even after you have left your room.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "confirmation_029", "text": "For a smoother sauce, add the milk a little at a time and keep stirring until all the lumps disappear.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "confirmation_030", "text": "The outer layer of a tree protects the delicate tissue beneath it from insects, injury, and sudden changes in temperature.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "confirmation_031", "text": "The day before the exhibition opened, a storm knocked down the sign outside the gallery. The owner borrowed a ladder from the cafe across the street. By sunset the sign was back in place, though it leaned a little farther to the left than before.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "confirmation_032", "text": "An hour before the race, the square was almost empty. A few volunteers moved barriers into position while a man in a yellow vest tested the microphone. Then the first runners appeared, stretching their legs and looking up at the clouds.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "confirmation_033", "text": "To keep a journal of the night sky, choose a place with a clear view and very little artificial light. Visit at the same time each week and draw what you see. After a few months, compare the first sketch with the last.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "confirmation_034", "text": "Every autumn we took the train to the coast. My mother packed sandwiches and a thermos of hot tea. As soon as the sea came into view, my younger brother would press his face against the glass and count the ships on the horizon.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "confirmation_035", "text": "The pianist rehearsed a quiet passage while the audience waited patiently outside the theater.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "confirmation_036", "text": "Charlotte and Mateo took a connecting flight from Montreal to Reykjavik on their way home.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "confirmation_037", "text": "Can you read the message aloud and tell me whether it sounds like the one you read yesterday?", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "confirmation_038", "text": "The discount lasts until the fifteenth of November and applies to purchases over seventy five dollars.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "confirmation_039", "text": "The desk number is four two nine, and the department code is C, D, F.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "confirmation_040", "text": "Our new office opens at eight forty five on Monday and closes at half past six.", "mode": "narration", "tone": "normal", "category": "structured"}

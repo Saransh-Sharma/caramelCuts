@@ -1,0 +1,120 @@
+{"id": "evaluation_001", "text": "Of course.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_002", "text": "I'd love to!", "mode": "live", "tone": "happy", "category": "short_reply"}
+{"id": "evaluation_003", "text": "Not yet.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_004", "text": "Right this way.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_005", "text": "Are you sure?", "mode": "live", "tone": "thinking", "category": "short_reply"}
+{"id": "evaluation_006", "text": "That sounds good.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_007", "text": "It's locked.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_008", "text": "We need to talk.", "mode": "live", "tone": "serious", "category": "short_reply"}
+{"id": "evaluation_009", "text": "You go first.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_010", "text": "Thanks for waiting.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_011", "text": "What a surprise!", "mode": "live", "tone": "happy", "category": "short_reply"}
+{"id": "evaluation_012", "text": "A little closer, please.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_013", "text": "I'll call you back.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_014", "text": "Leave it with me.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_015", "text": "Where did it go?", "mode": "live", "tone": "thinking", "category": "short_reply"}
+{"id": "evaluation_016", "text": "No rush at all.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_017", "text": "That's the last one.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_018", "text": "Sorry about the mix-up.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_019", "text": "Count me in!", "mode": "live", "tone": "excited", "category": "short_reply"}
+{"id": "evaluation_020", "text": "Just a second.", "mode": "live", "tone": "normal", "category": "short_reply"}
+{"id": "evaluation_021", "text": "Could you turn the music down a bit? I'm on a call.", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_022", "text": "The package is outside your door, tucked behind the plant.", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_023", "text": "Would you mind saving me a seat near the window?", "mode": "live", "tone": "happy", "category": "dialogue"}
+{"id": "evaluation_024", "text": "I can take the dog out while you finish dinner.", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_025", "text": "Have you checked the front pocket of your backpack?", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_026", "text": "If we leave now, do you think we'll make the early show?", "mode": "live", "tone": "thinking", "category": "dialogue"}
+{"id": "evaluation_027", "text": "Your appointment is confirmed. Would you like directions to the office?", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_028", "text": "I can't hear you very well. Can you move a little closer?", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_029", "text": "There are two routes available. The one through town has fewer tolls.", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_030", "text": "How about we meet halfway, somewhere near the old cinema?", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_031", "text": "The shop just closed, but the pharmacy next door is still open.", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_032", "text": "You know that scarf you thought you'd lost? I found it in the car.", "mode": "live", "tone": "happy", "category": "dialogue"}
+{"id": "evaluation_033", "text": "I sent the pictures this morning. Let me know if they came through.", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_034", "text": "Could we split the bill and put the tip on my card?", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_035", "text": "It says the train is running late. Do you want to grab a sandwich?", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "evaluation_036", "text": "You didn't have to do that. It means so much to me.", "mode": "live", "tone": "happy", "category": "expressive"}
+{"id": "evaluation_037", "text": "Look, look! The dolphins are swimming right alongside us!", "mode": "live", "tone": "excited", "category": "expressive"}
+{"id": "evaluation_038", "text": "Please stay where you are until someone comes to help.", "mode": "live", "tone": "serious", "category": "expressive"}
+{"id": "evaluation_039", "text": "I wonder whether the key belongs to the little box upstairs.", "mode": "live", "tone": "thinking", "category": "expressive"}
+{"id": "evaluation_040", "text": "Get down! There's a branch coming loose!", "mode": "live", "tone": "shout", "category": "expressive"}
+{"id": "evaluation_041", "text": "It feels so good to have everyone around the same table again.", "mode": "live", "tone": "happy", "category": "expressive"}
+{"id": "evaluation_042", "text": "We actually won! I can't believe we did it!", "mode": "live", "tone": "excited", "category": "expressive"}
+{"id": "evaluation_043", "text": "I should have told you sooner. I'm sorry you had to find out this way.", "mode": "live", "tone": "serious", "category": "expressive"}
+{"id": "evaluation_044", "text": "Maybe there was another entrance hidden behind the bookshelves.", "mode": "live", "tone": "thinking", "category": "expressive"}
+{"id": "evaluation_045", "text": "Over here! Throw me the rope!", "mode": "live", "tone": "shout", "category": "expressive"}
+{"id": "evaluation_046", "text": "She's finally sleeping through the night. We had almost forgotten what that felt like.", "mode": "live", "tone": "happy", "category": "expressive"}
+{"id": "evaluation_047", "text": "The tickets just arrived, and we're sitting in the very front row!", "mode": "live", "tone": "excited", "category": "expressive"}
+{"id": "evaluation_048", "text": "There's something you should know before you sign that letter.", "mode": "live", "tone": "serious", "category": "expressive"}
+{"id": "evaluation_049", "text": "Could both answers be right, depending on where you start?", "mode": "live", "tone": "thinking", "category": "expressive"}
+{"id": "evaluation_050", "text": "Keep running! You're almost at the top!", "mode": "live", "tone": "shout", "category": "expressive"}
+{"id": "evaluation_051", "text": "Um, I might have left the oven on.", "mode": "live", "tone": "normal", "category": "hesitation_pause"}
+{"id": "evaluation_052", "text": "I... I don't quite know how to put this.", "mode": "live", "tone": "thinking", "category": "hesitation_pause"}
+{"id": "evaluation_053", "text": "Let's see. <p:200> The next bus leaves in a minute.", "mode": "live", "tone": "normal", "category": "hesitation_pause", "reference": "Let's see. The next bus leaves in a minute."}
+{"id": "evaluation_054", "text": "It's over. <p:900> We can go home now.", "mode": "live", "tone": "serious", "category": "hesitation_pause", "reference": "It's over. We can go home now."}
+{"id": "evaluation_055", "text": "Oh, wait. <p:500> I have one more thing for you.", "mode": "live", "tone": "happy", "category": "hesitation_pause", "reference": "Oh, wait. I have one more thing for you."}
+{"id": "evaluation_056", "text": "Well, uh, I guess that depends on the weather.", "mode": "live", "tone": "thinking", "category": "hesitation_pause"}
+{"id": "evaluation_057", "text": "Can we... can we try the other door instead?", "mode": "live", "tone": "normal", "category": "hesitation_pause"}
+{"id": "evaluation_058", "text": "Take the first exit, <p:200> then stay in the right lane.", "mode": "live", "tone": "normal", "category": "hesitation_pause", "reference": "Take the first exit, then stay in the right lane."}
+{"id": "evaluation_059", "text": "I called twice. <p:500> Nobody picked up.", "mode": "live", "tone": "serious", "category": "hesitation_pause", "reference": "I called twice. Nobody picked up."}
+{"id": "evaluation_060", "text": "So you're saying <p:900> the whole thing was a dream?", "mode": "live", "tone": "thinking", "category": "hesitation_pause", "reference": "So you're saying the whole thing was a dream?"}
+{"id": "evaluation_061", "text": "The key was colder than she expected. When she turned it, a light came on at the far end of the hall.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_062", "text": "Every morning the old fisherman set an extra cup on the table. Every evening, he put it away untouched.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_063", "text": "Who had left a basket of pears on the doorstep? The nearest orchard was a day's walk away.", "mode": "narration", "tone": "thinking", "category": "fiction"}
+{"id": "evaluation_064", "text": "A strip of blue paper fluttered from the lowest branch. Someone had drawn an arrow on it in black ink.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_065", "text": "The children were halfway across the meadow before the dog caught up, its yellow ribbon streaming behind it.", "mode": "narration", "tone": "happy", "category": "fiction"}
+{"id": "evaluation_066", "text": "At the back of the shop lay a wooden box, small enough to fit in a coat pocket and far too heavy to lift.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_067", "text": "There was a familiar voice on the other end of the line. It belonged to someone who had been missing for years.", "mode": "narration", "tone": "serious", "category": "fiction"}
+{"id": "evaluation_068", "text": "Rain tapped against the glass roof of the greenhouse. A tiny frog sat perfectly still beneath a broad leaf.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_069", "text": "The balloon lifted clear of the rooftops. Below them, people waved from the bridge and pointed up at the sky.", "mode": "narration", "tone": "excited", "category": "fiction"}
+{"id": "evaluation_070", "text": "Each night, just after the bakery closed, the street filled with the sweet smell of bread cooling on wire racks.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_071", "text": "The path ended at a weathered bench. Someone had carved a pair of initials into the wood and painted them gold.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_072", "text": "The orchestra fell quiet, but a single note seemed to hang in the air long after the conductor lowered her hands.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_073", "text": "With flour on his nose and a spoon in each hand, my brother announced that breakfast was nearly ready.", "mode": "narration", "tone": "happy", "category": "fiction"}
+{"id": "evaluation_074", "text": "As the tide went out, a row of ancient posts emerged from the water, leading straight toward the island.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_075", "text": "The last passenger off the bus wore a red wool coat, carried no luggage, and knew exactly where she was going.", "mode": "narration", "tone": "normal", "category": "fiction"}
+{"id": "evaluation_076", "text": "A solar eclipse occurs when the moon moves between the earth and the sun, blocking some or all of the sunlight.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_077", "text": "To change the display language, open the settings menu, choose your preferred language, and restart the application.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_078", "text": "During migration, many birds use the position of the stars to find their way across unfamiliar landscapes at night.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_079", "text": "The museum's permanent collection is on the ground floor. Temporary exhibitions occupy the two galleries above the entrance.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_080", "text": "A good compost pile needs both dry material and fresh scraps. Turning the pile regularly helps air reach the center.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_081", "text": "In a string quartet, two violins usually play alongside a viola and a cello. Each instrument has a distinct range.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_082", "text": "The morning service stops at every station along the coast, while the evening express runs directly to the terminal.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_083", "text": "A simple way to test the seal is to close the lid on a sheet of paper and pull gently on the free end.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_084", "text": "An electric motor converts electrical energy into motion. A generator works in the opposite direction.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_085", "text": "Libraries use catalog numbers to organize books by subject. Titles on similar topics can often be found on the same shelf.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_086", "text": "Fresh herbs stay crisp longer when the cut stems are placed in water and the leaves are kept away from direct heat.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_087", "text": "The score shown at the end of the round includes points for accuracy, speed, and any unused moves.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_088", "text": "Before leaving the building, close all interior doors, take your belongings, and follow the green signs to the nearest exit.", "mode": "narration", "tone": "serious", "category": "informational"}
+{"id": "evaluation_089", "text": "Most of the world's fresh water is stored in ice or underground. Only a small fraction is found in lakes and rivers.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_090", "text": "A thin layer of oil on the pan helps distribute heat across the surface and keeps the vegetables from sticking.", "mode": "narration", "tone": "normal", "category": "informational"}
+{"id": "evaluation_091", "text": "On the first day of spring, we opened every window in the house. My father carried the rugs into the yard and hung them over the fence. By the time we sat down for lunch, the whole place smelled of grass and clean linen.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_092", "text": "The town is easiest to explore on foot. Start at the market, where the stalls open early and the coffee is strong. Follow the narrow street behind the fountain until you reach the river. From there, a stone staircase leads up to the old city wall.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_093", "text": "When the power failed, the room went dark except for a tiny green light on the desk. I reached for my phone, but the battery was dead. Somewhere in the corridor, a door creaked open and a familiar voice asked if anyone needed a candle.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_094", "text": "The workshop begins with a short demonstration. Participants then work in pairs to build a small radio from the parts provided. At the end of the afternoon, everyone takes their radio outside to see how many stations they can pick up before sunset.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_095", "text": "A seed can spend months beneath the soil before it begins to grow. Once conditions are right, the first root pushes through the seed coat in search of moisture. A pale shoot follows, bending toward the light as it reaches the surface.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_096", "text": "We missed the last ferry by less than a minute. The ticket clerk pointed us toward a small hotel at the end of the pier. It had only one room left, but the window looked out over the harbor, and breakfast was included.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_097", "text": "The old railway station has found a new purpose. The ticket office is now a tiny bookshop, while the waiting room hosts a weekly chess club. On summer evenings, musicians set up their instruments on the empty platform and play until the sun goes down.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_098", "text": "First, choose a photograph with a clear subject and a simple background. Crop the image to remove distractions near the edges. Then adjust the brightness in small steps, checking after each change that the shadows still contain detail and the brightest areas look natural.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_099", "text": "My grandmother kept all her recipes on small cards in a blue tin. Some were written in pencil, others in faded green ink. The one I loved best contained no measurements at all, just a list of ingredients and a reminder to taste the soup before serving.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_100", "text": "The road climbs through a dense forest before opening onto a broad grassy ridge. On a clear morning you can see the coast from here. When the fog rolls in, however, even the next bend in the path can be difficult to find.", "mode": "narration", "tone": "normal", "category": "paragraph"}
+{"id": "evaluation_101", "text": "The itinerary takes us from Edinburgh to Worcester, with a short stop in Leicester along the way.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_102", "text": "Maya gave the photographer permission to photograph the exhibition before the doors opened to visitors.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_103", "text": "The desert air was surprisingly cool by the time the waiter brought out a chocolate dessert.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_104", "text": "After a thorough review, the committee agreed that the rural railway required urgent repairs.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_105", "text": "Aarav and Meera bought fresh coriander at the market in Bengaluru before heading to the station.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_106", "text": "Please record the last paragraph so we can compare it with the record we made yesterday.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_107", "text": "On Wednesday, the choir rehearsed a difficult arrangement in the cathedral across from the square.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_108", "text": "The wind began to rise as he reached down to wind the small brass clock beside his bed.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_109", "text": "Rafael asked Siobhan whether the new schedule included a connection through Dublin.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_110", "text": "The laboratory specializes in measuring changes in temperature, humidity, and atmospheric pressure.", "mode": "narration", "tone": "normal", "category": "pronunciation"}
+{"id": "evaluation_111", "text": "The booking reference is B, K, seven, four, two, followed by the letter M.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "evaluation_112", "text": "Our flight leaves on the twenty third of September at a quarter past eight in the morning.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "evaluation_113", "text": "Please call five five five, zero one four two, and ask for extension nine.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "evaluation_114", "text": "The total comes to forty eight dollars and ninety five cents, including tax.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "evaluation_115", "text": "Room three hundred and twelve is on the third floor, opposite the elevators.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "evaluation_116", "text": "The first event took place in nineteen ninety eight, and the second in two thousand and five.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "evaluation_117", "text": "Set the temperature to one hundred and eighty degrees and bake for twenty five minutes.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "evaluation_118", "text": "The password begins with the letters R, S, T, followed by two zeros and a nine.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "evaluation_119", "text": "The distance between the two checkpoints is twelve point six kilometers.", "mode": "narration", "tone": "normal", "category": "structured"}
+{"id": "evaluation_120", "text": "The meeting runs from ten thirty to eleven forty five on the first Friday of each month.", "mode": "narration", "tone": "normal", "category": "structured"}

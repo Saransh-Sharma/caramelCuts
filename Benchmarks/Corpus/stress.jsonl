@@ -1,0 +1,20 @@
+{"id": "sd_abbreviations_885c063a", "text": "Turn left onto 5th Ave.", "category": "abbreviations", "mode": "live", "tone": "normal", "reference": "Turn left onto Fifth Avenue."}
+{"id": "sd_alnum_codes_b824af3f", "text": "The batch code is L-2208-K7.", "category": "alnum_codes", "mode": "live", "tone": "normal", "reference": "The batch code is L two two zero eight K seven."}
+{"id": "sd_currency_bff56304", "text": "The fee is $250.", "category": "currency", "mode": "live", "tone": "normal", "reference": "The fee is two hundred fifty dollars."}
+{"id": "sd_files_urls_130dd10c", "text": "Send it to support@example.com.", "category": "files_urls", "mode": "live", "tone": "normal", "reference": "Send it to support at example dot com."}
+{"id": "sd_hash_numbers_331396d6", "text": "Model #KX-300 is discontinued.", "category": "hash_numbers", "mode": "live", "tone": "normal", "reference": "Model number K X three hundred is discontinued."}
+{"id": "sd_math_symbols_178a983a", "text": "Press Ctrl+C to copy.", "category": "math_symbols", "mode": "live", "tone": "normal", "reference": "Press control plus C to copy."}
+{"id": "sd_mixed_fields_1d029527", "text": "Case CS-2026-0813 is at step 3 of 7.", "category": "mixed_fields", "mode": "live", "tone": "normal", "reference": "Case C S two zero two six zero eight one three is at step three of seven."}
+{"id": "sd_order_numbers_ded8f6fb", "text": "Order 7741890 was refunded today.", "category": "order_numbers", "mode": "live", "tone": "normal", "reference": "Order seven seven four one eight nine zero was refunded today."}
+{"id": "sd_ordinals_e004c0ec", "text": "The 2nd season starts in May.", "category": "ordinals", "mode": "live", "tone": "normal", "reference": "The second season starts in May."}
+{"id": "sd_percents_90cddfe3", "text": "Fill the tank 3/4 full.", "category": "percents", "mode": "live", "tone": "normal", "reference": "Fill the tank three quarters full."}
+{"id": "sd_phones_309febb4", "text": "Emergency: call 999 or 112.", "category": "phones", "mode": "live", "tone": "normal", "reference": "Emergency, call nine nine nine or one one two."}
+{"id": "sd_plain_dates_5e910081", "text": "The company was founded in 1998.", "category": "plain_dates", "mode": "live", "tone": "normal", "reference": "The company was founded in nineteen ninety eight."}
+{"id": "sd_quantities_188d7e83", "text": "The recipe serves 4 people.", "category": "quantities", "mode": "live", "tone": "normal", "reference": "The recipe serves four people."}
+{"id": "sd_ranges_ab033d24", "text": "Sizes S-XL are back in stock.", "category": "ranges", "mode": "live", "tone": "normal", "reference": "Sizes small to extra large are back in stock."}
+{"id": "sd_short_replies_463c017f", "text": "Paid: $19.99.", "category": "short_replies", "mode": "live", "tone": "normal", "reference": "Paid nineteen dollars and ninety nine cents."}
+{"id": "sd_slashed_dates_f4b2b113", "text": "Your subscription ends 03/03/2027.", "category": "slashed_dates", "mode": "live", "tone": "normal", "reference": "Your subscription ends March third twenty twenty seven."}
+{"id": "sd_temperature_c025884e", "text": "Cook the chicken to an internal 74°C.", "category": "temperature", "mode": "live", "tone": "normal", "reference": "Cook the chicken to an internal seventy four degrees Celsius."}
+{"id": "sd_times_55f4f95a", "text": "The call lasted 1:42.", "category": "times", "mode": "live", "tone": "normal", "reference": "The call lasted one minute and forty two seconds."}
+{"id": "sd_units_0228fe47", "text": "The room is 3.5 m by 4.2 m.", "category": "units", "mode": "live", "tone": "normal", "reference": "The room is three point five meters by four point two meters."}
+{"id": "sd_versions_46f26069", "text": "Version 10.0.19045 is Windows 10.", "category": "versions", "mode": "live", "tone": "normal", "reference": "Version ten point zero point one nine zero four five is Windows ten."}

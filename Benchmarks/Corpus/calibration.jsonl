@@ -1,0 +1,48 @@
+{"id": "calibration_001", "text": "Hi there. How did it go?", "mode": "live", "tone": "normal", "category": "greeting"}
+{"id": "calibration_002", "text": "Was that your idea, or did she suggest it?", "mode": "live", "tone": "thinking", "category": "question"}
+{"id": "calibration_003", "text": "Don't move. <p:500> I can see the nest.", "mode": "live", "tone": "serious", "category": "pause", "reference": "Don't move. I can see the nest."}
+{"id": "calibration_004", "text": "I was, um, trying to find a quiet place.", "mode": "live", "tone": "thinking", "category": "repair"}
+{"id": "calibration_005", "text": "Watch out for the bicycle!", "mode": "live", "tone": "shout", "category": "outburst"}
+{"id": "calibration_006", "text": "Here's the latest update on your order.", "mode": "live", "tone": "normal", "category": "statement"}
+{"id": "calibration_007", "text": "Oh, you remembered the day we met!", "mode": "live", "tone": "happy", "category": "dialogue"}
+{"id": "calibration_008", "text": "Ask Nisha whether Tomas got my note.", "mode": "live", "tone": "normal", "category": "names"}
+{"id": "calibration_009", "text": "The access code starts with A, B, Z.", "mode": "live", "tone": "normal", "category": "letters"}
+{"id": "calibration_010", "text": "It's nine forty on Thursday morning.", "mode": "live", "tone": "normal", "category": "numbers"}
+{"id": "calibration_011", "text": "Turn left after the second traffic light.", "mode": "live", "tone": "normal", "category": "directions"}
+{"id": "calibration_012", "text": "Ready? <p:200> Here it comes!", "mode": "live", "tone": "excited", "category": "pause", "reference": "Ready? Here it comes!"}
+{"id": "calibration_013", "text": "Set a reminder for six tomorrow evening.", "mode": "live", "tone": "normal", "category": "request"}
+{"id": "calibration_014", "text": "Sure, absolutely.", "mode": "live", "tone": "normal", "category": "short"}
+{"id": "calibration_015", "text": "Which train goes to the airport?", "mode": "live", "tone": "normal", "category": "question"}
+{"id": "calibration_016", "text": "I... I didn't mean to interrupt.", "mode": "live", "tone": "serious", "category": "repair"}
+{"id": "calibration_017", "text": "The door was open. <p:900> That's strange.", "mode": "live", "tone": "thinking", "category": "pause", "reference": "The door was open. That's strange."}
+{"id": "calibration_018", "text": "Would you like a little more coffee?", "mode": "live", "tone": "happy", "category": "question"}
+{"id": "calibration_019", "text": "Everybody, back behind the line!", "mode": "live", "tone": "shout", "category": "outburst"}
+{"id": "calibration_020", "text": "The balance is twenty seven dollars and six cents.", "mode": "live", "tone": "normal", "category": "numbers"}
+{"id": "calibration_021", "text": "No way, you got the part!", "mode": "live", "tone": "excited", "category": "dialogue"}
+{"id": "calibration_022", "text": "I'll meet you outside the bakery in ten minutes.", "mode": "live", "tone": "normal", "category": "statement"}
+{"id": "calibration_023", "text": "Sorry, I meant Tuesday, not Wednesday.", "mode": "live", "tone": "normal", "category": "repair"}
+{"id": "calibration_024", "text": "Yes. That one, right over there.", "mode": "live", "tone": "normal", "category": "dialogue"}
+{"id": "calibration_025", "text": "Dawn climbed over the rooftops. One by one, the windows of the old hotel began to glow.", "mode": "narration", "tone": "normal", "category": "story"}
+{"id": "calibration_026", "text": "As warm air rises, the pressure around it falls. The same parcel of air then expands and cools.", "mode": "narration", "tone": "normal", "category": "explanation"}
+{"id": "calibration_027", "text": "Measure the water first, then add the rice. Set the lid firmly on the pot and lower the heat.", "mode": "narration", "tone": "normal", "category": "instructions"}
+{"id": "calibration_028", "text": "Heavy rain has closed the western road. Residents are advised to follow the detour along the river.", "mode": "narration", "tone": "serious", "category": "news"}
+{"id": "calibration_029", "text": "She opened the envelope and smiled. Inside was a picture of the two of them on their first trip.", "mode": "narration", "tone": "happy", "category": "dialogue"}
+{"id": "calibration_030", "text": "At four fifteen in the afternoon, the survey team had covered just over twenty miles on foot.", "mode": "narration", "tone": "normal", "category": "numbers"}
+{"id": "calibration_031", "text": "What could make a footprint that small? He carefully moved a leaf and studied the muddy ground.", "mode": "narration", "tone": "thinking", "category": "story"}
+{"id": "calibration_032", "text": "For a moment the station fell silent. <p:500> Then the great clock above the entrance struck noon.", "mode": "narration", "tone": "normal", "category": "pause", "reference": "For a moment the station fell silent. Then the great clock above the entrance struck noon."}
+{"id": "calibration_033", "text": "A shadow is shortest when the sun is high above the horizon, and it stretches out as evening approaches.", "mode": "narration", "tone": "normal", "category": "explanation"}
+{"id": "calibration_034", "text": "The crowd rose to its feet as the last runner rounded the bend and sprinted across the finish line.", "mode": "narration", "tone": "excited", "category": "story"}
+{"id": "calibration_035", "text": "On the road from Brighton to London, Arthur and Priya took turns choosing songs for the drive.", "mode": "narration", "tone": "normal", "category": "names"}
+{"id": "calibration_036", "text": "Please keep this between us, she whispered. I promised my brother that no one else would know.", "mode": "narration", "tone": "serious", "category": "dialogue"}
+{"id": "calibration_037", "text": "To return to the main menu, press the round button below the screen and wait for a brief chime.", "mode": "narration", "tone": "normal", "category": "instructions"}
+{"id": "calibration_038", "text": "In the corner stood a grandfather clock with a cracked face. Nobody had heard it tick for years.", "mode": "narration", "tone": "normal", "category": "story"}
+{"id": "calibration_039", "text": "The answer seemed simple enough. <p:200> But where, exactly, should the expedition begin?", "mode": "narration", "tone": "thinking", "category": "pause", "reference": "The answer seemed simple enough. But where, exactly, should the expedition begin?"}
+{"id": "calibration_040", "text": "The library has extended its weekend opening hours to accommodate students preparing for their final exams.", "mode": "narration", "tone": "normal", "category": "news"}
+{"id": "calibration_041", "text": "Unlike most fish, whales must come to the surface to breathe. Their lungs take in oxygen from the air.", "mode": "narration", "tone": "normal", "category": "explanation"}
+{"id": "calibration_042", "text": "Run for the bridge, the captain called. Get across the river while there's still time!", "mode": "narration", "tone": "shout", "category": "dialogue"}
+{"id": "calibration_043", "text": "By the time the cake cooled, the kitchen smelled of lemon peel, melted butter, and sweet vanilla.", "mode": "narration", "tone": "happy", "category": "story"}
+{"id": "calibration_044", "text": "The tower is nearly two hundred feet tall and has a narrow staircase with three hundred steps.", "mode": "narration", "tone": "normal", "category": "numbers"}
+{"id": "calibration_045", "text": "They found a single glove beside the fence. <p:900> The rest of the garden was completely undisturbed.", "mode": "narration", "tone": "serious", "category": "pause", "reference": "They found a single glove beside the fence. The rest of the garden was completely undisturbed."}
+{"id": "calibration_046", "text": "Place your feet flat on the floor. Relax your shoulders, take a slow breath, and count to five.", "mode": "narration", "tone": "normal", "category": "instructions"}
+{"id": "calibration_047", "text": "The ferry came around the headland, its engine humming beneath the voices of the passengers on deck.", "mode": "narration", "tone": "normal", "category": "story"}
+{"id": "calibration_048", "text": "The map shows each trail in a different color. Short dotted lines mark the paths that close in winter.", "mode": "narration", "tone": "normal", "category": "explanation"}

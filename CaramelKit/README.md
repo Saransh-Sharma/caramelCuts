@@ -1,4 +1,8 @@
-# CaramelKit
+![CaramelKit by Bits & Breath](../Brand/Headers/caramelkit.svg)
+
+# CaramelKit by Bits & Breath
+
+[Bits & Breath](../README.md) · [Model catalog](../Reports/Models/README.md) · [Evidence](../Reports/Rankings.md)
 
 CaramelKit runs Cloudy’s English Caramel-2 model locally on Apple silicon with MLX Swift. The package targets iOS and iPadOS 17 or newer and macOS 14 or newer. Those are build targets. Actual speed and memory limits depend on the device, model and workload.
 
@@ -6,7 +10,7 @@ CaramelKit runs Cloudy’s English Caramel-2 model locally on Apple silicon with
 
 Use Xcode with Swift 6.3 and the Metal toolchain. Verify it with `xcrun -sdk iphoneos metal -v`. If Xcode reports the Metal component is missing, run `xcodebuild -downloadComponent MetalToolchain`. Xcode builds the Metal library and copies the package resources.
 
-From the Caramel-Mobile project root, run
+From the repository root, run
 
 ```sh
 cd CaramelKit

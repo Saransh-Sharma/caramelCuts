@@ -102,5 +102,12 @@ window.__timelines.root = tl;
 window.stillReady = Promise.all([assets, typeready]).then(() => {
   ready = true;
   draw(current);
+  // Force completion of the first paint before any capture worker seeks.
+  g.getImageData(0, 0, 1, 1);
   return true;
 });
+// Images decoded in JS are not DOM media. Include them and the local fonts in
+// HyperFrames' readiness barrier, even when several workers open at once.
+window.__hf ??= {};
+window.__hf.buildReady ??= {};
+window.__hf.buildReady.studio = window.stillReady;

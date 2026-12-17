@@ -1,0 +1,12 @@
+[package]
+name = "breath-studio"
+edition = "2024"
+version = "1.0.0"
+publish = false
+
+[dependencies]
+fframes_three_d = "=1.5.1-rc.0"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+opt-level = 3

@@ -200,6 +200,10 @@ def main():
                     if file.stem.endswith(("-music", "-foley")):
                         local.mkdir(parents=True, exist_ok=True)
                         (local / file.name).write_bytes(file.read_bytes())
+                        if args.check:
+                            a, rate = sf.read(HERE / "stems" / file.name)
+                            b, _ = sf.read(file)
+                            assert rate == RATE and a.shape == b.shape and np.max(abs(a-b)) < 2.e-6, file
                     elif args.check:
                         reference = HERE / file.name
                         if file.suffix == ".flac":

@@ -1,0 +1,33 @@
+name: Offline report regression
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Install audio readers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsndfile1
+          python -m pip install soundfile numpy
+      - name: Check brand sources and generated assets
+        run: |
+          python Brand/generate.py --check
+          python Tests/check_brand.py
+      - name: Rebuild reports from committed evidence
+        run: |
+          python Reports/build.py --mode snapshot
+          python Reports/upgrade.py
+          python Reports/cards.py --snapshot
+          python Reports/rank.py --snapshot
+          git diff --exit-code

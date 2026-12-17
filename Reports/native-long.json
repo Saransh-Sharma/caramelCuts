@@ -1,0 +1,168 @@
+{
+  "scorer": "whisper-turbo-utmos22-ecapa-v1",
+  "panel": "long",
+  "summary": [
+    {
+      "model": "Balanced-4D",
+      "schedule": "fast",
+      "mode": "live",
+      "n": 1,
+      "failed": 0,
+      "edits": 6,
+      "words": 80,
+      "verbatim_edits": 7,
+      "verbatim_words": 78,
+      "warm_rtf": 0.27735093806587474,
+      "first_pcm_ms": 74.24100022763014,
+      "min_preroll_ms": 74.24100022763014,
+      "speaker_cosine": null,
+      "utmos": 1.5872549414634705
+    },
+    {
+      "model": "Balanced-4D",
+      "schedule": "reference",
+      "mode": "live",
+      "n": 1,
+      "failed": 0,
+      "edits": 4,
+      "words": 80,
+      "verbatim_edits": 5,
+      "verbatim_words": 78,
+      "warm_rtf": 0.35667274217481354,
+      "first_pcm_ms": 87.27529179304838,
+      "min_preroll_ms": 87.27529179304838,
+      "speaker_cosine": null,
+      "utmos": 2.196898937225342
+    }
+  ],
+  "records": [
+    {
+      "model": "Balanced-4D",
+      "schedule": "fast",
+      "voice": "female",
+      "id": "wrong-car",
+      "mode": "live",
+      "text": "Okay, so, um... you know how you said you'd pick me up in a little white car?\nWell, I just got into one. <p:500> I put my bag down, buckled up, and said, \"God, I'm starving.\"\nAnd this very sweet man goes, <p:200> \"Yeah, me too. Where are we going?\"\nHa ha, oh my god, I didn't even look at him! <p:500> Anyway, I'm back outside the bakery.\nCould you, uh, maybe get out and wave when you get here? Please?",
+      "binary": "f7a27211360e90e75d91dede76296f8765e2a1fb2706ee41091b4a21697e9bfd",
+      "manifest": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+      "steps": 5,
+      "failure": null,
+      "seed": 697,
+      "utmos": 1.5872549414634705,
+      "transcript": "Okay, so, um, you know how you said you'd pick me up in a little white car. Well, I just got into one. I put my bag down. I called up and said, oh, I'm starving. And this very sweet man goes, yeah, me too. Where are we going? Oh, my God. I didn't even look at him. Anyway, I'm back outside the bakery. Would you maybe get out and wave when you get here? Please.",
+      "wav_sha256": "4eb3578483bef556e31363013629c78252cefce613517ef2e3ea38dc83de105b",
+      "pcm_s": 30.56,
+      "peak_dbfs": -7.643167878047472,
+      "clip_fraction": 0.0,
+      "lufs": -29.487342336322595,
+      "onset_ms": 0,
+      "pause_count": 24,
+      "max_pause_ms": 1270,
+      "high_band_db": -26.06499077903544,
+      "pitch_hz": 205.12820512820514,
+      "boundary_max_jump": 0.030042875558137894,
+      "boundary_to_p999": 0.6385848522186279,
+      "n_words": 80,
+      "n_edits": 6,
+      "substitutions": 3,
+      "deletions": 2,
+      "insertions": 1,
+      "wer_pct": 7.5,
+      "verbatim_words": 78,
+      "verbatim_edits": 7,
+      "verbatim_match": false,
+      "normalized_match": false,
+      "wav": "Benchmarks/Mac/native-screen/long/Balanced-4D__wrong-car__female__fast.wav",
+      "duration": 30.56,
+      "capped": false,
+      "warm_rtf": 0.27735093806587474,
+      "first_pcm_ms": 74.24100022763014,
+      "min_preroll_ms": 74.24100022763014,
+      "peak_mlx_bytes": 1206602428,
+      "join_jumps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "filler_counts": {
+        "uh": [
+          1,
+          0
+        ],
+        "um": [
+          1,
+          1
+        ],
+        "ha": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "model": "Balanced-4D",
+      "schedule": "reference",
+      "voice": "female",
+      "id": "wrong-car",
+      "mode": "live",
+      "text": "Okay, so, um... you know how you said you'd pick me up in a little white car?\nWell, I just got into one. <p:500> I put my bag down, buckled up, and said, \"God, I'm starving.\"\nAnd this very sweet man goes, <p:200> \"Yeah, me too. Where are we going?\"\nHa ha, oh my god, I didn't even look at him! <p:500> Anyway, I'm back outside the bakery.\nCould you, uh, maybe get out and wave when you get here? Please?",
+      "binary": "f7a27211360e90e75d91dede76296f8765e2a1fb2706ee41091b4a21697e9bfd",
+      "manifest": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+      "steps": 7,
+      "failure": null,
+      "seed": 697,
+      "utmos": 2.196898937225342,
+      "transcript": "Okay, so, um, you know how you said you'd pick me up in a little white car? Well, I just got into one that put my bag down, buckled up, and said, God, I'm starving. And this very sweet man goes, Yeah, me too! Where are we going? Oh, my God, I didn't even look at him. Anyway, I'm back outside the bakery. Would you maybe get out and wave when you get here, please?",
+      "wav_sha256": "2aafedf5f05c53d55af4774ff3ef561aa0411920fa4b0cd394656fa43b564cd7",
+      "pcm_s": 31.04,
+      "peak_dbfs": -5.813136316305789,
+      "clip_fraction": 0.0,
+      "lufs": -25.284928469149843,
+      "onset_ms": 0,
+      "pause_count": 22,
+      "max_pause_ms": 1530,
+      "high_band_db": -28.366266492934784,
+      "pitch_hz": 205.12820512820514,
+      "boundary_max_jump": 0.07031887769699097,
+      "boundary_to_p999": 0.9996328949928284,
+      "n_words": 80,
+      "n_edits": 4,
+      "substitutions": 2,
+      "deletions": 2,
+      "insertions": 0,
+      "wer_pct": 5.0,
+      "verbatim_words": 78,
+      "verbatim_edits": 5,
+      "verbatim_match": false,
+      "normalized_match": false,
+      "wav": "Benchmarks/Mac/native-screen/long/Balanced-4D__wrong-car__female__reference.wav",
+      "duration": 31.04,
+      "capped": false,
+      "warm_rtf": 0.35667274217481354,
+      "first_pcm_ms": 87.27529179304838,
+      "min_preroll_ms": 87.27529179304838,
+      "peak_mlx_bytes": 1206639380,
+      "join_jumps": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "filler_counts": {
+        "uh": [
+          1,
+          0
+        ],
+        "um": [
+          1,
+          1
+        ],
+        "ha": [
+          2,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "summary": {
+    "passed": true,
+    "pairs": 4,
+    "frames": 883200,
+    "changed_frames": 380,
+    "joins": 2,
+    "outside_window_differences": 0,
+    "capped_runs": 0,
+    "profile_matches_after_binary": true
+  },
+  "binary_sha256": {
+    "before": "72b03a021a29ad16e4d17189642ebcbdf2446b103e9607409293a0718134e400",
+    "after": "c4ef4c85dd4a8651c14326c83c951477b8aa65b917a7012d753f5b8bcb837521",
+    "profile": "c4ef4c85dd4a8651c14326c83c951477b8aa65b917a7012d753f5b8bcb837521"
+  },
+  "inputs": {
+    "before": "Benchmarks/Mac/native-screen/before",
+    "after": "Benchmarks/Mac/native-screen/after-final",
+    "profile": "Benchmarks/Mac/native-screen/profile-final"
+  },
+  "method": "Require exact 48 kHz mono Float32 PCM, applying the Swift linear taper to 96 frames per side of each internal join. Timing uses medians of the per-voice warm medians.",
+  "limitations": [
+    "Mac development screen only. Two prompts, two voices, one model and one seed. Each mode has one prompt.",
+    "The CLI stores only the first run as WAV. Later runs supply timings, durations and stop status.",
+    "The legacy CLI lacks per-chunk frame counts. Its trace is checked against the upgraded layout and recorded preroll.",
+    "Times exclude model loading and physical playback. Preroll is a retrospective lower bound from chunk arrivals.",
+    "Stage shares use separate synchronized diagnostic runs. MLX peaks exclude other process memory.",
+    "Binary and manifest hashes identify the recorded runs. These records do not capture every build flag or thermal condition."
+  ],
+  "modes": {
+    "live": {
+      "pairs": 2,
+      "timings": {
+        "before": {
+          "ttfa_ms": 68.02565604448318,
+          "preroll_ms": 68.02565604448318,
+          "rtf": 0.366526408574178,
+          "wall_s": 0.7328344790730625,
+          "max_peak_mlx_bytes": 1203677380,
+          "warm_runs": 4
+        },
+        "after": {
+          "ttfa_ms": 72.98547890968621,
+          "preroll_ms": 72.98547890968621,
+          "rtf": 0.3860706447959309,
+          "wall_s": 0.771417906275019,
+          "max_peak_mlx_bytes": 1206460248,
+          "warm_runs": 4
+        }
+      },
+      "warm_rtf_change_pct": 5.332285959361505,
+      "diagnostic_warm_runs": 2,
+      "diagnostic_time_share_pct": {
+        "prefill_ms": 1.1896424772786816,
+        "flow_ms": 66.71096747462043,
+        "autoregressive_ms": 14.650294309286025,
+        "vocoder_ms": 17.449095738814844
+      }
+    },
+    "narration": {
+      "pairs": 2,
+      "timings": {
+        "before": {
+          "ttfa_ms": 130.30516682192683,
+          "preroll_ms": 202.13709390722215,
+          "rtf": 0.7211937910990223,
+          "wall_s": 5.189099718583748,
+          "max_peak_mlx_bytes": 1203699488,
+          "warm_runs": 4
+        },
+        "after": {
+          "ttfa_ms": 136.19751040823758,
+          "preroll_ms": 222.1946457028389,
+          "rtf": 0.774516724872891,
+          "wall_s": 5.576315375044942,
+          "max_peak_mlx_bytes": 1206545042,
+          "warm_runs": 4
+        }
+      },
+      "warm_rtf_change_pct": 7.393703943652974,
+      "diagnostic_warm_runs": 2,
+      "diagnostic_time_share_pct": {
+        "prefill_ms": 0.4009905705657869,
+        "flow_ms": 82.50075799356347,
+        "autoregressive_ms": 8.4454133532616,
+        "vocoder_ms": 8.652838082609147
+      }
+    }
+  },
+  "results": [
+    {
+      "key": "Balanced-4D__dev_003__female__reference",
+      "prompt": {
+        "id": "dev_003",
+        "text": "Um, can we start that again?",
+        "mode": "live",
+        "tone": "normal",
+        "category": "repair"
+      },
+      "voice": "female",
+      "model": "Balanced-4D",
+      "model_hash": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+      "seed": 697,
+      "steps": 7,
+      "early": true,
+      "segments": [
+        {
+          "frames": 84480,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "pcm": {
+        "frames": 84480,
+        "joins": [],
+        "windows_half_open": [],
+        "changed_frames": 0,
+        "outside_window_differences": 0,
+        "exact_taper": true
+      },
+      "profile_pcm_identical": true,
+      "capped_runs": 0,
+      "sources": {
+        "before": {
+          "json": "Benchmarks/Mac/native-screen/before/Balanced-4D__dev_003__female__reference.json",
+          "json_sha256": "32b2bfb24814c06b09bd23de9d822075f86c531a923ca734def5d944a65fdf14",
+          "wav_sha256": "4c37a88b412d207c1303be19c637fd267a4dcfb5d73ef64b03af3a4b7dff6d01"
+        },
+        "after": {
+          "json": "Benchmarks/Mac/native-screen/after-final/Balanced-4D__dev_003__female__reference.json",
+          "json_sha256": "86761611cf2a735398deb863a54d0e0d87ae760f0c7bd5a1ff7ac5a9e56820cf",
+          "wav_sha256": "4c37a88b412d207c1303be19c637fd267a4dcfb5d73ef64b03af3a4b7dff6d01"
+        },
+        "profile": {
+          "json": "Benchmarks/Mac/native-screen/profile-final/Balanced-4D__dev_003__female__reference.json",
+          "json_sha256": "91d32dcff0ac81504f242dbc6dcebdf9e30b56ad7bb1308d6abc24e1af255a1c",
+          "wav_sha256": "4c37a88b412d207c1303be19c637fd267a4dcfb5d73ef64b03af3a4b7dff6d01"
+        }
+      },
+      "timings": {
+        "before": {
+          "warm_medians": {
+            "ttfa_ms": 67.84495804458857,
+            "preroll_ms": 67.84495804458857,
+            "rtf": 0.3674361505545676,
+            "wall_s": 0.6466876249760389
+          },
+          "warm_count": 2,
+          "first_request_ttfa_ms": 101.3374999165535,
+          "load_ms": 387.65033334493637,
+          "peak_mlx_bytes": 1203677380
+        },
+        "after": {
+          "warm_medians": {
+            "ttfa_ms": 74.29624954238534,
+            "preroll_ms": 74.29624954238534,
+            "rtf": 0.3890847419494424,
+            "wall_s": 0.6847891458310187
+          },
+          "warm_count": 2,
+          "first_request_ttfa_ms": 87.83108275383711,
+          "load_ms": 174.0114577114582,
+          "peak_mlx_bytes": 1206383208
+        }
+      },
+      "warm_profiles": [
+        {
+          "autoregressive_ms": 99.60083399999999,
+          "autoregressive_updates": 10,
+          "chunks": 6,
+          "flow_evaluations": 66,
+          "flow_ms": 458.384372,
+          "patches": 11,
+          "prefill_ms": 9.11375,
+          "segments": 1,
+          "vocoder_ms": 119.09016600000001
+        }
+      ]
+    },
+    {
+      "key": "Balanced-4D__dev_003__male__reference",
+      "prompt": {
+        "id": "dev_003",
+        "text": "Um, can we start that again?",
+        "mode": "live",
+        "tone": "normal",
+        "category": "repair"
+      },
+      "voice": "male",
+      "model": "Balanced-4D",
+      "model_hash": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+      "seed": 697,
+      "steps": 7,
+      "early": true,
+      "segments": [
+        {
+          "frames": 107520,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 10
+        }
+      ],
+      "pcm": {
+        "frames": 107520,
+        "joins": [],
+        "windows_half_open": [],
+        "changed_frames": 0,
+        "outside_window_differences": 0,
+        "exact_taper": true
+      },
+      "profile_pcm_identical": true,
+      "capped_runs": 0,
+      "sources": {
+        "before": {
+          "json": "Benchmarks/Mac/native-screen/before/Balanced-4D__dev_003__male__reference.json",
+          "json_sha256": "4cf9f21336de771a38e68160f08405919a2fddcbaa148466551e0f7288a85b8b",
+          "wav_sha256": "15d7fc2b3045d7e803d61e604b62b55a294b18bb8c624a00fe8e9d9748260810"
+        },
+        "after": {
+          "json": "Benchmarks/Mac/native-screen/after-final/Balanced-4D__dev_003__male__reference.json",
+          "json_sha256": "46c09dde123aadd2c8f2f65725ff10480dd94a31753b50f91855aeb89a87bf6b",
+          "wav_sha256": "15d7fc2b3045d7e803d61e604b62b55a294b18bb8c624a00fe8e9d9748260810"
+        },
+        "profile": {
+          "json": "Benchmarks/Mac/native-screen/profile-final/Balanced-4D__dev_003__male__reference.json",
+          "json_sha256": "535509bc4da49bce3e2791b9b85c00b033b0f2d6a56b2a4e44f4a283e6b8c78d",
+          "wav_sha256": "15d7fc2b3045d7e803d61e604b62b55a294b18bb8c624a00fe8e9d9748260810"
+        }
+      },
+      "timings": {
+        "before": {
+          "warm_medians": {
+            "ttfa_ms": 68.2063540443778,
+            "preroll_ms": 68.2063540443778,
+            "rtf": 0.36561666659378844,
+            "wall_s": 0.8189813331700861
+          },
+          "warm_count": 2,
+          "first_request_ttfa_ms": 86.62341628223658,
+          "load_ms": 184.8943755030632,
+          "peak_mlx_bytes": 1202825664
+        },
+        "after": {
+          "warm_medians": {
+            "ttfa_ms": 71.67470827698708,
+            "preroll_ms": 71.67470827698708,
+            "rtf": 0.38305654764241936,
+            "wall_s": 0.8580466667190194
+          },
+          "warm_count": 2,
+          "first_request_ttfa_ms": 83.641542121768,
+          "load_ms": 169.00941636413336,
+          "peak_mlx_bytes": 1206460248
+        }
+      },
+      "warm_profiles": [
+        {
+          "autoregressive_ms": 128.040084,
+          "autoregressive_updates": 13,
+          "chunks": 8,
+          "flow_evaluations": 84,
+          "flow_ms": 578.191792,
+          "patches": 14,
+          "prefill_ms": 9.371292,
+          "segments": 1,
+          "vocoder_ms": 152.039416
+        }
+      ]
+    },
+    {
+      "key": "Balanced-4D__dev_013__female__reference",
+      "prompt": {
+        "id": "dev_013",
+        "text": "The wind woke the little town before sunrise. Along the harbor, the fishing boats knocked gently together.",
+        "mode": "narration",
+        "tone": "normal",
+        "category": "story"
+      },
+      "voice": "female",
+      "model": "Balanced-4D",
+      "model_hash": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+      "seed": 697,
+      "steps": 16,
+      "early": true,
+      "segments": [
+        {
+          "frames": 145920,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 13
+        },
+        {
+          "frames": 168960,
+          "hit_limit": false,
+          "index": 1,
+          "seed": 698,
+          "token_count": 13
+        }
+      ],
+      "pcm": {
+        "frames": 314880,
+        "joins": [
+          145920
+        ],
+        "windows_half_open": [
+          [
+            145824,
+            146016
+          ]
+        ],
+        "changed_frames": 190,
+        "outside_window_differences": 0,
+        "exact_taper": true
+      },
+      "profile_pcm_identical": true,
+      "capped_runs": 0,
+      "sources": {
+        "before": {
+          "json": "Benchmarks/Mac/native-screen/before/Balanced-4D__dev_013__female__reference.json",
+          "json_sha256": "1260152a5c38b2ca17fe6abc4b1d2e9e1c166def11d159a79b7d3ec0347df832",
+          "wav_sha256": "bfa9ef8d8e24108d8eda4f3b217479de3d43dff3f0cdbb8912bc7faf4b90be24"
+        },
+        "after": {
+          "json": "Benchmarks/Mac/native-screen/after-final/Balanced-4D__dev_013__female__reference.json",
+          "json_sha256": "873038b25f8bce4c6381b650e39aa62d107e55bf43291497bef897db43b383da",
+          "wav_sha256": "cf1c1e52b3ded0ab02e3efc2596e621478be65365a7984f311204e76722640db"
+        },
+        "profile": {
+          "json": "Benchmarks/Mac/native-screen/profile-final/Balanced-4D__dev_013__female__reference.json",
+          "json_sha256": "ae6c0b2701e87985ef72c13a70bc74afb34eb4f4676c25a1b6b7a3664f6b0342",
+          "wav_sha256": "cf1c1e52b3ded0ab02e3efc2596e621478be65365a7984f311204e76722640db"
+        }
+      },
+      "timings": {
+        "before": {
+          "warm_medians": {
+            "ttfa_ms": 135.2904587984085,
+            "preroll_ms": 213.34283348172903,
+            "rtf": 0.7266556306759169,
+            "wall_s": 4.766860937234014
+          },
+          "warm_count": 2,
+          "first_request_ttfa_ms": 145.47441620379686,
+          "load_ms": 172.09470830857754,
+          "peak_mlx_bytes": 1203612512
+        },
+        "after": {
+          "warm_medians": {
+            "ttfa_ms": 136.36991661041975,
+            "preroll_ms": 221.7201037891209,
+            "rtf": 0.774837106185193,
+            "wall_s": 5.082931416574866
+          },
+          "warm_count": 2,
+          "first_request_ttfa_ms": 147.77862466871738,
+          "load_ms": 169.40433345735073,
+          "peak_mlx_bytes": 1206530498
+        }
+      },
+      "warm_profiles": [
+        {
+          "autoregressive_ms": 428.6193319999999,
+          "autoregressive_updates": 39,
+          "chunks": 21,
+          "flow_evaluations": 615,
+          "flow_ms": 4255.996666999999,
+          "patches": 41,
+          "prefill_ms": 22.767166000000003,
+          "segments": 2,
+          "vocoder_ms": 450.942084
+        }
+      ]
+    },
+    {
+      "key": "Balanced-4D__dev_013__male__reference",
+      "prompt": {
+        "id": "dev_013",
+        "text": "The wind woke the little town before sunrise. Along the harbor, the fishing boats knocked gently together.",
+        "mode": "narration",
+        "tone": "normal",
+        "category": "story"
+      },
+      "voice": "male",
+      "model": "Balanced-4D",
+      "model_hash": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+      "seed": 697,
+      "steps": 16,
+      "early": true,
+      "segments": [
+        {
+          "frames": 153600,
+          "hit_limit": false,
+          "index": 0,
+          "seed": 697,
+          "token_count": 13
+        },
+        {
+          "frames": 222720,
+          "hit_limit": false,
+          "index": 1,
+          "seed": 698,
+          "token_count": 13
+        }
+      ],
+      "pcm": {
+        "frames": 376320,
+        "joins": [
+          153600
+        ],
+        "windows_half_open": [
+          [
+            153504,
+            153696
+          ]
+        ],
+        "changed_frames": 190,
+        "outside_window_differences": 0,
+        "exact_taper": true
+      },
+      "profile_pcm_identical": true,
+      "capped_runs": 0,
+      "sources": {
+        "before": {
+          "json": "Benchmarks/Mac/native-screen/before/Balanced-4D__dev_013__male__reference.json",
+          "json_sha256": "0b6ca29d64be1575979f44b873b2f6298d776912c915747777457b44794b51ac",
+          "wav_sha256": "56d1ac31766e38c7d7711a32f7b9cea3cde9ce2fdc5b8f1d78a112dc50a4ef78"
+        },
+        "after": {
+          "json": "Benchmarks/Mac/native-screen/after-final/Balanced-4D__dev_013__male__reference.json",
+          "json_sha256": "220b140b60cdde313efb5d3d0e9ee94356725d6a6900f587c86f2f92bbd2c9a7",
+          "wav_sha256": "c256fa67c607deb58bca852c6a91a79ac7a96e042a1b1c26b0bab0597f368918"
+        },
+        "profile": {
+          "json": "Benchmarks/Mac/native-screen/profile-final/Balanced-4D__dev_013__male__reference.json",
+          "json_sha256": "ee88fe5982d80ce7e431499161b708c8da3288f4657c614cbb3cc9ceef20038f",
+          "wav_sha256": "c256fa67c607deb58bca852c6a91a79ac7a96e042a1b1c26b0bab0597f368918"
+        }
+      },
+      "timings": {
+        "before": {
+          "warm_medians": {
+            "ttfa_ms": 125.31987484544516,
+            "preroll_ms": 190.93135433271527,
+            "rtf": 0.7157319515221277,
+            "wall_s": 5.611338499933481
+          },
+          "warm_count": 2,
+          "first_request_ttfa_ms": 4248.377749696374,
+          "load_ms": 502.0556254312396,
+          "peak_mlx_bytes": 1203699488
+        },
+        "after": {
+          "warm_medians": {
+            "ttfa_ms": 136.0251042060554,
+            "preroll_ms": 222.66918761655688,
+            "rtf": 0.774196343560589,
+            "wall_s": 6.069699333515018
+          },
+          "warm_count": 2,
+          "first_request_ttfa_ms": 559.8184168338776,
+          "load_ms": 428.785708732903,
+          "peak_mlx_bytes": 1206545042
+        }
+      },
+      "warm_profiles": [
+        {
+          "autoregressive_ms": 527.2599990000001,
+          "autoregressive_updates": 47,
+          "chunks": 26,
+          "flow_evaluations": 735,
+          "flow_ms": 5081.707251,
+          "patches": 49,
+          "prefill_ms": 22.61825,
+          "segments": 2,
+          "vocoder_ms": 528.414252
+        }
+      ]
+    }
+  ]
+}

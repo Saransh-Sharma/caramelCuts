@@ -1,0 +1,222 @@
+{
+  "Apple/AppIcon.appiconset/CaramelLab-Any.png": {
+    "sha256": "17660f09455905fc7cfb7e6dc7f9f59a5869f3aade6eb7f6ea313219cf2fd6f4",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/CaramelLab-Any.png"
+  },
+  "Apple/AppIcon.appiconset/CaramelLab-Dark.png": {
+    "sha256": "9dd87be338decc1036b78a2eb7ee00aaba31c5e9343a089c6dc5d93aefe7183e",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/CaramelLab-Dark.png"
+  },
+  "Apple/AppIcon.appiconset/CaramelLab-Tinted.png": {
+    "sha256": "07d27cf2242c94de9ea4f01a9a0704215c120a30f98bf8e72630d68ec8e44003",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/CaramelLab-Tinted.png"
+  },
+  "Apple/AppIcon.appiconset/Contents.json": {
+    "sha256": "8968bc29f933c17eb88397ccbe081fa72b1938b0243f52927dc9535ba2fad901",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/Contents.json"
+  },
+  "Apple/AppIcon.appiconset/icon_128x128.png": {
+    "sha256": "2ea2e7e92b604efc45d221215a627f54b23847e50be87d706e8a044c09878519",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_128x128.png"
+  },
+  "Apple/AppIcon.appiconset/icon_128x128@2x.png": {
+    "sha256": "851456d437afde77a60598a333e12362b8c0bc223bf674aaf2efa7f34dff306d",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_256x256.png"
+  },
+  "Apple/AppIcon.appiconset/icon_16x16.png": {
+    "sha256": "b3c51814b77b6fd94b4499131e8a1cb981af5fd280c70301ff9e18931fedb800",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_16x16.png"
+  },
+  "Apple/AppIcon.appiconset/icon_16x16@2x.png": {
+    "sha256": "ed535ea8b61b141bff9917df4577cf4acb2d929a44aa3e8906779e31636493d3",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_16x16@2x.png"
+  },
+  "Apple/AppIcon.appiconset/icon_256x256.png": {
+    "sha256": "851456d437afde77a60598a333e12362b8c0bc223bf674aaf2efa7f34dff306d",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_256x256.png"
+  },
+  "Apple/AppIcon.appiconset/icon_256x256@2x.png": {
+    "sha256": "a606365d7cdf4a92a5118978c34bfa56e813ff2d608c4eb7a0be34163840c83a",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_512x512.png"
+  },
+  "Apple/AppIcon.appiconset/icon_32x32.png": {
+    "sha256": "ed535ea8b61b141bff9917df4577cf4acb2d929a44aa3e8906779e31636493d3",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_16x16@2x.png"
+  },
+  "Apple/AppIcon.appiconset/icon_32x32@2x.png": {
+    "sha256": "df2a852b8f739745d9bcc57dde04cc492767c19ff52ad4ca9783f0a560e834da",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_32x32@2x.png"
+  },
+  "Apple/AppIcon.appiconset/icon_512x512.png": {
+    "sha256": "a606365d7cdf4a92a5118978c34bfa56e813ff2d608c4eb7a0be34163840c83a",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_512x512.png"
+  },
+  "Apple/AppIcon.appiconset/icon_512x512@2x.png": {
+    "sha256": "9ef9a662089cabf5910ff1d1635ff8ee59a1024e17fb0dd6ca3884b2fc7b7a09",
+    "source": "02-Apps/Apple/Brand.xcassets/AppIcon.appiconset/icon_512x512@2x.png"
+  },
+  "Covers/Caramel-2-Core-4-MLX.svg": {
+    "sha256": "c2ff07d52981fa2e844a4022fa5758e928c4aae085caac5747e3a35d0e4d85bf",
+    "source": "03-Launch/Model-artwork/Caramel-2-Core-4-MLX.svg"
+  },
+  "Covers/Caramel-2-Core-4D-MLX.svg": {
+    "sha256": "dda1f442d82be448ead45d42a285c728aebe277ef1e405c322a1774a7983db1e",
+    "source": "03-Launch/Model-artwork/Caramel-2-Core-4D-MLX.svg"
+  },
+  "Covers/Caramel-2-Core-4DPlus-MLX.svg": {
+    "sha256": "a0d5b2fb849f3e903c3594b27c252356c978570acb80579e8bab5f6838459a9b",
+    "source": "Project extension"
+  },
+  "Covers/Caramel-2-Core-4F-MLX.svg": {
+    "sha256": "ec86d7ce05b617ae11f1e16f8991ce9c50e39c7ed7027e794d9dfa43be5babd2",
+    "source": "03-Launch/Model-artwork/Caramel-2-Core-4F-MLX.svg"
+  },
+  "Covers/Caramel-2-Core-5-MLX.svg": {
+    "sha256": "6990a9bc7b143b31dc0137b818f24cb4300f3c8886cbb0caab5c22bc8b2fa756",
+    "source": "03-Launch/Model-artwork/Caramel-2-Core-5-MLX.svg"
+  },
+  "Covers/Caramel-2-Core-6C-MLX.svg": {
+    "sha256": "92ded7f5e9d4a3f69083fdc0a7be42f5d863256a38ea3299bb5f6b6fc6e1dcc6",
+    "source": "03-Launch/Model-artwork/Caramel-2-Core-6C-MLX.svg"
+  },
+  "Covers/Caramel-2-Core-Adaptive-MLX.svg": {
+    "sha256": "b642be764e804fe7bccbd2952fb16701e57d27edfa6c997fb77cecd3c325f00b",
+    "source": "03-Launch/Model-artwork/Caramel-2-Core-Adaptive-MLX.svg"
+  },
+  "Covers/Caramel-2-Mini-2-MLX.svg": {
+    "sha256": "9056d1d8f4cdf4e329cd3cec9e0c43fb6a76d8fb16b7886de0dbf231e1704aeb",
+    "source": "03-Launch/Model-artwork/Caramel-2-Mini-2-MLX.svg"
+  },
+  "Covers/Caramel-2-Mini-3-MLX.svg": {
+    "sha256": "22b899ed98975437e31acdc30abf4d48446eb646b68c46337d23cd6082caf7f7",
+    "source": "03-Launch/Model-artwork/Caramel-2-Mini-3-MLX.svg"
+  },
+  "Covers/Caramel-2-Mini-4-MLX.svg": {
+    "sha256": "742fd5cb7fa32c672e2fa71bc9b4d99da187d93ae7222c763558e5fe4e83740c",
+    "source": "03-Launch/Model-artwork/Caramel-2-Mini-4-MLX.svg"
+  },
+  "Covers/Caramel-2-Mini-4C-MLX.svg": {
+    "sha256": "62c4c5d3503d1852ff7dff9f240ebc270ebed58025ebb852e1ac5b967b37d90c",
+    "source": "03-Launch/Model-artwork/Caramel-2-Mini-4C-MLX.svg"
+  },
+  "Covers/Caramel-2-Mini-Adaptive-MLX.svg": {
+    "sha256": "683a93d77b431499a3941b71887cc2f6a330ccc743960a044ad82a908d6a934c",
+    "source": "03-Launch/Model-artwork/Caramel-2-Mini-Adaptive-MLX.svg"
+  },
+  "Covers/Caramel-2-Nano-2-MLX.svg": {
+    "sha256": "5151460865f97d3b4fcb02adeb4b3b3d95d3c7110a960e3a7311f5fc15f56e06",
+    "source": "03-Launch/Model-artwork/Caramel-2-Nano-2-MLX.svg"
+  },
+  "Covers/Caramel-2-Nano-3E-MLX.svg": {
+    "sha256": "c5e4bb7bfb7906a636a0587307f0be06a7e881ab1c0404c76792f2e586d4971f",
+    "source": "03-Launch/Model-artwork/Caramel-2-Nano-3E-MLX.svg"
+  },
+  "Covers/Caramel-2-Nano-3V-MLX.svg": {
+    "sha256": "dd1e55627c0d3527950a5a30e0ac85e6d633e293210922f57ff1ee87ba61aeca",
+    "source": "03-Launch/Model-artwork/Caramel-2-Nano-3V-MLX.svg"
+  },
+  "Covers/Caramel-2-Nano-Adaptive-MLX.svg": {
+    "sha256": "320984eb08e8479b1bf42062847481668cd8325b0f93f00c5558460d7ed6b571",
+    "source": "03-Launch/Model-artwork/Caramel-2-Nano-Adaptive-MLX.svg"
+  },
+  "Covers/Caramel-2-Studio-6-MLX.svg": {
+    "sha256": "1842fb1cdc94524347306974f639eeb2e15c5e1bb1611885f3b4f8fd6bec14e7",
+    "source": "03-Launch/Model-artwork/Caramel-2-Studio-6-MLX.svg"
+  },
+  "Covers/Caramel-2-Studio-8-MLX.svg": {
+    "sha256": "4ae6f649f951d70c69c80619891980cc01e8a06dccffab6e155b1549da88c096",
+    "source": "03-Launch/Model-artwork/Caramel-2-Studio-8-MLX.svg"
+  },
+  "Covers/Caramel-2-Studio-Adaptive-MLX.svg": {
+    "sha256": "dfac5fb8151a3b2860123903506c9b38d6bb896850e4bbbe61dc894a5c9e395d",
+    "source": "03-Launch/Model-artwork/Caramel-2-Studio-Adaptive-MLX.svg"
+  },
+  "Fonts/Geist-variable.ttf": {
+    "sha256": "73894e0448cae90a92b6c2f8732b7bb9acb7b94c418bff559dad4a18e1de9659",
+    "source": "06-Type/geist/Geist-variable.ttf"
+  },
+  "Fonts/GeistMono-variable.ttf": {
+    "sha256": "d00e590b8eb3a59acc329b2d044fd143ae935090b7da33199ebee27cc7de8196",
+    "source": "06-Type/geistmono/GeistMono-variable.ttf"
+  },
+  "Fonts/InstrumentSerif-Italic.ttf": {
+    "sha256": "08939b8bdf534afec24ae0ef5e03f948940cd9a8fe08e7fecbad040e62327385",
+    "source": "06-Type/instrumentserif/InstrumentSerif-Italic.ttf"
+  },
+  "Fonts/InstrumentSerif-Regular.ttf": {
+    "sha256": "498efd461f6ddfcb7a111bf9a565709d2085d48201d501ead960d93e84ffbb88",
+    "source": "06-Type/instrumentserif/InstrumentSerif-Regular.ttf"
+  },
+  "Fonts/OFL-geist.txt": {
+    "sha256": "1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f",
+    "source": "06-Type/geist/OFL.txt"
+  },
+  "Fonts/OFL-geistmono.txt": {
+    "sha256": "1781d2806a07d91c4edf4740b88449fab7d0eadad53f7c351b94cd4d4eb8c00f",
+    "source": "06-Type/geist/OFL.txt"
+  },
+  "Fonts/OFL-instrumentserif.txt": {
+    "sha256": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521",
+    "source": "06-Type/instrumentserif/OFL.txt"
+  },
+  "Marks/avatar.svg": {
+    "sha256": "479798fbffdb1040e0ede8d952279254d5b03a6cd494f22c999d4ed571a8fee8",
+    "source": "02-Apps/avatar.svg"
+  },
+  "Marks/bench.svg": {
+    "sha256": "a713047dfebc30ea2524bc39d7e3461c73c2e239ef2eef074545ce3ab9eff72e",
+    "source": "02-Apps/listening-bench.svg"
+  },
+  "Marks/primary.svg": {
+    "sha256": "e8884bec03fa33b9903b9d210f8507edc9fdda386626e4231520c93ceb18fd17",
+    "source": "01-Identity/Horizontal/bits-and-breath-primary.svg"
+  },
+  "Marks/reverse.svg": {
+    "sha256": "8b2eefefb3076269e32963601f44142323b1fb668b87be64b43fc61d7b2cf711",
+    "source": "01-Identity/Horizontal/bits-and-breath-reverse.svg"
+  },
+  "Marks/symbol-reverse.svg": {
+    "sha256": "3451171242eb75ace91982e2cc0865ae9734702afec6ce04fc964d5b6fb75b8f",
+    "source": "01-Identity/Symbol/symbol-reverse.svg"
+  },
+  "Marks/symbol.svg": {
+    "sha256": "217d87c91d44cdeba3b1e821efc7e868a94512fbebac01bd9a07478e4eb0d2d8",
+    "source": "01-Identity/Symbol/symbol-primary.svg"
+  },
+  "Samples/Core-4D.wav": {
+    "sha256": "d2d13c7bc66e7de9d24a30788b04c735e25d5d824b8d1400cacf0ef31f9351d7",
+    "source": "04-Models/Hugging-Face/Caramel-2-Core-4D-MLX/Coffee.wav"
+  },
+  "Samples/Core-5.wav": {
+    "sha256": "0702f817e417d26ebf1d5734a235a1f941de314070cc7e34f35400450070b8db",
+    "source": "04-Models/Hugging-Face/Caramel-2-Core-5-MLX/Coffee.wav"
+  },
+  "Samples/Mini-Adaptive.wav": {
+    "sha256": "c197f5c07988f6ebf19368b84d111ed43acd450fb337954b8975401768f40fbc",
+    "source": "04-Models/Hugging-Face/Caramel-2-Mini-Adaptive-MLX/Coffee.wav"
+  },
+  "Headers/caramel-cuts.svg": {
+    "sha256": "ce8833055fcbb990481a901c9721021df238dd5d188e5fdea8baacb630bb9af1",
+    "source": "03-Launch/caramel-cuts.svg"
+  },
+  "Headers/caramel-lab.svg": {
+    "sha256": "f13d6bccbf8a6f5ee1b001af58d220abf35a2ab0a2e0e398effdbac0e4042c03",
+    "source": "03-Launch/caramel-lab.svg"
+  },
+  "Headers/caramelkit.svg": {
+    "sha256": "3dec8e670755aa8832aed899241a0bf989086f50bb6951a5b99e767222a8f738",
+    "source": "03-Launch/caramelkit.svg"
+  },
+  "Headers/community-header.svg": {
+    "sha256": "cd6a768fb0f0ed6d45acdb48e1e1263705d50281a223ec1cfd0b3d665bbeba1f",
+    "source": "03-Launch/community-header.svg"
+  },
+  "Headers/github-social.svg": {
+    "sha256": "55ee1ec0578dfd3b75deb993ac7e07005cfbedc3897a796b8822060310fa20fb",
+    "source": "03-Launch/github-social.svg"
+  },
+  "Headers/the-listening-bench.svg": {
+    "sha256": "8132def8e6fba987f2ee2af106df32e6bed12f7c2d2e37ddc194dfa948c105b2",
+    "source": "03-Launch/the-listening-bench.svg"
+  }
+}

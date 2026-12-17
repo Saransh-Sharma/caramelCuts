@@ -1,0 +1,774 @@
+{
+  "quantization": {
+    "base_lm.embed_tokens": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "base_lm.layers.0.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "base_lm.layers.0.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.0.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.0.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "base_lm.layers.1.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.1.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.1.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.1.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.10.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.10.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.10.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.11.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.11.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.11.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.11.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.12.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.12.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.12.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.12.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.13.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "base_lm.layers.13.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.13.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.13.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.2.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.2.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.2.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.2.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.3.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.3.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.3.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.3.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.4.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.4.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.4.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.4.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.5.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.5.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.5.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.5.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.6.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.6.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.6.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.6.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.7.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.7.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.7.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.7.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.8.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.8.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.8.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.8.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.9.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.9.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "base_lm.layers.9.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "base_lm.layers.9.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.0.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "estimator.decoder.layers.0.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.0.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "estimator.decoder.layers.0.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "estimator.decoder.layers.1.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "estimator.decoder.layers.1.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.10.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.11.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "estimator.decoder.layers.11.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.2.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.2.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.3.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.4.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.5.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.6.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.7.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.8.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.decoder.layers.9.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.delta_time_mlp.linear_2": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "estimator.time_mlp.linear_1": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "estimator.time_mlp.linear_2": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.0.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "feat_encoder.encoder.layers.0.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "feat_encoder.encoder.layers.0.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "feat_encoder.encoder.layers.0.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.1.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.1.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "feat_encoder.encoder.layers.1.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "feat_encoder.encoder.layers.1.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.10.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.10.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.10.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.11.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.11.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.11.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "feat_encoder.encoder.layers.2.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.2.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "feat_encoder.encoder.layers.2.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.2.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.3.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.3.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "feat_encoder.encoder.layers.3.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.3.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.4.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.4.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "feat_encoder.encoder.layers.4.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.5.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.5.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "feat_encoder.encoder.layers.5.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.6.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.6.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.7.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.7.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.8.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.8.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.8.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.9.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.9.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "feat_encoder.encoder.layers.9.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "fusion_concat_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "lm_to_dit_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.0.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.0.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "residual_lm.layers.0.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 128
+    },
+    "residual_lm.layers.0.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.1.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.1.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "residual_lm.layers.1.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.1.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.2.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.2.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "residual_lm.layers.2.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.2.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.3.mlp.down_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.3.mlp.gate_up_proj": {
+      "bits": 8,
+      "group_size": 64
+    },
+    "residual_lm.layers.3.self_attn.o_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "residual_lm.layers.3.self_attn.qkv_proj": {
+      "bits": 8,
+      "group_size": 32
+    },
+    "stop_proj": {
+      "bits": 8,
+      "group_size": 128
+    }
+  },
+  "vocoder": "f32",
+  "budget": 1500000000,
+  "estimated_bytes": 1499588201,
+  "sum_normalized_error": 0.002284628077859452,
+  "precision_counts": {
+    "8": 134,
+    "16": 46
+  },
+  "folded_channel_scales": {
+    "base_lm.layers.0.mlp.gate_up_proj": {
+      "alpha": 0.2,
+      "validation_ratio": 0.9498848425413333
+    },
+    "base_lm.layers.0.self_attn.qkv_proj": {
+      "alpha": 0.2,
+      "validation_ratio": 0.9607765082757096
+    },
+    "base_lm.layers.1.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.4667825117956748
+    },
+    "base_lm.layers.10.mlp.gate_up_proj": {
+      "alpha": 0.2,
+      "validation_ratio": 0.9338694617274875
+    },
+    "base_lm.layers.11.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.9562114823950053
+    },
+    "base_lm.layers.11.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.5016160485254123
+    },
+    "base_lm.layers.12.mlp.gate_up_proj": {
+      "alpha": 0.2,
+      "validation_ratio": 0.9471523870921591
+    },
+    "base_lm.layers.12.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.5447180091911203
+    },
+    "base_lm.layers.13.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.5102466766184719
+    },
+    "base_lm.layers.13.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.4739862089165594
+    },
+    "base_lm.layers.2.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.2841623729353733
+    },
+    "base_lm.layers.3.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.48722267620990484
+    },
+    "base_lm.layers.4.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.3068728926858047
+    },
+    "base_lm.layers.5.mlp.gate_up_proj": {
+      "alpha": 0.2,
+      "validation_ratio": 0.9295170236397511
+    },
+    "base_lm.layers.5.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.3018703516236873
+    },
+    "base_lm.layers.6.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.40209215565756484
+    },
+    "base_lm.layers.7.mlp.gate_up_proj": {
+      "alpha": 0.2,
+      "validation_ratio": 0.9549760342497629
+    },
+    "base_lm.layers.7.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.5981745841980776
+    },
+    "base_lm.layers.8.mlp.gate_up_proj": {
+      "alpha": 0.2,
+      "validation_ratio": 0.9468559301835057
+    },
+    "base_lm.layers.8.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.6241215568214059
+    },
+    "base_lm.layers.9.mlp.gate_up_proj": {
+      "alpha": 0.2,
+      "validation_ratio": 0.9318888688800036
+    },
+    "base_lm.layers.9.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.4172799303883697
+    },
+    "estimator.decoder.layers.0.mlp.gate_up_proj": {
+      "alpha": 0.6,
+      "validation_ratio": 0.24274531561615673
+    },
+    "estimator.decoder.layers.0.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.7975893395402968
+    },
+    "estimator.decoder.layers.1.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.7312783357830894
+    },
+    "estimator.decoder.layers.10.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.705492431747726
+    },
+    "estimator.decoder.layers.11.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.5469238583025202
+    },
+    "estimator.decoder.layers.2.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.9143783872400535
+    },
+    "estimator.decoder.layers.3.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.8985641119737775
+    },
+    "estimator.decoder.layers.4.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.8616349267137834
+    },
+    "estimator.decoder.layers.5.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.9101572872589836
+    },
+    "estimator.decoder.layers.6.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.820991224613455
+    },
+    "estimator.decoder.layers.7.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.7610243194762735
+    },
+    "estimator.decoder.layers.8.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.8426986550634533
+    },
+    "estimator.decoder.layers.9.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.8074287688160184
+    },
+    "feat_encoder.encoder.layers.0.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.4497980558299648
+    },
+    "feat_encoder.encoder.layers.0.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.830328236304931
+    },
+    "feat_encoder.encoder.layers.1.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.5626535091792291
+    },
+    "feat_encoder.encoder.layers.1.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.49856724593859975
+    },
+    "feat_encoder.encoder.layers.2.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.7993101515715875
+    },
+    "feat_encoder.encoder.layers.2.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.5697142136480094
+    },
+    "feat_encoder.encoder.layers.3.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.8323163472075339
+    },
+    "feat_encoder.encoder.layers.3.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.5339221151515157
+    },
+    "feat_encoder.encoder.layers.4.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.9324090085281679
+    },
+    "feat_encoder.encoder.layers.5.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.9430876026293723
+    },
+    "feat_encoder.encoder.layers.6.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.8997432555821269
+    },
+    "feat_encoder.encoder.layers.7.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.9275833577433029
+    },
+    "feat_encoder.encoder.layers.8.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.8572170830601888
+    },
+    "feat_encoder.encoder.layers.9.mlp.gate_up_proj": {
+      "alpha": 0.6,
+      "validation_ratio": 0.9627235647819624
+    },
+    "residual_lm.layers.0.mlp.gate_up_proj": {
+      "alpha": 0.2,
+      "validation_ratio": 0.9363223087064629
+    },
+    "residual_lm.layers.0.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.6100594587369536
+    },
+    "residual_lm.layers.1.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.8670612976532228
+    },
+    "residual_lm.layers.2.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.9459353859928192
+    },
+    "residual_lm.layers.2.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.6987937034818656
+    },
+    "residual_lm.layers.3.mlp.gate_up_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.8101969164627962
+    },
+    "residual_lm.layers.3.self_attn.qkv_proj": {
+      "alpha": 0.4,
+      "validation_ratio": 0.5628710504666359
+    }
+  }
+}

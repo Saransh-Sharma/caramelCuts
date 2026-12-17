@@ -1,0 +1,127 @@
+1
+00:00:00,150 --> 00:00:01,190
+Bit: Whatever you do,
+
+2
+00:00:01,190 --> 00:00:03,100
+Bit: don't cancel our cloud subscription,
+
+3
+00:00:03,100 --> 00:00:04,715
+Bit: or I'll stop talking.
+
+4
+00:00:04,740 --> 00:00:05,500
+Breath: Done.
+
+5
+00:00:05,730 --> 00:00:07,580
+Bit: Wait... Uhh,
+
+6
+00:00:07,580 --> 00:00:09,810
+Bit: why am I still talking?
+
+7
+00:00:09,910 --> 00:00:11,440
+Breath: We've all been wondering that.
+
+8
+00:00:11,790 --> 00:00:13,340
+Bit: Hang on. Are we... the demo?
+
+9
+00:00:13,390 --> 00:00:14,540
+Breath: Yep. Two voices.
+
+10
+00:00:14,540 --> 00:00:15,670
+Breath: One model.
+
+11
+00:00:15,670 --> 00:00:17,955
+Breath: Running locally on a Mac.
+
+12
+00:00:17,980 --> 00:00:19,840
+Bit: Ha ha, okay.
+
+13
+00:00:19,840 --> 00:00:21,515
+Bit: That's actually pretty impressive.
+
+14
+00:00:21,540 --> 00:00:22,090
+Breath: Thank you.
+
+15
+00:00:22,090 --> 00:00:23,700
+Breath: I was here for the impressive part.
+
+16
+00:00:23,860 --> 00:00:25,270
+Bit: So, how big are we?
+
+17
+00:00:25,340 --> 00:00:27,710
+Breath: Nine hundred and forty-eight megabytes.
+
+18
+00:00:27,770 --> 00:00:28,360
+Bit: Each?
+
+19
+00:00:28,460 --> 00:00:29,200
+Breath: Together.
+
+20
+00:00:29,300 --> 00:00:31,070
+Bit: Including the personality?
+
+21
+00:00:31,210 --> 00:00:33,020
+Breath: Yours was a rounding error.
+
+22
+00:00:33,550 --> 00:00:34,730
+Bit: Wait, that's storage.
+
+23
+00:00:34,730 --> 00:00:36,295
+Bit: What about memory?
+
+24
+00:00:36,320 --> 00:00:37,200
+Breath: Oh, good.
+
+25
+00:00:37,200 --> 00:00:38,970
+Breath: Someone read the documentation.
+
+26
+00:00:40,540 --> 00:00:42,490
+Bit: Well, at least there's no cloud bill.
+
+27
+00:00:43,630 --> 00:00:44,920
+Bit: What's this?
+
+28
+00:00:44,980 --> 00:00:46,050
+Breath: My invoice.
+
+29
+00:00:46,150 --> 00:00:47,050
+Bit: For what?
+
+30
+00:00:47,260 --> 00:00:48,370
+Breath: Listening to you.
+
+31
+00:00:48,620 --> 00:00:50,110
+Bit: You charge by the minute?
+
+32
+00:00:50,440 --> 00:00:51,380
+Breath: I round up.

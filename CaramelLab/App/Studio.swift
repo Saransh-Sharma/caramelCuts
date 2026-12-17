@@ -186,6 +186,19 @@ struct StudioScript: Identifiable {
     ]
 }
 
+/// Only this identity-free summary is published to the comparison controls.
+struct BlindPair {
+    let target: Double
+}
+
+struct RevealedTake {
+    let file: String
+    let source: String
+    let modelID: String?
+    let manifest: String?
+    let steps: Int?
+}
+
 struct Vote: Codable {
     let date: Double, fileA: String, fileB: String, lufsA: Double, lufsB: Double
     let targetLufs: Double, preference: String
@@ -228,16 +241,27 @@ final class Studio {
     var voice = "caramel-2-female"
     var tone = StudioScript.examples[0].tone
     var seed = 697
-    var scriptIndex = 0
+    private(set) var scriptIndex = 0
     var script: StudioScript { StudioScript.examples[scriptIndex] }
     var text = StudioScript.examples[0].text
     var lastTakeModel = ""
+    var lastTakeID: String? { previousTake?.model }
+    var lastTakeManifest: String? { previousTake?.manifest }
+    var lastTakeSteps: Int? { previousTake?.steps }
+    var lastTakeVoice: String? { previousTake?.voice }
+    var lastTakeOpening: Bool { previousTake?.opening ?? false }
+
     private struct Take {
         let text: String, mode: String, tone: String, voice: String, model: String
         let seed: Int, steps: Int, url: URL
+        let manifest: String, opening: Bool, digest: String?
+        var identity: RevealedTake {
+            RevealedTake(file: url.lastPathComponent, source: "This device", modelID: model, manifest: manifest, steps: steps)
+        }
     }
     private var previousTake: Take?
-    var matchedTakes: [URL] = []
+    private var matchedIdentities: [URL: Take] = [:]
+    private(set) var matchedTakes: [URL] = []
     var wordCount: Int {
         text.split(whereSeparator: \.isWhitespace).filter { !$0.hasPrefix("<p:") }.count
     }
@@ -258,31 +282,91 @@ final class Studio {
         compare(matchedTakes)
     }
 
-    func chooseScript(_ index: Int) {
-        guard !running, StudioScript.examples.indices.contains(index) else { return }
-        scriptIndex = index
-        text = script.text
-        voice = script.voice
-        tone = script.tone
-        mode = script.mode
+    // Browsing stays local to the chooser. Committing a choice stores the
+    // previous draft in memory, including leading/trailing whitespace and cues.
+    private struct Draft: Equatable {
+        let text: String, voice: String, tone: String, mode: String
+        init(_ script: StudioScript) {
+            text = script.text; voice = script.voice; tone = script.tone; mode = script.mode
+        }
+        @MainActor init(_ lab: Studio) {
+            text = lab.text; voice = lab.voice; tone = lab.tone; mode = lab.mode
+        }
     }
+    private var drafts: [String: Draft] = [:]
+    private var resetUndo: [String: (before: Draft, after: Draft)] = [:]
+    var isScriptEdited: Bool { Draft(self) != Draft(script) }
+    var canUndoScriptReset: Bool { resetUndo[script.id]?.after == Draft(self) }
+
+    func scriptPreview(_ index: Int) -> String {
+        guard StudioScript.examples.indices.contains(index) else { return "" }
+        if index == scriptIndex { return text }
+        let target = StudioScript.examples[index]
+        return drafts[target.id]?.text ?? target.text
+    }
+
+    func hasDraft(_ index: Int) -> Bool {
+        guard StudioScript.examples.indices.contains(index) else { return false }
+        if index == scriptIndex { return isScriptEdited }
+        let target = StudioScript.examples[index]
+        guard let saved = drafts[target.id] else { return false }
+        return saved != Draft(target)
+    }
+
+    private func restore(_ draft: Draft) {
+        text = draft.text; voice = draft.voice; tone = draft.tone; mode = draft.mode
+    }
+
+    func chooseScript(_ index: Int) {
+        guard !running, index != scriptIndex, StudioScript.examples.indices.contains(index) else { return }
+        drafts[script.id] = isScriptEdited ? Draft(self) : nil
+        scriptIndex = index
+        restore(drafts[script.id] ?? Draft(script))
+    }
+
+    func clearScript() {
+        guard !running, !text.isEmpty else { return }
+        let before = Draft(self)
+        text = ""
+        resetUndo[script.id] = (before, Draft(self))
+    }
+
+    func resetScript() {
+        guard !running, isScriptEdited else { return }
+        resetUndo[script.id] = (Draft(self), Draft(script))
+        restore(Draft(script))
+    }
+
+    func undoScriptReset() {
+        guard !running, canUndoScriptReset, let undo = resetUndo.removeValue(forKey: script.id) else { return }
+        restore(undo.before)
+    }
+
     var task: Task<Void, Never>?
     var running: Bool { task != nil }
     var status = ""
     var fraction = 0.0
     var message: String?
-    var waveform: [Float] = []
+    let transport = TakeTransport()
+    var waveform: [Float] { transport.peaks }
+    @ObservationIgnored private var savedEnvelope = PeakEnvelope()
+    @ObservationIgnored private var filePlayer: AVAudioPlayer?
+    private(set) var sampleURL: URL?
+    var isReplaying: Bool { busy == "replay" }
+    var playingSample: Bool { busy == "sample" }
     var metrics: AudioMetrics?
     var audioURL: URL?
     var suite = Suite.quick
     var reports: [Report] = []
     var recording: AudioProgress?
-    var pair: ListeningPair?
-    var vote: Vote?
-    var voteURL: URL?
-    var heard: Set<String> = []
-    var playing = ""
-    var playingSample = false
+    @ObservationIgnored private var listeningPair: ListeningPair?
+    @ObservationIgnored private var identities: [String: RevealedTake] = [:]
+    private(set) var pair: BlindPair?
+    private(set) var vote: Vote?
+    private(set) var voteURL: URL?
+    private(set) var heard: Set<String> = []
+    private(set) var playing = ""
+    private(set) var comparisonProgress: Double = 0
     var busy: String = ""
     var activeModelID: String?
     @ObservationIgnored private var engine: CaramelEngine?
@@ -313,6 +397,8 @@ final class Studio {
     }
 
     func select(_ model: Model) {
+        if model.id != selected && (isReplaying || playingSample || busy == "listen") { stop() }
+        if running && !["import", "replay", "sample", "listen"].contains(busy) { return }
         if activeModelID != model.id { unload() }
         selected = model.id
         UserDefaults.standard.set(selected, forKey: "selected")
@@ -341,17 +427,34 @@ final class Studio {
                 UIApplication.shared.isIdleTimerDisabled = false
                 #endif
                 progressID = nil
-                task = nil; busy = ""; playing = ""; playingSample = false; recording = nil
+                task = nil; busy = ""; playing = ""; sampleURL = nil; recording = nil
+                comparisonProgress = 0
             }
-            do { try await action() }
-            catch is CancellationError { status = "Stopped" }
-            catch { message = error.localizedDescription; status = "Unable to complete" }
+            do {
+                try Task.checkCancellation()
+                try await action()
+            } catch {
+                if Task.isCancelled || error is CancellationError {
+                    status = "Stopped"
+                } else {
+                    // Never expose an underlying AVFoundation error containing
+                    // a candidate's URL or filename during blind listening.
+                    message = purpose == "listen"
+                        ? (error as? LabError)?.errorDescription ?? "Unable to play this pair. Check both WAV files and your audio output."
+                        : error.localizedDescription
+                    status = "Unable to complete"
+                }
+            }
         }
     }
 
     func stop() {
+        progressID = nil
+        filePlayer?.stop()
         task?.cancel()
-        if let engine { Task { await engine.cancel() } }
+        if busy == "prepare" || busy == "speak" || busy == "benchmark" {
+            if let engine { Task { await engine.cancel() } }
+        }
     }
 
     func install(_ source: URL) {
@@ -373,7 +476,7 @@ final class Studio {
     private func obtain(_ model: Model) async throws -> CaramelEngine {
         if activeModelID == model.id, let engine { return engine }
         unload()
-        status = "Loading \(model.id)"
+        status = "Loading \(model.shortName)"
         let loaded = try await loadEngine(model)
         try Task.checkCancellation()
         engine = loaded
@@ -396,102 +499,288 @@ final class Studio {
             try Task.checkCancellation()
             guard await !engine.lastRunHitLimit else { throw LabError("Warm-up hit the generation limit.") }
             warmedKey = key
-            prepared = String(format: "%@ · %d steps prepared in %.2f s", model.id, steps, millis(start) / 1000)
+            prepared = String(format: "%@ · %d steps prepared in %.2f s", model.shortName, steps, millis(start) / 1000)
             status = "Ready"
         }
     }
 
+    /// The producer only updates a bounded envelope. Playback is observed at
+    /// 15 Hz independently of chunk arrivals, including full-buffer playback,
+    /// spill-to-disk, underruns and the drain after the last generated chunk.
+    private func observe(_ meter: StudioMeter, token: UUID, comparisonFrames: Int? = nil) -> Task<Void, Never> {
+        Task { @MainActor [weak self] in
+            while !Task.isCancelled, let self, self.progressID == token {
+                let reading = meter.read()
+                if let count = comparisonFrames {
+                    self.comparisonProgress = min(1, Double(reading.playedFrames) / Double(max(1, count)))
+                } else if reading.envelope.frameCount > 0 {
+                    self.transport.update(reading)
+                    let state = AudioProgress(rms: reading.rms, seconds: self.transport.generatedSeconds,
+                        ttfa: reading.firstPCM, queueMs: Double(reading.queuedFrames) / 48, rendering: !reading.released)
+                    if self.recording?.seconds != state.seconds || self.recording?.rendering != state.rendering {
+                        self.recording = state
+                    }
+                    if self.status != self.transport.label { self.status = self.transport.label }
+                }
+                try? await Task.sleep(for: .milliseconds(67))
+            }
+        }
+    }
+
     func speak(openingOnly: Bool = false) {
-        guard let model else { return }
+        guard !running, let model else { return }
         let prompt = Trial(id: "studio", text: (openingOnly ? previewLine ?? text : text).trimmingCharacters(in: .whitespacesAndNewlines), mode: mode, tone: tone, category: "custom").applying(schedule)
         let readVoice = voice, useSeed = seed, policy = playback, scheduleName = schedule.rawValue
+        // Exercise the actual UI, WAV writer and render queue in local tests.
+        // Muting affects the output samples only, never the saved file or a job.
+        let muted = ProcessInfo.processInfo.environment["CARAMEL_UI_MUTE"] == "1"
         let requested = labClock(), preparedEarlier = preparedForSelection
         perform("speak") { [self] in
             let token = UUID()
             progressID = token
-            metrics = nil; waveform = []; audioURL = nil; lastReportURL = nil; lastWaitMs = nil
-            matchedTakes = []
+            let oldPosition = transport.playedSeconds
+            transport.begin()
+            var published = false
+            defer {
+                if !published { transport.ready(savedEnvelope, at: oldPosition) }
+            }
             let needsLoad = activeModelID != model.id || engine == nil
             let loadStart = labClock()
             let engine = try await obtain(model)
-            lastLoadMs = needsLoad ? millis(loadStart) : 0
+            let loadMs = needsLoad ? millis(loadStart) : 0
             status = "Generating audio"
             let file = Library.audio.appending(path: "\(model.id)-\(prompt.steps)steps-\(UUID().uuidString).wav")
-            do {
-                let beforeAudioMs = millis(requested)
-                let result = try await Speech.synthesize(engine: engine, prompt: prompt, voice: readVoice,
-                                                      seed: useSeed, file: file, muted: false, buffered: policy == .buffered,
-                                                      progressive: policy == .adaptive) { [weak self] state in
-                    Task { @MainActor in
-                        guard self?.progressID == token else { return }
-                        self?.recording = state
-                        self?.waveform.append(state.rms)
-                        if (self?.waveform.count ?? 0) > 100 { self?.waveform.removeFirst() }
-                        self?.status = state.rendering ? "Generating audio" : "Playing"
-                    }
+            let sidecar = file.deletingPathExtension().appendingPathExtension("json")
+            let meter = StudioMeter()
+            let updates = observe(meter, token: token)
+            defer {
+                updates.cancel()
+                if !published {
+                    try? FileManager.default.removeItem(at: file)
+                    try? FileManager.default.removeItem(at: sidecar)
                 }
-                try Task.checkCancellation()
-                let sidecar = file.deletingPathExtension().appendingPathExtension("json")
-                let textHash = SHA256.hash(data: Data(prompt.text.utf8)).map { String(format: "%02x", $0) }.joined()
-                lastWaitMs = result.estimatedAudibleMs.map { beforeAudioMs + $0 }
-                let segments = await engine.lastSegments
-                try Library.save(TakeRecord(model: model.id, manifest: model.checksum, file: file.lastPathComponent,
-                    voice: readVoice, tone: prompt.tone, mode: prompt.mode, seed: useSeed, steps: prompt.steps,
-                    schedule: scheduleName, scriptHash: textHash, metrics: result, modelLoadMs: lastLoadMs,
-                    requestToAudibleMs: lastWaitMs, preparedInAdvance: preparedEarlier, segments: segments), to: sidecar)
-                metrics = result
-                lastReportURL = sidecar
-                let recorded = Take(text: prompt.text, mode: prompt.mode, tone: prompt.tone, voice: readVoice,
-                                    model: model.id, seed: useSeed, steps: prompt.steps, url: file)
-                matchedTakes = []
-                if let prior = previousTake, (prior.model != model.id || prior.steps != prompt.steps), prior.text == recorded.text,
-                   prior.mode == recorded.mode, prior.tone == recorded.tone, prior.voice == readVoice,
-                   prior.seed == useSeed, FileManager.default.fileExists(atPath: prior.url.path) {
-                    matchedTakes = [prior.url, file]
-                }
-                previousTake = recorded
-                lastTakeModel = model.id + " · \(prompt.steps) steps" + (openingOnly ? " · Opening" : "")
-                audioURL = file
-                status = "Ready"
-            } catch { try? FileManager.default.removeItem(at: file); throw error }
+            }
+            let beforeAudioMs = millis(requested)
+            let result = try await Speech.synthesize(engine: engine, prompt: prompt, voice: readVoice,
+                seed: useSeed, file: file, muted: muted, buffered: policy == .buffered,
+                progressive: policy == .adaptive, meter: meter)
+            try Task.checkCancellation()
+            let textHash = SHA256.hash(data: Data(prompt.text.utf8)).map { String(format: "%02x", $0) }.joined()
+            let waitMs = result.estimatedAudibleMs.map { beforeAudioMs + $0 }
+            let segments = await engine.lastSegments
+            // Capture provenance after the measured run. A later replacement
+            // in the shared Documents directory must lose its trusted label.
+            let hash = Task.detached(priority: .userInitiated) { try? Model.checksumOf(file) }
+            let digest = await withTaskCancellationHandler { await hash.value } onCancel: { hash.cancel() }
+            try Task.checkCancellation()
+            guard progressID == token else { throw CancellationError() }
+            try Library.save(TakeRecord(model: model.id, manifest: model.checksum, file: file.lastPathComponent,
+                voice: readVoice, tone: prompt.tone, mode: prompt.mode, seed: useSeed, steps: prompt.steps,
+                schedule: scheduleName, scriptHash: textHash, metrics: result, modelLoadMs: loadMs,
+                requestToAudibleMs: waitMs, preparedInAdvance: preparedEarlier, segments: segments), to: sidecar)
+
+            // Commit every visible field together. A failed or cancelled attempt
+            // cannot replace an earlier recording, export, comparison or label.
+            let recorded = Take(text: prompt.text, mode: prompt.mode, tone: prompt.tone, voice: readVoice,
+                                model: model.id, seed: useSeed, steps: prompt.steps, url: file,
+                                manifest: model.checksum, opening: openingOnly, digest: digest)
+            matchedTakes = []
+            matchedIdentities = [:]
+            if let prior = previousTake,
+               (prior.model != model.id || prior.manifest != model.checksum || prior.steps != prompt.steps),
+               prior.text == recorded.text, prior.mode == recorded.mode, prior.tone == recorded.tone,
+               prior.voice == readVoice, prior.seed == useSeed, FileManager.default.fileExists(atPath: prior.url.path) {
+                matchedTakes = [prior.url, file]
+                matchedIdentities = [prior.url: prior, file: recorded]
+            }
+            previousTake = recorded
+            lastTakeModel = model.shortName + " · \(prompt.steps) steps" + (openingOnly ? " · Opening" : "")
+            lastReportURL = sidecar
+            lastLoadMs = loadMs
+            lastWaitMs = waitMs
+            audioURL = file
+            metrics = result
+            savedEnvelope = meter.read().envelope
+            transport.ready(savedEnvelope, at: result.audioSeconds)
+            status = "Ready"
+            published = true
         }
     }
 
     func replay() {
-        guard let url = audioURL else { return }
-        perform("replay") { [self] in
+        guard !running, let audioURL else { return }
+        playFile(audioURL, sample: false)
+    }
+
+    func playSample(_ url: URL) {
+        guard !running else { return }
+        playFile(url, sample: true)
+    }
+
+    private func playFile(_ url: URL, sample: Bool) {
+        let oldPosition = transport.playedSeconds
+        perform(sample ? "sample" : "replay") { [self] in
+            var ended = false
+            defer {
+                filePlayer?.stop()
+                filePlayer = nil
+                if sample { transport.ready(savedEnvelope, at: oldPosition) }
+                else {
+                    transport.position(ended ? transport.totalSeconds ?? 0 : 0)
+                    transport.setFilePlayback(playing: false, paused: false, label: ended ? "Take ready" : "Stopped")
+                }
+            }
+            if sample {
+                sampleURL = url
+                transport.begin()
+                let read = Task.detached(priority: .userInitiated) { try PeakEnvelope.read(url) }
+                let envelope = try await withTaskCancellationHandler { try await read.value } onCancel: { read.cancel() }
+                try Task.checkCancellation()
+                transport.ready(envelope)
+            }
+            #if os(iOS)
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+            try session.setActive(true)
+            #endif
             let player = try AVAudioPlayer(contentsOf: url)
+            let completion = PlaybackCompletion()
+            player.delegate = completion
+            filePlayer = player
+            let position = transport.playedSeconds
+            if !sample && position > 0 && position < player.duration - 1.0 / 48_000 {
+                player.currentTime = position
+            }
             guard player.play() else { throw LabError("Playback failed.") }
-            playingSample = true
-            defer { player.stop() }
-            while player.isPlaying { try await Task.sleep(for: .milliseconds(50)) }
+            status = sample ? "Playing example" : "Replaying take"
+            transport.position(player.currentTime)
+            transport.setFilePlayback(playing: true, paused: false, label: status)
+            var interrupted = 0
+            while completion.finished == nil {
+                try Task.checkCancellation()
+                if !transport.isPaused {
+                    transport.position(player.currentTime)
+                    interrupted = player.isPlaying ? 0 : interrupted + 1
+                    if interrupted > 5 { throw LabError("Playback was interrupted. Check your audio output.") }
+                }
+                try await Task.sleep(for: .milliseconds(67))
+            }
+            try Task.checkCancellation()
+            guard completion.finished == true else { throw LabError("Unable to finish playing the recording.") }
+            ended = true
+            status = "Ready"
         }
     }
 
+    func toggleReplay() {
+        guard isReplaying || playingSample else { replay(); return }
+        guard let player = filePlayer, transport.canSeek, task?.isCancelled != true else { return }
+        if transport.isPaused {
+            if player.currentTime >= player.duration - 1.0 / 48_000 { player.currentTime = 0 }
+            guard player.play() else { stop(); message = "Unable to resume playback."; return }
+            status = playingSample ? "Playing example" : "Replaying take"
+            transport.setFilePlayback(playing: true, paused: false, label: status)
+        } else if player.isPlaying {
+            player.pause()
+            transport.position(player.currentTime)
+            status = "Paused"
+            transport.setFilePlayback(playing: false, paused: true, label: status)
+        }
+    }
+
+    func seek(to seconds: Double) {
+        guard seconds.isFinite, transport.canSeek, let total = transport.totalSeconds,
+              !running || isReplaying || playingSample else { return }
+        let position = max(0, min(seconds, total))
+        if let player = filePlayer {
+            player.currentTime = min(position, max(0, player.duration - 1.0 / 48_000))
+        }
+        transport.position(position)
+    }
+
+    func newComparison() {
+        guard !running else { return }
+        listeningPair = nil
+        pair = nil
+        identities = [:]
+        heard = []
+        vote = nil
+        voteURL = nil
+        judgements = [:]
+    }
+
+    private struct ReferenceIdentity: Decodable {
+        let modelID: String, manifest: String, steps: Int
+    }
+
+    private static let references: [String: ReferenceIdentity] = {
+        guard let url = Bundle.main.url(forResource: "ReferenceDigests", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let references = try? JSONDecoder().decode([String: ReferenceIdentity].self, from: data)
+        else { return [:] }
+        return references
+    }()
+
+    private func identity(_ clip: ListeningPair.Clip) -> RevealedTake {
+        if let digest = clip.digest {
+            if let trusted = matchedIdentities[clip.url], digest == trusted.digest {
+                return trusted.identity
+            }
+            if let reference = Self.references[digest] {
+                return RevealedTake(file: clip.name, source: "Mac reference", modelID: reference.modelID,
+                    manifest: reference.manifest, steps: reference.steps)
+            }
+        }
+        // A user-selected name is not evidence of which checkpoint produced it.
+        return RevealedTake(file: clip.name, source: "Imported WAV", modelID: nil, manifest: nil, steps: nil)
+    }
+
+    func revealedTake(_ side: String) -> RevealedTake? {
+        guard vote != nil else { return nil }
+        return identities[side]
+    }
+
     func compare(_ urls: [URL]) {
+        guard !running else { return }
+        newComparison()
         perform("listen") { [self] in
             status = "Matching loudness"
-            let result = try await Task.detached { try ListeningPair(urls) }.value
-            pair = result; vote = nil; heard = []; voteURL = nil; judgements = [:]
+            let job = Task.detached(priority: .userInitiated) { try ListeningPair(urls) }
+            let result = try await withTaskCancellationHandler { try await job.value } onCancel: { job.cancel() }
+            try Task.checkCancellation()
+            listeningPair = result
+            identities = ["A": identity(result.a), "B": identity(result.b)]
+            pair = BlindPair(target: result.target)
+            status = "Ready"
         }
     }
 
     func play(_ side: String) {
-        guard let pair else { return }
+        guard !running, let candidate = listeningPair, ["A", "B"].contains(side) else { return }
         perform("listen") { [self] in
+            let token = UUID()
+            progressID = token
             playing = side
-            try await pair.play(side == "A" ? pair.a : pair.b)
+            let clip = side == "A" ? candidate.a : candidate.b
+            let meter = StudioMeter()
+            let updates = observe(meter, token: token, comparisonFrames: clip.samples.count)
+            defer { updates.cancel() }
+            try await candidate.play(clip, meter: meter)
+            try Task.checkCancellation()
+            guard progressID == token else { throw CancellationError() }
             heard.insert(side)
+            status = "Ready"
         }
     }
 
     func choose(_ preference: String) {
-        guard let pair, heard.count == 2, vote == nil else { return }
+        guard !running, let pair = listeningPair, heard == ["A", "B"], vote == nil,
+              ["A", "Tie", "B"].contains(preference) else { return }
         let result = Vote(date: Date().timeIntervalSince1970, fileA: pair.a.name, fileB: pair.b.name,
                           lufsA: pair.a.lufs, lufsB: pair.b.lufs, targetLufs: pair.target, preference: preference, judgements: judgements)
         let file = Library.votes.appending(path: "vote-\(UUID().uuidString).json")
         do { try Library.save(result, to: file); vote = result; voteURL = file }
-        catch { message = error.localizedDescription }
+        catch { message = "Couldn’t save your preference. Check available space and try again." }
     }
 
     private func measure(_ info: Model, id: String, suite: Suite, automated: Bool) async throws -> Report {

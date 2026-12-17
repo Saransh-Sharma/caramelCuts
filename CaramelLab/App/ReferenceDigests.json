@@ -1,0 +1,62 @@
+{
+  "02f1b1f14ca64178843b0ab892de8e8f2696f618c0bddd20d35665b4255f6c85": {
+    "manifest": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+    "modelID": "Balanced-4D",
+    "steps": 7
+  },
+  "0ec6d844d642abe2963393666be90eeab3935a24b018c0322577eba715444fba": {
+    "manifest": "3c019fd1ceaa633140847f2a0a86983837baccee3685a697921edd06fda962df",
+    "modelID": "Balanced-5",
+    "steps": 7
+  },
+  "26d3993ac39d29fd4c35577f05a8f3ed92fb55e70ac91120951fb8b95932be1e": {
+    "manifest": "349924e4315d6112227bc76f8154648f1e7db47c43f9915b9bc93f77b1d15249",
+    "modelID": "Original",
+    "steps": 16
+  },
+  "2bc41e29a84ab54d7403398d449c9187c64fa2e2e6f7a58515b8575b7aeac11b": {
+    "manifest": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+    "modelID": "Balanced-4D",
+    "steps": 16
+  },
+  "6a0b09bc2ebcb3dbbeb25c679a322755f4bcaff87c9c4b876a31bc1fe00355d4": {
+    "manifest": "3c019fd1ceaa633140847f2a0a86983837baccee3685a697921edd06fda962df",
+    "modelID": "Balanced-5",
+    "steps": 16
+  },
+  "6b9226456e92633d4aad632518c259e8034ab1fd8f5b046dcf1653b9295e643e": {
+    "manifest": "349924e4315d6112227bc76f8154648f1e7db47c43f9915b9bc93f77b1d15249",
+    "modelID": "Original",
+    "steps": 16
+  },
+  "76f6610e1b9e29fb4585d387446243273b87061d5d4795facf747ac878659565": {
+    "manifest": "349924e4315d6112227bc76f8154648f1e7db47c43f9915b9bc93f77b1d15249",
+    "modelID": "Original",
+    "steps": 7
+  },
+  "80d993130b4acd8e3754fe7e32724ceff10ccfb4fae30647e07c48aa1aeeb482": {
+    "manifest": "e706fa29890dc3c8fc9bfbc793fd73975b7ad5421cc409063af749da2fd91731",
+    "modelID": "Lite-Adaptive",
+    "steps": 16
+  },
+  "9c1478b8c19fe546129a20f1cc6df3e5a0c1826a125f3b83a30e73f829e3ec11": {
+    "manifest": "3c019fd1ceaa633140847f2a0a86983837baccee3685a697921edd06fda962df",
+    "modelID": "Balanced-5",
+    "steps": 16
+  },
+  "c631012eed4ed8d28360de72920f079816bebd65867dc6e37cf57751d366b981": {
+    "manifest": "e706fa29890dc3c8fc9bfbc793fd73975b7ad5421cc409063af749da2fd91731",
+    "modelID": "Lite-Adaptive",
+    "steps": 16
+  },
+  "e6a1ba6ecfed57726153814c5cceb20cbb3cccd8196e6929225d6b2277c95165": {
+    "manifest": "e706fa29890dc3c8fc9bfbc793fd73975b7ad5421cc409063af749da2fd91731",
+    "modelID": "Lite-Adaptive",
+    "steps": 7
+  },
+  "fe34aeec66edb8bc14ad863afc2b08cd7f3a9e12b0c5ac55ddf844df1b850300": {
+    "manifest": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+    "modelID": "Balanced-4D",
+    "steps": 16
+  }
+}

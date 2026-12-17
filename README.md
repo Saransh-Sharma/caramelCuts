@@ -1,10 +1,32 @@
-# Caramel Mobile
+![Bits & Breath · Caramel Cuts](Brand/Headers/caramel-cuts.svg)
 
-Eighteen study variants and one experimental refinement of [Cloudy’s Caramel-2](https://cloudy.so/caramel), the original checkpoint, a native Swift package and an offline listening app for Apple silicon. Each model folder is self-contained. It includes both English voices, the tokenizer, acoustic model, vocoder, configuration, license, attribution and a checksum manifest. Audio output is mono at 48 kHz.
+# Bits & Breath
+
+**Small models for the way we really talk.**
+
+[Caramel Lab](CaramelLab/README.md) · [All editions](Reports/Models/README.md) · [The Listening Bench](Reports/Rankings.md) · [CaramelKit](CaramelKit/README.md) · [Design sources](Brand/README.md)
+
+Caramel Cuts brings [Cloudy’s Caramel-2](https://cloudy.so/caramel) to Apple silicon. Choose from 18 study editions, a separate Core 4D Plus experiment and Cloudy’s original reference. Each folder includes two English voices, the tokenizer, acoustic model, vocoder, configuration, license, attribution and a checksum manifest. Audio output is 48 kHz mono.
+
+## Hear the difference
+
+Download or clone this repository and open either HTML file from disk. GitHub’s file viewer shows the source. Neither listening page needs an account, a model download or a network connection.
+
+| Start here | What you can hear |
+|---|---|
+| [Blind comparisons](Reports/Upgrade.html) | A single file with 81 pairings from 58 embedded recordings. Hear both sides, vote, then reveal the models and settings. |
+| [The Listening Bench](Reports/index.html) | Compare 103 pilot and Swift recordings with matched references. Keep the `Reports` directory together. |
+| [Core 4D](Brand/Samples/Core-4D.wav) · [Core 5](Brand/Samples/Core-5.wav) · [Mini Adaptive](Brand/Samples/Mini-Adaptive.wav) | The same Coffee break line recorded on iPhone 15 Plus with buffered playback. These are listening examples, separate from timing trials. |
+
+## Caramel Lab · Build 6
+
+Try the three examples on first launch, then import a local model to generate your own speech. Open Settings to hear them again, change the theme or read the credits. Existing libraries open directly in Studio. Script edits survive switching scripts during the session. The player shows the recorded waveform and supports seeking once a take is complete.
+
+Use **Core 4D** (`Balanced-4D`), **Reference** and **Adaptive** for a first Mac take. **Smooth** remains the mobile default. Compare what you hear with the [build 5 quality and speed study](Reports/Quality-Performance.md) and [build 6 verification](Reports/Build-6.md). Mac results alone cannot establish an iPhone or iPad winner.
 
 ## From a fresh clone
 
-Open `Reports/Upgrade.html` from disk to listen immediately. The page includes the audio. This repository contains the Mac, iPhone and iPad sources, all [20 model manifests](Reports/Manifests/), calibration recipes, tests, benchmark snapshots and selected recordings. Model weights, compiled apps, signing profiles, caches, live job state and the complete raw audio library stay local. The larger `Reports/index.html` dashboard needs the local WAV files for full playback.
+Sources, [20 manifests](Reports/Manifests/), conversion recipes, tests, frozen measurements and selected recordings are included. Model weights, compiled apps, signing files, local study state and the complete raw audio collection stay local.
 
 On an Apple silicon Mac with Xcode and its Metal toolchain, build one model and the apps from the project root.
 
@@ -26,26 +48,20 @@ To also create the experimental package, run the following after building Balanc
 
 See [Reproduce](#reproduce) for the full study. Paths under `Build/` and `Models/` below refer to local outputs.
 
-## Build 5
-
-Start with the [measured quality and performance changes](Reports/Quality-Performance.md) or [listen to matched clips blind](Reports/Upgrade.html). The latter is a self-contained offline page with the release checks, earlier experiments and a complete conversational script. For a first take, use **Balanced-4D → Reference → Adaptive** on Mac. **Smooth** remains the iPhone and iPad default. Faster schedules change the words on some prompts.
-
-[Balanced-4DPlus](Reports/Manifests/Balanced-4DPlus.json) is an experimental 999.82 MB package. It sits outside the frozen study of 19 models. Its small Mac check gave mixed results. See [how the precision was allocated](Reports/refinement.json).
-
 ## Try it on this Mac
 
 1. Open [the listening report](Reports/index.html). Compare both voices on the same two texts, or select **Swift live** or **Swift narration** for the native engine. The original is always on the left on wide screens.
-2. Open [Caramel Lab](Open%20Caramel%20Lab.command). Try **Balanced-4D** and **Balanced-5** first. Choose **Lite-Adaptive** for a smaller install. Pick either voice, type text in Studio and choose Live or Narration. The app can save WAV files and run a randomized, loudness-matched comparison.
+2. Open [Caramel Lab](Open%20Caramel%20Lab.command). Try **Core 4D** and **Core 5** first. Choose **Mini Adaptive** for a smaller install. Pick either voice, type text in Studio and choose Live or Narration. The app can save WAV files and run a randomized, loudness-matched comparison.
 3. Review [the pilot](Reports/Pilot.md), [all measured panels](Reports/comparison.csv), [native timings](Reports/native.csv) and [selection criteria](Reports/Rankings.md). Results are exploratory until the full panels and device runs finish.
 
 The launcher uses local links to the full library under `.lab/Models`, so it does not duplicate the model weights. Removing one of those links in the app leaves the source model intact and the launcher will list it again next time. Opening the app binary directly uses its separate Application Support library. Inference needs no network connection after setup.
 
 | First packages to try | Installed files | Why test it |
 |---|---:|---|
-| [Balanced-5](Reports/Models/Balanced-5.md) | 978.94 MB | 5-bit transformer projections and original FP32 vocoder. Strong pilot naturalness under 1 GB. |
-| [Lite-Adaptive](Reports/Models/Lite-Adaptive.md) | 749.57 MB | Mixed precision and FP16 vocoder storage. Strongest pilot of the smaller tier. |
-| [Balanced-4D](Reports/Models/Balanced-4D.md) | 948.34 MB | 4-bit with higher precision in the acoustic decoder. |
-| [Original](Reports/Models/Original.md) | 2,390.18 MB | Reference checkpoint with unmodified source weights. |
+| [Core 5](Reports/Models/Balanced-5.md) (`Balanced-5`) | 978.94 MB | 5-bit transformer projections and original FP32 vocoder. Strong pilot naturalness under 1 GB. |
+| [Mini Adaptive](Reports/Models/Lite-Adaptive.md) (`Lite-Adaptive`) | 749.57 MB | Mixed precision and FP16 vocoder storage. Strongest pilot of the smaller tier. |
+| [Core 4D](Reports/Models/Balanced-4D.md) (`Balanced-4D`) | 948.34 MB | 4-bit with higher precision in the acoustic decoder. |
+| [Caramel-2 by Cloudy](Reports/Models/Original.md) (`Original`) | 2,390.18 MB | Reference checkpoint with unmodified source weights. |
 
 Each of the four sub-500 MB packages reached a generation limit on at least two of the four pilot clips. Keep them for research. The model folders use decimal storage units. File size excludes the app and its temporary import copy. A device must also have room for the working set during inference.
 
@@ -53,13 +69,13 @@ The initial [native narration results](Reports/native-narration.csv) put Balance
 
 ## Run on iPhone or iPad
 
-Build 5 is packaged for Mac and development-signed for iOS and iPadOS. The last recorded installation on the iPhone 15 Plus was build 4. [Earlier physical results and phone recordings](Reports/iPhone.md) use older builds. [Replaying captured timings](Reports/startup-replay.md) gives estimates for the new buffering algorithm. Physical testing of build 5 remains open.
+The same Caramel Lab target serves Mac, iPhone and iPad. The last recorded installation on the iPhone 15 Plus was build 4. [Earlier physical results and phone recordings](Reports/iPhone.md) use older builds. [Replaying captured timings](Reports/startup-replay.md) gives estimates for the new buffering algorithm. Check the [verification record](Reports/Build-6.md) for current hardware coverage.
 
-Studio has 32 editable scripts, including [16 longer scripts](Reports/LongScripts.md). **Prepare voice** warms the selected model, voice and step count before speaking. Use **Preview first line** or **Generate full script**. Try **Smooth** for complete buffering, **Adaptive** to start as soon as the estimated buffer is safe or **Immediate** to hear every chunk as it arrives. Studio can compare a pair with the same script, voice, tone and seed across two models or two step counts. The timed suites always use raw streaming.
+Studio has 32 editable scripts, including [16 longer scripts](Reports/LongScripts.md). **Prepare voice** warms the selected model, voice and step count before speaking. Use **Preview first line** or **Generate speech**. Try **Smooth** for complete buffering, **Adaptive** to start as soon as the estimated buffer is safe or **Immediate** to hear every chunk as it arrives. Studio can compare a pair with the same script, voice, tone and seed across two models or two step counts. The timed suites always use raw streaming.
 
-The [app project](CaramelLab/CaramelLab.xcodeproj/) builds for iOS and iPadOS 17 or newer. The local copy of the ARM64 app in `Build/iOS` is development-signed using the available development team. Keep the signed copy local. Other devices may require a new development build. [Caramel Lab instructions](CaramelLab/README.md) cover Xcode, signing, physical runs, audio controls and measurements. Hardware targets for this study are the iPhone 15 Plus and the 11-inch iPad Pro (3rd generation). Mac results supply no evidence of mobile latency, memory pressure or battery life.
+The [app project](CaramelLab/CaramelLab.xcodeproj/) builds for iOS and iPadOS 17 or newer. Set `TEAM_ID` for a development-signed ARM64 build in `Build/iOS`. Keep signed copies local. Other devices may require a new development build. [Caramel Lab instructions](CaramelLab/README.md) cover Xcode, signing, physical runs, audio controls and measurements. Hardware targets for this study are the iPhone 15 Plus and the 11-inch iPad Pro (3rd generation). Mac results supply no evidence of mobile latency, memory pressure or battery life.
 
-For the iPhone’s existing Balanced-4D library, connect and unlock the phone and open [Test iPhone playback.command](Test%20iPhone%20playback.command). It installs the signed build once and runs the raw quick suite followed by four Adaptive checks without copying model weights. Leave it unlocked until the checks finish. Reports and recordings go to `Benchmarks/iPhone`.
+For an existing Core 4D (`Balanced-4D`) library, connect and unlock the phone and open [Test iPhone playback.command](Test%20iPhone%20playback.command). It installs the signed build once and runs the raw quick suite followed by four Adaptive checks without copying model weights. Leave it unlocked until the checks finish. Reports and recordings go to `Benchmarks/iPhone`.
 
 For a quick physical check, connect and unlock a paired target, then run [Run device benchmarks.command](Run%20device%20benchmarks.command). It selects a development team if there is exactly one and installs a signed test build on eligible targets. Use the following from Terminal for a dry run or a longer campaign.
 
@@ -104,9 +120,11 @@ shasum -a 256 -c Benchmarks/Corpus/SHA256SUMS
 .venv/bin/python Reports/build.py
 .venv/bin/python Reports/cards.py
 .venv/bin/python Reports/rank.py
-.venv/bin/python Reports/package.py --listening --source --model Balanced-4D --model Balanced-5 --model Lite-Adaptive --model Balanced-4DPlus
+.venv/bin/python Reports/package.py --curated --source --model Balanced-4D --model Balanced-5 --model Lite-Adaptive --model Balanced-4DPlus
 Benchmarks/launch.sh
 ```
+
+The `--curated` option exports the 103-recording dashboard plus the standalone blind page. Use `--listening` to reproduce the 407-take archive when the matching original WAVs are available. The packager verifies their hashes and stops on a missing or changed take. The ZIP filenames and package IDs remain compatible with existing transfer scripts.
 
 The 14 fixed recipes cover 2, 3, 4, 5, 6 and 8 bits, group sizes 32 to 128, several vocoder formats and a higher-precision decoder. Four adaptive recipes use activation samples from 48 disjoint calibration texts. They vary precision by projection under a strict byte budget and fold selected channel scales into adjacent normalization weights. Each quantized package loads packed weights directly using MLX. Conversion skips existing packages. Rebuild changed recipes in a fresh workspace to preserve the provenance of existing runs.
 
@@ -118,6 +136,10 @@ Build/bin/CaramelCLI Models/Balanced/Balanced-5 "Can you hear the rain?" \
 ```
 
 For the implementation and tests, see [CaramelKit](CaramelKit/README.md), [the SwiftUI player](CaramelLab/README.md) and [evaluation tooling](Benchmarks/scoring/README.md). The older native study used 320 ms chunks and a possible 160 ms tail. Build 5 app timing and the new native comparison use a 160 ms first chunk and segmented narration. Keep these reports separate. When retesting a different binary, use a fresh study folder or a new `--tag` with `Benchmarks/native_screen.py`. The upstream four-take mastered recording is a separate reference.
+
+## Design and contributions
+
+The native and offline interfaces use original implementations inspired by [RareUI components](https://www.rareui.com/components) and [new releases](https://www.rareui.com/components#new). The level-responsive play control, script dial, model picker and moving navigation indicator adapt those ideas to local speech. See the [brand sources and licenses](Brand/README.md) and [contribution guide](CONTRIBUTING.md).
 
 ## Attribution
 

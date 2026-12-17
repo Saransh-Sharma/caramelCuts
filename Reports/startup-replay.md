@@ -1,4 +1,4 @@
-# Offline playback replay
+# The Listening Bench · Offline playback replay
 
 The table estimates when playback could start and how much silence the queue would insert using archived iPhone 15 Plus chunk arrivals. These are simulations in seconds. They do not measure a new app build or audible output on a phone. The first seven requests used Balanced-4D.
 

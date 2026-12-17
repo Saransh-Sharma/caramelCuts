@@ -1,4 +1,6 @@
-# Caramel Mobile • first measurements
+# The Listening Bench · First measurements
+
+[Bits & Breath](../README.md) · [Caramel Lab](../CaramelLab/README.md) · [Edition names and IDs](Models/README.md)
 
 **Balanced-4D is the first model I would test on a phone.** Its complete package takes 948.34 MB, 60.3% less space than the original. On an M4 iMac it produced the first audio buffer in 133 ms versus 198 ms for the original. In the first four evaluation texts it was the closest of three compressed candidates to the original on both word errors and predicted naturalness. **Lite-Adaptive** saves another 199 MB and was slightly faster. Every package below 500 MB truncated at least half its pilot clips.
 

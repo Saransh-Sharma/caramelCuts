@@ -1,5 +1,7 @@
 # Caramel Lab build 5 · Quality and speed
 
+[Bits & Breath](../README.md) · [Caramel Lab](../CaramelLab/README.md) · [Edition names and IDs](Models/README.md)
+
 17 December 2026 · Apple silicon Mac · [Listen blind](Upgrade.html) · [Launch the Mac app](../Open%20Caramel%20Lab.command) · [Device instructions](../CaramelLab/README.md)
 
 **Start with Balanced-4D and Reference.** Adaptive resolved two reproducible interruptions on Mac. Smooth remains the iPhone and iPad default until the new build is measured on those devices. Keep Fast, Sprint and the new [Balanced-4DPlus package](Manifests/Balanced-4DPlus.json) for comparisons. The small development screen gave different answers for conversational speech and narration.

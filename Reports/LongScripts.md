@@ -1,5 +1,7 @@
 # Longer scripts for Caramel Lab
 
+[Bits & Breath](../README.md) · [Caramel Lab](../CaramelLab/README.md) · [Edition names and IDs](Models/README.md)
+
 Open Studio and tap the script title to choose a group. Each line is generated as one phrase. The three pause marks are hints, so their length can vary. Laughter depends on the take. Try a different seed to hear another reading.
 
 ## Voice notes

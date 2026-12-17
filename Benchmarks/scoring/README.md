@@ -1,4 +1,8 @@
-# Offline Caramel speech evaluation
+![The Listening Bench · Offline scoring](../../Brand/Headers/the-listening-bench.svg)
+
+# The Listening Bench · Offline scoring
+
+[Bits & Breath](../../README.md) · [Model catalog](../../Reports/Models/README.md) · [Evidence](../../Reports/Rankings.md)
 
 Run from the project root on an Apple Silicon Mac. Each measurement needs a sibling WAV and JSON sidecar from the benchmark runner. An explicitly failed generation only needs its JSON. Score after timing so the Whisper GPU work does not distort synthesis speed.
 

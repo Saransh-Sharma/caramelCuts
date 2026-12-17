@@ -1,4 +1,8 @@
-# Caramel Mobile English benchmark
+![The Listening Bench · English corpus](../../Brand/Headers/the-listening-bench.svg)
+
+# The Listening Bench · English corpus
+
+[Bits & Breath](../../README.md) · [Model catalog](../../Reports/Models/README.md) · [Evidence](../../Reports/Rankings.md)
 
 Each JSONL row specifies one prompt, its intended synthesis mode, a Caramel tone and a category. Synthesis expands the prompt over voices and seeds. The optional reference is the spoken transcript. Pause tags stay in synthesis inputs and are removed from references. The five panels have disjoint IDs and text.
 

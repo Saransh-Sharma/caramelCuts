@@ -1,5 +1,7 @@
 # Caramel Lab on iPhone 15 Plus
 
+[Bits & Breath](../README.md) · [Caramel Lab](../CaramelLab/README.md) · [Edition names and IDs](Models/README.md)
+
 > Archived measurements from builds 2–4. See [build 5 results and current testing status](Quality-Performance.md) for the new playback modes.
 
 The development-signed app is installed on an iPhone 15 Plus. In Studio, choose the title to browse 32 scripts. The [16 longer scripts](LongScripts.md) use pauses, false starts, small laughs and conversational fillers. Use the first-line preview for a quick listen, or generate the entire script. The upper-right model picker keeps your script, voice, tone, mode and seed fixed. Make consecutive takes with different models and tap **Blind test these takes**.

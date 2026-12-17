@@ -202,7 +202,7 @@ def report(run):
     digest = hashlib.sha256((APP / 'AudioRing.c').read_bytes()).hexdigest()[:16]
     story = results[-1]
     uninterrupted = sum(row['adaptiveGap'][1] == 0 for row in results)
-    return f"""# Offline playback replay
+    return f"""# The Listening Bench · Offline playback replay
 
 The table estimates when playback could start and how much silence the queue would insert using archived iPhone 15 Plus chunk arrivals. These are simulations in seconds. They do not measure a new app build or audible output on a phone. The first seven requests used Balanced-4D.
 

@@ -1,0 +1,484 @@
+{
+  "acoustic_tensors_by_source": {
+    "Balanced-4D": 420,
+    "Studio-8": 207
+  },
+  "baseline": "Balanced-4D",
+  "baseline_bytes": 948338575,
+  "budget_bytes_exclusive": 1000000000,
+  "bytes": 999815041,
+  "calibration_sha256": {
+    "Benchmarks/Corpus/calibration.jsonl": "64e1b56170e9bba65327d96af69b3f55a6bb77f83bc082813274ab87ffbfe20e",
+    "Calibration/sensitivity.json": "c9ffdb6b3ab8fac2f145ffacda40115e3ca217dafac75f05c991d43458a3b6b5"
+  },
+  "decoder_8bit_matrices": 48,
+  "delta_bytes": 51476466,
+  "experimental": true,
+  "group_size": 64,
+  "headroom_bytes": 184959,
+  "id": "Balanced-4DPlus",
+  "included_in_frozen_comparison": false,
+  "interpretation": "Local calibration projection errors exclude vocoder changes and interactions. They do not measure speech quality, native speed, runtime memory or device suitability.",
+  "manifest_sha256": "cd4c1ff95f936f8c8c600859e47dcf0a5209964d7fdca28cfc2717b3a264cbf9",
+  "matrices": {
+    "4": 52,
+    "8": 117
+  },
+  "path": "Models/Experimental/Balanced-4DPlus",
+  "selection": {
+    "added_tensor_bytes": 142868480,
+    "eligible_error_after": 0.13851918299542376,
+    "eligible_error_before": 0.4034048978355713,
+    "eligible_projections": 120,
+    "eligible_relative_reduction": 0.6566249350500338,
+    "method": "Exact 0/1 knapsack on summed calibration projection relative squared error at group size 64",
+    "upgraded_by_module": {
+      "base_lm": 26,
+      "feat_encoder": 33,
+      "residual_lm": 10
+    },
+    "upgraded_projections": 69,
+    "upgrades": {
+      "base_lm.layers.1.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.002080229576677084,
+        "error_8": 1.2646447430597618e-05
+      },
+      "base_lm.layers.10.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.002076351549476385,
+        "error_8": 1.2238802810315974e-05
+      },
+      "base_lm.layers.10.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.007700082380324602,
+        "error_8": 4.61721392639447e-05
+      },
+      "base_lm.layers.11.mlp.down_proj": {
+        "bytes": 3145728,
+        "calibration_rows": 192,
+        "error_4": 0.0038083151448518038,
+        "error_8": 2.3347958631347865e-05
+      },
+      "base_lm.layers.11.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.0036701124627143145,
+        "error_8": 2.3197981136036105e-05
+      },
+      "base_lm.layers.11.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.006539072375744581,
+        "error_8": 3.693322651088238e-05
+      },
+      "base_lm.layers.12.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.0021685436367988586,
+        "error_8": 1.3067075997241773e-05
+      },
+      "base_lm.layers.12.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.006410166155546904,
+        "error_8": 3.55260563082993e-05
+      },
+      "base_lm.layers.13.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.002600346691906452,
+        "error_8": 1.538661672384478e-05
+      },
+      "base_lm.layers.13.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.005869585555046797,
+        "error_8": 3.555493094609119e-05
+      },
+      "base_lm.layers.2.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.003281767712906003,
+        "error_8": 1.9513654478942044e-05
+      },
+      "base_lm.layers.2.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.0063204639591276646,
+        "error_8": 3.807394750765525e-05
+      },
+      "base_lm.layers.3.mlp.down_proj": {
+        "bytes": 3145728,
+        "calibration_rows": 192,
+        "error_4": 0.0037347180768847466,
+        "error_8": 2.3248288925969973e-05
+      },
+      "base_lm.layers.3.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.0029425323009490967,
+        "error_8": 1.8557930161477998e-05
+      },
+      "base_lm.layers.3.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.004340876825153828,
+        "error_8": 2.5965793611248955e-05
+      },
+      "base_lm.layers.4.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.0027853790670633316,
+        "error_8": 1.5794390492374077e-05
+      },
+      "base_lm.layers.4.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.006430841516703367,
+        "error_8": 3.8207148463698104e-05
+      },
+      "base_lm.layers.5.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.005883324425667524,
+        "error_8": 3.377205939614214e-05
+      },
+      "base_lm.layers.6.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.0026934107299894094,
+        "error_8": 1.5670470020268112e-05
+      },
+      "base_lm.layers.6.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.006124207749962807,
+        "error_8": 3.704318078234792e-05
+      },
+      "base_lm.layers.7.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.00364589411765337,
+        "error_8": 2.1070447473903187e-05
+      },
+      "base_lm.layers.7.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.004797760397195816,
+        "error_8": 2.8392512831487693e-05
+      },
+      "base_lm.layers.8.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.0023011190351098776,
+        "error_8": 1.359188900096342e-05
+      },
+      "base_lm.layers.8.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.004470302723348141,
+        "error_8": 2.681511796254199e-05
+      },
+      "base_lm.layers.9.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.002222930546849966,
+        "error_8": 1.3551992196880747e-05
+      },
+      "base_lm.layers.9.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.006777483969926834,
+        "error_8": 3.89465712942183e-05
+      },
+      "feat_encoder.encoder.layers.0.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.0024232366122305393,
+        "error_8": 1.4063887647353113e-05
+      },
+      "feat_encoder.encoder.layers.1.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.0024207711685448885,
+        "error_8": 1.447768499929225e-05
+      },
+      "feat_encoder.encoder.layers.1.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.002034086035564542,
+        "error_8": 1.174174394691363e-05
+      },
+      "feat_encoder.encoder.layers.10.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.0030085223261266947,
+        "error_8": 1.811095353332348e-05
+      },
+      "feat_encoder.encoder.layers.10.self_attn.o_proj": {
+        "bytes": 1048576,
+        "calibration_rows": 144,
+        "error_4": 0.0015543746994808316,
+        "error_8": 9.244254215445835e-06
+      },
+      "feat_encoder.encoder.layers.10.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.004618370905518532,
+        "error_8": 2.9921282475697808e-05
+      },
+      "feat_encoder.encoder.layers.11.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.0030745682306587696,
+        "error_8": 1.9151175365550444e-05
+      },
+      "feat_encoder.encoder.layers.11.mlp.gate_up_proj": {
+        "bytes": 4194304,
+        "calibration_rows": 144,
+        "error_4": 0.0054244049824774265,
+        "error_8": 3.385197851457633e-05
+      },
+      "feat_encoder.encoder.layers.11.self_attn.o_proj": {
+        "bytes": 1048576,
+        "calibration_rows": 144,
+        "error_4": 0.0011108506005257368,
+        "error_8": 6.641761956416303e-06
+      },
+      "feat_encoder.encoder.layers.11.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.0058524589985609055,
+        "error_8": 3.900450610672124e-05
+      },
+      "feat_encoder.encoder.layers.2.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.0030862470157444477,
+        "error_8": 1.8064418327412568e-05
+      },
+      "feat_encoder.encoder.layers.2.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.003028618637472391,
+        "error_8": 1.817542033677455e-05
+      },
+      "feat_encoder.encoder.layers.3.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.003508318681269884,
+        "error_8": 2.0291157852625474e-05
+      },
+      "feat_encoder.encoder.layers.3.self_attn.o_proj": {
+        "bytes": 1048576,
+        "calibration_rows": 144,
+        "error_4": 0.0014679834712296724,
+        "error_8": 8.844466719892807e-06
+      },
+      "feat_encoder.encoder.layers.3.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.0031960925552994013,
+        "error_8": 1.9178070942871273e-05
+      },
+      "feat_encoder.encoder.layers.4.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.0041412608698010445,
+        "error_8": 2.502078132238239e-05
+      },
+      "feat_encoder.encoder.layers.4.self_attn.o_proj": {
+        "bytes": 1048576,
+        "calibration_rows": 144,
+        "error_4": 0.0012913420796394348,
+        "error_8": 7.981067028595135e-06
+      },
+      "feat_encoder.encoder.layers.4.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.003457887563854456,
+        "error_8": 2.0805231542908587e-05
+      },
+      "feat_encoder.encoder.layers.5.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.004979193210601807,
+        "error_8": 2.9101429390721023e-05
+      },
+      "feat_encoder.encoder.layers.5.self_attn.o_proj": {
+        "bytes": 1048576,
+        "calibration_rows": 144,
+        "error_4": 0.002340445527806878,
+        "error_8": 1.4944120266591199e-05
+      },
+      "feat_encoder.encoder.layers.5.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.004111885093152523,
+        "error_8": 2.523499097151216e-05
+      },
+      "feat_encoder.encoder.layers.6.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.005333079490810633,
+        "error_8": 3.1374653190141544e-05
+      },
+      "feat_encoder.encoder.layers.6.self_attn.o_proj": {
+        "bytes": 1048576,
+        "calibration_rows": 144,
+        "error_4": 0.0019571699667721987,
+        "error_8": 1.1584334970393684e-05
+      },
+      "feat_encoder.encoder.layers.6.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.004191182088106871,
+        "error_8": 2.5765146347112022e-05
+      },
+      "feat_encoder.encoder.layers.7.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.005091844126582146,
+        "error_8": 3.057059075217694e-05
+      },
+      "feat_encoder.encoder.layers.7.self_attn.o_proj": {
+        "bytes": 1048576,
+        "calibration_rows": 144,
+        "error_4": 0.0020130316261202097,
+        "error_8": 1.1980486306129023e-05
+      },
+      "feat_encoder.encoder.layers.7.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.00444812374189496,
+        "error_8": 2.7944653993472457e-05
+      },
+      "feat_encoder.encoder.layers.8.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.004715544171631336,
+        "error_8": 2.714155380090233e-05
+      },
+      "feat_encoder.encoder.layers.8.self_attn.o_proj": {
+        "bytes": 1048576,
+        "calibration_rows": 144,
+        "error_4": 0.0018549941014498472,
+        "error_8": 1.1421209819673095e-05
+      },
+      "feat_encoder.encoder.layers.8.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.004986019805073738,
+        "error_8": 3.155247031827457e-05
+      },
+      "feat_encoder.encoder.layers.9.mlp.down_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 144,
+        "error_4": 0.0044000763446092606,
+        "error_8": 2.605048575787805e-05
+      },
+      "feat_encoder.encoder.layers.9.self_attn.o_proj": {
+        "bytes": 1048576,
+        "calibration_rows": 144,
+        "error_4": 0.0013099944917485118,
+        "error_8": 8.042092304094695e-06
+      },
+      "feat_encoder.encoder.layers.9.self_attn.qkv_proj": {
+        "bytes": 1310720,
+        "calibration_rows": 144,
+        "error_4": 0.004885692615061998,
+        "error_8": 3.166920578223653e-05
+      },
+      "residual_lm.layers.0.mlp.down_proj": {
+        "bytes": 3145728,
+        "calibration_rows": 192,
+        "error_4": 0.00331932888366282,
+        "error_8": 1.9957626136601903e-05
+      },
+      "residual_lm.layers.1.mlp.down_proj": {
+        "bytes": 3145728,
+        "calibration_rows": 192,
+        "error_4": 0.006297209765762091,
+        "error_8": 3.713776095537469e-05
+      },
+      "residual_lm.layers.1.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.0039260354824364185,
+        "error_8": 2.2845117200631648e-05
+      },
+      "residual_lm.layers.1.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.004152948968112469,
+        "error_8": 2.5351486328872852e-05
+      },
+      "residual_lm.layers.2.mlp.down_proj": {
+        "bytes": 3145728,
+        "calibration_rows": 192,
+        "error_4": 0.004705401137471199,
+        "error_8": 2.6769239411805756e-05
+      },
+      "residual_lm.layers.2.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.002048719674348831,
+        "error_8": 1.3881257473258302e-05
+      },
+      "residual_lm.layers.2.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.005969815421849489,
+        "error_8": 3.7112869904376566e-05
+      },
+      "residual_lm.layers.3.mlp.down_proj": {
+        "bytes": 3145728,
+        "calibration_rows": 192,
+        "error_4": 0.004657766316086054,
+        "error_8": 2.638515070430003e-05
+      },
+      "residual_lm.layers.3.self_attn.o_proj": {
+        "bytes": 2097152,
+        "calibration_rows": 192,
+        "error_4": 0.0030223368667066097,
+        "error_8": 1.831878580560442e-05
+      },
+      "residual_lm.layers.3.self_attn.qkv_proj": {
+        "bytes": 2621440,
+        "calibration_rows": 192,
+        "error_4": 0.005395052023231983,
+        "error_8": 3.339702743687667e-05
+      }
+    }
+  },
+  "sha256_files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "fbcaaf333db910e44f017df16ef68cc35e75f0e822a4a09b4f06dd9e67404ce1",
+    "config.json": "8e1d5c0363d9cc824d7ac4030c7e67234c4a518566d9ad15b9275b634d2b937e",
+    "model.safetensors": "cee1db6903df1d1d25730210b7e1a517bedb473d2d7de72e4c908608ca0298f2",
+    "tokenizer.json": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20",
+    "vocoder.safetensors": "fabc7227fda01122d405c1573960a2e51c70f7bf17a4cba767a98429441aebab",
+    "voices.safetensors": "d7d9b56e15e1a2be6a4200cfae415a86f3c91ef6122a85a1a35ff747dd6f76f1"
+  },
+  "source_files_sha256": {
+    "Balanced-4D": "614698031996715e9b94c92187086af92e72109e10424b7e120ff9289b79cb59",
+    "Lite-4": "fabc7227fda01122d405c1573960a2e51c70f7bf17a4cba767a98429441aebab",
+    "Studio-8": "a2e94770c56e39f1e3a32919a4f9c7d0a9b88467334135527ecf843f2d15cd47"
+  },
+  "source_manifest_sha256": {
+    "Balanced-4D": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+    "Lite-4": "01ff4587b4ecb443674bc584aef6fa20c38c912da9063bb8a57d523c15352ec3",
+    "Studio-8": "25054ce3c376eee57f0982ebc81b41fba2796f15b35087652914095e13e8be5f"
+  },
+  "vocoder": "f16",
+  "vocoder_saved_bytes": 91392322,
+  "vocoder_source": "Lite-4",
+  "vocoder_tensors_by_dtype": {
+    "F16": 45,
+    "F32": 100
+  }
+}

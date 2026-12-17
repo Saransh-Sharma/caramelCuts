@@ -1,4 +1,10 @@
-# Nano-3E
+![Caramel-2 Nano 3E](../../Brand/Covers/Caramel-2-Nano-3E-MLX.svg)
+
+# Caramel-2 Nano 3E
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Experimental** · Package ID `Nano-3E`
 
 Local folder `Models/Nano/Nano-3E` · 498.272 MB · 498,271,600 bytes
 

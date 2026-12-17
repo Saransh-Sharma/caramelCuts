@@ -1,4 +1,10 @@
-# Studio-6
+![Caramel-2 Studio 6](../../Brand/Covers/Caramel-2-Studio-6-MLX.svg)
+
+# Caramel-2 Studio 6
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Mac pilot** · Package ID `Studio-6`
 
 Local folder `Models/Studio/Studio-6` · 1113.346 MB · 1,113,345,960 bytes
 

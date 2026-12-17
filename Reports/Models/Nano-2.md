@@ -1,4 +1,10 @@
-# Nano-2
+![Caramel-2 Nano 2](../../Brand/Covers/Caramel-2-Nano-2-MLX.svg)
+
+# Caramel-2 Nano 2
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Experimental** · Package ID `Nano-2`
 
 Local folder `Models/Nano/Nano-2` · 484.321 MB · 484,320,594 bytes
 

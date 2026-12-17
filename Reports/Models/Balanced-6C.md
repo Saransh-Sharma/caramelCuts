@@ -1,4 +1,10 @@
-# Balanced-6C
+![Caramel-2 Core 6C](../../Brand/Covers/Caramel-2-Core-6C-MLX.svg)
+
+# Caramel-2 Core 6C
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Mac pilot** · Package ID `Balanced-6C`
 
 Local folder `Models/Balanced/Balanced-6C` · 988.352 MB · 988,351,664 bytes
 

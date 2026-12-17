@@ -1,4 +1,10 @@
-# Lite-4C
+![Caramel-2 Mini 4C](../../Brand/Covers/Caramel-2-Mini-4C-MLX.svg)
+
+# Caramel-2 Mini 4C
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Mac pilot** · Package ID `Lite-4C`
 
 Local folder `Models/Lite/Lite-4C` · 719.535 MB · 719,535,198 bytes
 

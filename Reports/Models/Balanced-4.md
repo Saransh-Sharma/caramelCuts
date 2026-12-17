@@ -1,4 +1,10 @@
-# Balanced-4
+![Caramel-2 Core 4](../../Brand/Covers/Caramel-2-Core-4-MLX.svg)
+
+# Caramel-2 Core 4
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Mac pilot** · Package ID `Balanced-4`
 
 Local folder `Models/Balanced/Balanced-4` · 844.530 MB · 844,529,510 bytes
 

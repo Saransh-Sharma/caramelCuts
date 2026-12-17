@@ -1,4 +1,10 @@
-# Studio-8
+![Caramel-2 Studio 8](../../Brand/Covers/Caramel-2-Studio-8-MLX.svg)
+
+# Caramel-2 Studio 8
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Mac pilot** · Package ID `Studio-8`
 
 Local folder `Models/Studio/Studio-8` · 1382.163 MB · 1,382,162,537 bytes
 

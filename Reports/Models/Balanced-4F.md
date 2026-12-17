@@ -1,4 +1,10 @@
-# Balanced-4F
+![Caramel-2 Core 4F](../../Brand/Covers/Caramel-2-Core-4F-MLX.svg)
+
+# Caramel-2 Core 4F
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Mac pilot** · Package ID `Balanced-4F`
 
 Local folder `Models/Balanced/Balanced-4F` · 911.734 MB · 911,733,681 bytes
 

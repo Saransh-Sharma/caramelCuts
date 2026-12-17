@@ -1,4 +1,10 @@
-# Lite-4
+![Caramel-2 Mini 4](../../Brand/Covers/Caramel-2-Mini-4-MLX.svg)
+
+# Caramel-2 Mini 4
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Mac pilot** · Package ID `Lite-4`
 
 Local folder `Models/Lite/Lite-4` · 748.437 MB · 748,436,513 bytes
 

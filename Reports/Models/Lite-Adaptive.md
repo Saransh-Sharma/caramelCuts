@@ -1,4 +1,10 @@
-# Lite-Adaptive
+![Caramel-2 Mini Adaptive](../../Brand/Covers/Caramel-2-Mini-Adaptive-MLX.svg)
+
+# Caramel-2 Mini Adaptive
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**iPhone sample** · Package ID `Lite-Adaptive`
 
 Local folder `Models/Lite/Lite-Adaptive` · 749.575 MB · 749,574,949 bytes
 
@@ -12,6 +18,8 @@ Cloudy Caramel-2, English, two voice profiles and six tones. Output is mono PCM 
 | evaluation | 16 | 2.78 | 3.59 | 0.790 | 0 | 0.421 | 0.821 |
 
 The pilot covers only two prompts with one seed across both voices. UTMOS is a prediction. Mac timings do not establish mobile suitability. See [the full comparison](../index.html) and [eligibility checks](../Rankings.md).
+
+[Play the Coffee example](../../Brand/Samples/Mini-Adaptive.wav) · iPhone 15 Plus, buffered, build 3. This recording does not measure streaming latency.
 
 ## Format and source
 

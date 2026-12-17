@@ -1,4 +1,10 @@
-# Nano-Adaptive
+![Caramel-2 Nano Adaptive](../../Brand/Covers/Caramel-2-Nano-Adaptive-MLX.svg)
+
+# Caramel-2 Nano Adaptive
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Experimental** · Package ID `Nano-Adaptive`
 
 Local folder `Models/Nano/Nano-Adaptive` · 499.582 MB · 499,582,494 bytes
 

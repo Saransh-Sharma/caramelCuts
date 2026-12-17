@@ -1,4 +1,10 @@
-# Studio-Adaptive
+![Caramel-2 Studio Adaptive](../../Brand/Covers/Caramel-2-Studio-Adaptive-MLX.svg)
+
+# Caramel-2 Studio Adaptive
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Mac pilot** · Package ID `Studio-Adaptive`
 
 Local folder `Models/Studio/Studio-Adaptive` · 1499.576 MB · 1,499,575,756 bytes
 

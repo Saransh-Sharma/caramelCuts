@@ -1,4 +1,10 @@
-# Nano-3V
+![Caramel-2 Nano 3V](../../Brand/Covers/Caramel-2-Nano-3V-MLX.svg)
+
+# Caramel-2 Nano 3V
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Experimental** · Package ID `Nano-3V`
 
 Local folder `Models/Nano/Nano-3V` · 497.151 MB · 497,151,344 bytes
 

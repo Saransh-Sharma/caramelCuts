@@ -1,4 +1,10 @@
-# Lite-2
+![Caramel-2 Mini 2](../../Brand/Covers/Caramel-2-Mini-2-MLX.svg)
+
+# Caramel-2 Mini 2
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Experimental** · Package ID `Lite-2`
 
 Local folder `Models/Lite/Lite-2` · 575.713 MB · 575,712,916 bytes
 

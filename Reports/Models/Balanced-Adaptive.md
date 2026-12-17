@@ -1,4 +1,10 @@
-# Balanced-Adaptive
+![Caramel-2 Core Adaptive](../../Brand/Covers/Caramel-2-Core-Adaptive-MLX.svg)
+
+# Caramel-2 Core Adaptive
+
+[Caramel Cuts](README.md) · [Bits & Breath](../../README.md) · [The Listening Bench](../Rankings.md)
+
+**Mac pilot** · Package ID `Balanced-Adaptive`
 
 Local folder `Models/Balanced/Balanced-Adaptive` · 999.599 MB · 999,598,928 bytes
 

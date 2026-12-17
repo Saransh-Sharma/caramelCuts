@@ -21,6 +21,10 @@ import UniformTypeIdentifiers
                 Button("Preview first line") { studio.speak(openingOnly: true) }
                     .keyboardShortcut(.return, modifiers: [.command, .shift])
                     .disabled(studio.tab != .play || studio.running || studio.model == nil || studio.previewLine == nil)
+                Button(studio.transport.isPlaying ? "Pause take" : "Play take") { studio.toggleReplay() }
+                    .keyboardShortcut("p", modifiers: .command)
+                    .disabled(studio.tab != .play || !studio.transport.canSeek ||
+                              (studio.running && !studio.isReplaying && !studio.playingSample))
                 Button("Stop") { studio.stop() }.disabled(!studio.running)
                 Divider()
                 Button("Choose model…") { WorkspaceSheet.models.present() }

@@ -161,7 +161,9 @@ private struct TakeDeck: View {
         }.accessibilityIdentifier("studio.player")
     }
     private func time(_ seconds: Double) -> String {
-        String(format: "%d:%02d", Int(seconds) / 60, Int(seconds) % 60)
+        let hundredths = Int((seconds * 100).rounded())
+        if hundredths < 6000 { return String(format: "%d.%02ds", hundredths / 100, hundredths % 100) }
+        return String(format: "%d:%02d", hundredths / 6000, (hundredths / 100) % 60)
     }
 }
 

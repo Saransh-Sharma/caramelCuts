@@ -3,3 +3,4 @@ node_modules/
 *.partial
 studio/target/
 .DS_Store
+*.partial.mp4

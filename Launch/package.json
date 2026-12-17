@@ -1,0 +1,24 @@
+{
+  "name": "bits-and-breath-still-talking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Caramel Cuts launch film and teaser, composed with HyperFrames.",
+  "type": "module",
+  "scripts": {
+    "compose": "node tools/compose.mjs",
+    "render": "node tools/render.mjs",
+    "proof": "node tools/proof.mjs",
+    "verify": "node tools/verify.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "@ffprobe-installer/darwin-arm64": "5.0.1",
+    "@napi-rs/canvas": "0.1.89",
+    "gsap": "3.13.0",
+    "hyperframes": "0.10.46",
+    "prettier": "3.6.2",
+    "puppeteer-core": "24.36.0"
+  }
+}

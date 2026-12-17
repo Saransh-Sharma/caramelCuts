@@ -30,4 +30,6 @@ jobs:
           python Reports/upgrade.py
           python Reports/cards.py --snapshot
           python Reports/rank.py --snapshot
+          python Tests/check_report.py --no-browser
+          python Tests/check_listening_links.py
           git diff --exit-code

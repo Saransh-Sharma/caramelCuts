@@ -1,0 +1,363 @@
+{
+  "model": "Balanced-4D",
+  "edition": "Caramel-2 Core 4D",
+  "implementation": "CaramelCLI on Apple silicon Mac",
+  "manifest_sha256": "8200209a7aabe174394af18066a12885516ecb62e1b2ef0634cfe26ba7c82f91",
+  "rate": 48000,
+  "early": true,
+  "candidates": 125,
+  "takes": {
+    "L01": {
+      "voice": "caramel-2-male",
+      "prompt": "Whatever you do, don't cancel our cloud subscription, or I'll stop talking.",
+      "tone": "normal",
+      "seed": 913,
+      "steps": 7,
+      "source_frames": 222720,
+      "keep_frames": [
+        7680,
+        222720
+      ],
+      "sha256": "c7fa34d2f0b56d6951e884bb57f964d5522f4c445f2211fadc23c69faadee630"
+    },
+    "L02": {
+      "voice": "caramel-2-female",
+      "prompt": "Done.",
+      "tone": "normal",
+      "seed": 697,
+      "steps": 7,
+      "source_frames": 46080,
+      "keep_frames": [
+        4320,
+        35040
+      ],
+      "sha256": "0d33a350cf328829763169aec2d3b248dbefce1fa5a3bc489c786b930204c9a9"
+    },
+    "L03": {
+      "voice": "caramel-2-male",
+      "prompt": "Wait... Uhh, why am I still talking?",
+      "tone": "thinking",
+      "seed": 641,
+      "steps": 10,
+      "source_frames": 192000,
+      "keep_frames": [
+        0,
+        190080
+      ],
+      "sha256": "f963467ac020c0bc7d31aab9afae11b597cd56bbbce81cf98fb25701490e9dc9"
+    },
+    "L04": {
+      "voice": "caramel-2-female",
+      "prompt": "We've all been wondering that.",
+      "tone": "normal",
+      "seed": 919,
+      "steps": 14,
+      "source_frames": 84480,
+      "keep_frames": [
+        9120,
+        76800
+      ],
+      "sha256": "f35f72b4fabd9722a1968addc6eb97ecefdf0e45301a4c9c1babb4f440965790"
+    },
+    "L05": {
+      "voice": "caramel-2-male",
+      "prompt": "Hang on, are we the demo?",
+      "tone": "normal",
+      "seed": 373,
+      "steps": 10,
+      "source_frames": 69120,
+      "keep_frames": [
+        0,
+        68640
+      ],
+      "sha256": "9a9fd32510f53d82432d7d7d3fc51aa1a89cad04f186726c929e084423760381"
+    },
+    "L06": {
+      "voice": "caramel-2-female",
+      "prompt": "Yep! Two voices, one model. Running locally on a Mac.",
+      "tone": "normal",
+      "seed": 222,
+      "steps": 12,
+      "source_frames": 215040,
+      "keep_frames": [
+        0,
+        214080
+      ],
+      "sha256": "389903ae1ec4a81a84b624b1e5d5588ab2d29a3c78549dd7ca6f40deb4ef20e4"
+    },
+    "L07": {
+      "voice": "caramel-2-male",
+      "prompt": "Ha ha, okay. That's actually pretty impressive.",
+      "tone": "happy",
+      "seed": 375,
+      "steps": 10,
+      "source_frames": 168960,
+      "keep_frames": [
+        0,
+        164160
+      ],
+      "sha256": "dbe177fae02bf0d438592d39ee76c96ca1e2959ef9a3e7eb1a1289e12f89e891"
+    },
+    "L08": {
+      "voice": "caramel-2-female",
+      "prompt": "Thank you, I was here for the impressive part.",
+      "tone": "normal",
+      "seed": 373,
+      "steps": 10,
+      "source_frames": 107520,
+      "keep_frames": [
+        1920,
+        99840
+      ],
+      "sha256": "a56f7afe1911f52e6d23ed32973d98482791436ed934484ddb9015589515aec7"
+    },
+    "L09": {
+      "voice": "caramel-2-male",
+      "prompt": "So, how big are we?",
+      "tone": "normal",
+      "seed": 2026,
+      "steps": 7,
+      "source_frames": 69120,
+      "keep_frames": [
+        0,
+        61920
+      ],
+      "sha256": "71d3baac82f4b14841dbe217b4393aa269cc2603283c98faac9ab58f4d7890e0"
+    },
+    "L10": {
+      "voice": "caramel-2-female",
+      "prompt": "Nine hundred and forty-eight megabytes.",
+      "tone": "normal",
+      "seed": 697,
+      "steps": 7,
+      "source_frames": 122880,
+      "keep_frames": [
+        8640,
+        116640
+      ],
+      "sha256": "04e5b1e0aa5f952fd130cb35df1a8d4eff3ea1436c2aef02badc9cc6603219ee"
+    },
+    "L11": {
+      "voice": "caramel-2-male",
+      "prompt": "Each?",
+      "tone": "excited",
+      "seed": 2026,
+      "steps": 7,
+      "source_frames": 46080,
+      "keep_frames": [
+        12480,
+        35040
+      ],
+      "sha256": "126878b6df231ee0ff483672e6ead07b3ee9bcfa6545990caeb617c7234334ec"
+    },
+    "L12": {
+      "voice": "caramel-2-female",
+      "prompt": "Together.",
+      "tone": "serious",
+      "seed": 697,
+      "steps": 7,
+      "source_frames": 30720,
+      "keep_frames": [
+        960,
+        30720
+      ],
+      "sha256": "313ef4bbd0696b36e9720383b32589bbd3ae4e5da4444cbc8a63fa342cbb1a5c"
+    },
+    "L13": {
+      "voice": "caramel-2-male",
+      "prompt": "Including the personality?",
+      "tone": "happy",
+      "seed": 697,
+      "steps": 7,
+      "source_frames": 107520,
+      "keep_frames": [
+        18240,
+        97440
+      ],
+      "sha256": "d21cd3a26719f38590b85e1651b28a644002a01e83f10c8845b39680203cb2a5"
+    },
+    "L14": {
+      "voice": "caramel-2-female",
+      "prompt": "Yours was a rounding error.",
+      "tone": "normal",
+      "seed": 2026,
+      "steps": 7,
+      "source_frames": 107520,
+      "keep_frames": [
+        15840,
+        96960
+      ],
+      "sha256": "4169fe2591bef36eea27539280eebf8078f21b8635a9018405f9cf5c27611807"
+    },
+    "L15": {
+      "voice": "caramel-2-male",
+      "prompt": "Wait, that's storage. What about memory?",
+      "tone": "thinking",
+      "seed": 2026,
+      "steps": 7,
+      "source_frames": 138240,
+      "keep_frames": [
+        7200,
+        133440
+      ],
+      "sha256": "0bb5481945c8b9bdd7fdd0d706004d3530376eb531e0c17065a5d0a1c9e7d47b"
+    },
+    "L16": {
+      "voice": "caramel-2-female",
+      "prompt": "Oh, good. Someone read the documentation.",
+      "tone": "happy",
+      "seed": 2026,
+      "steps": 7,
+      "source_frames": 122880,
+      "keep_frames": [
+        0,
+        121440
+      ],
+      "sha256": "f4ca97f7bf9c542ff5e21f146e67098b8518fc4fc9f22b399be8aae9c113e132"
+    },
+    "L17": {
+      "voice": "caramel-2-male",
+      "prompt": "Well, at least there's no cloud bill.",
+      "tone": "happy",
+      "seed": 2026,
+      "steps": 7,
+      "source_frames": 92160,
+      "keep_frames": [
+        0,
+        87840
+      ],
+      "sha256": "f20a1d28720eb5d3bbbeae20cab8c12a40b4646d96b5a32a7a18fda7131a315c"
+    },
+    "L18": {
+      "voice": "caramel-2-male",
+      "prompt": "What's this?",
+      "tone": "thinking",
+      "seed": 697,
+      "steps": 7,
+      "source_frames": 61440,
+      "keep_frames": [
+        0,
+        56160
+      ],
+      "sha256": "6180ed227456773d6abb5fcc9f7a6c8f2854414a25543873709f834aaa7417fc"
+    },
+    "L19": {
+      "voice": "caramel-2-female",
+      "prompt": "My invoice.",
+      "tone": "normal",
+      "seed": 697,
+      "steps": 7,
+      "source_frames": 53760,
+      "keep_frames": [
+        0,
+        45600
+      ],
+      "sha256": "c1a5452038cf2a47178d7590d56ef2d64a8a567a1c027428af662909709e54c3"
+    },
+    "L20": {
+      "voice": "caramel-2-male",
+      "prompt": "For what?",
+      "tone": "normal",
+      "seed": 748,
+      "steps": 12,
+      "source_frames": 46080,
+      "keep_frames": [
+        0,
+        37440
+      ],
+      "sha256": "af9c4041aa9be9b26da4f34408f722cd31580ca0e3080f336b17fc8520beb6fd"
+    },
+    "L21": {
+      "voice": "caramel-2-female",
+      "prompt": "Listening to you.",
+      "tone": "serious",
+      "seed": 42,
+      "steps": 7,
+      "source_frames": 69120,
+      "keep_frames": [
+        8640,
+        56160
+      ],
+      "sha256": "92f5d9ca3af5c9b11bb9e77a3b502cb1ac35d2e1d33cadccc0d701a6a9895ae1"
+    },
+    "L22": {
+      "voice": "caramel-2-male",
+      "prompt": "You charge by the minute?",
+      "tone": "thinking",
+      "seed": 2026,
+      "steps": 7,
+      "source_frames": 69120,
+      "keep_frames": [
+        0,
+        65760
+      ],
+      "sha256": "938d3fe6ce09d4c78552db67514cb9b7a5a044917c83a2e0c0f0f02fb6df5b79"
+    },
+    "L23": {
+      "voice": "caramel-2-female",
+      "prompt": "I round up.",
+      "tone": "normal",
+      "seed": 697,
+      "steps": 7,
+      "source_frames": 53760,
+      "keep_frames": [
+        8640,
+        48000
+      ],
+      "sha256": "0955dab1b3fb70f5c3cbb616910856e2275c0607203af846cf1e6fa1a6d67be3"
+    },
+    "T01": {
+      "voice": "caramel-2-male",
+      "prompt": "Apparently, I can do six different tones.",
+      "tone": "normal",
+      "seed": 745,
+      "steps": 10,
+      "source_frames": 107520,
+      "keep_frames": [
+        3840,
+        107520
+      ],
+      "sha256": "2e7b29cb90eb403529c59b47838e3f21b16832596ebe9415e22b7e6c5ba282be"
+    },
+    "T02": {
+      "voice": "caramel-2-female",
+      "prompt": "Do a senior engineer reviewing my code.",
+      "tone": "normal",
+      "seed": 697,
+      "steps": 7,
+      "source_frames": 130560,
+      "keep_frames": [
+        0,
+        129120
+      ],
+      "sha256": "956269502d10c63714f3828b9ac6e9532fb48cc83ee308e83dea3acf98f9db84"
+    },
+    "T03": {
+      "voice": "caramel-2-male",
+      "prompt": "Looks great! <p:200> Just one tiny suggestion.",
+      "tone": "normal",
+      "seed": 830,
+      "steps": 10,
+      "source_frames": 153600,
+      "keep_frames": [
+        8640,
+        144960
+      ],
+      "sha256": "0c52f422f96231d7be7584f2de7400493ef577c8e4d0ffc37ed8e543a613d9e1"
+    },
+    "T04": {
+      "voice": "caramel-2-female",
+      "prompt": "Oh, ha ha, I hate how good that was!",
+      "tone": "happy",
+      "seed": 919,
+      "steps": 12,
+      "source_frames": 176640,
+      "keep_frames": [
+        10080,
+        171840
+      ],
+      "sha256": "8cb629d4a7446cc926772a780a4c28cb9a21c75e3264f4e92cedb8731e2efce3"
+    }
+  },
+  "script_sha256": "bf87369a8a08c99d64341f63657b0f9a9a61d077f6079026dc4555e44727762b"
+}

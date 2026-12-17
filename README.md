@@ -20,6 +20,8 @@ Download or clone this repository and open either HTML file from disk. GitHub’
 
 ## Caramel Lab · Build 6
 
+[![Core 4D playing the Coffee break script in Caramel Lab on Mac](Docs/Images/Mac-Studio.png)](Docs/Screens.md)
+
 Try the three examples on first launch, then import a local model to generate your own speech. Open Settings to hear them again, change the theme or read the credits. Existing libraries open directly in Studio. Script edits survive switching scripts during the session. The player shows the recorded waveform and supports seeking once a take is complete.
 
 Use **Core 4D** (`Balanced-4D`), **Reference** and **Adaptive** for a first Mac take. **Smooth** remains the mobile default. Compare what you hear with the [build 5 quality and speed study](Reports/Quality-Performance.md) and [build 6 verification](Reports/Build-6.md). Mac results alone cannot establish an iPhone or iPad winner.

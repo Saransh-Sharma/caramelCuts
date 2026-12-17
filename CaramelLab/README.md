@@ -6,9 +6,11 @@ On a fresh install, play three recordings of the same Coffee break line or impor
 
 The app shows edition names such as Core 4D. Enter the corresponding ID (`Balanced-4D`) in commands. Search by either name in the model browser. A different manifest or size falls back to its package ID. See the [full catalog](../Reports/Models/README.md).
 
-On iPhone the navigation bar uses Studio, Compare, Tests and Models. A wide iPad or Mac shows the sidebar and a voice inspector when there is room. Narrowing the window keeps the active script and puts controls in a sheet. On Mac use ⌘1–4 for sections, ⌘K for models, ⇧⌘L for scripts, ⌘Return to generate and ⇧⌘Return to preview.
+On iPhone the navigation bar uses Studio, Compare, Tests and Models. A wide iPad or Mac shows the sidebar and a voice inspector when there is room. Narrowing the window keeps the active script and puts controls in a sheet. On Mac use ⌘1–4 for sections, ⌘K for models, ⇧⌘L for scripts, ⌘Return to generate, ⇧⌘Return to preview and ⌘P to play or pause a finished take.
 
 A SwiftUI player, blind listening test and benchmark runner for Caramel-2 on iPhone, iPad and Apple silicon Mac. Inference uses the local CaramelKit package. Each installed model supplies both voices. Speech generation, comparison and timing work offline.
+
+[See the native app and The Listening Bench](../Docs/Screens.md)
 
 ## Run the studio
 

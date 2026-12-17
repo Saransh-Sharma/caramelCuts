@@ -8,6 +8,16 @@
 
 Caramel Cuts brings [Cloudy’s Caramel-2](https://cloudy.so/caramel) to Apple silicon. Choose from 18 study editions, a separate Core 4D Plus experiment and Cloudy’s original reference. Each folder includes two English voices, the tokenizer, acoustic model, vocoder, configuration, license, attribution and a checksum manifest. Audio output is 48 kHz mono.
 
+## Still Talking
+
+[![Bit and Breath at the studio desk. Play the 55-second Caramel Cuts launch film.](Launch/posters/launch-wide.jpg)](https://raw.githubusercontent.com/Saransh-Sharma/caramelCuts/main/Launch/release/launch-wide.mp4)
+
+Breath cancels the cloud subscription. Bit keeps talking. Both voices came from one 948 MB Core 4D package running locally on a Mac.
+
+[Watch the launch · 55s](https://raw.githubusercontent.com/Saransh-Sharma/caramelCuts/main/Launch/release/launch-wide.mp4) · [Watch the code review · 15s](https://raw.githubusercontent.com/Saransh-Sharma/caramelCuts/main/Launch/release/teaser-wide.mp4) · [Vertical cuts, isolated voices and production files](Launch/README.md)
+
+Open [the player](Launch/index.html) from a local checkout to jump to any line or listen without music and effects.
+
 ## Hear the difference
 
 Download or clone this repository and open either HTML file from disk. GitHub’s file viewer shows the source. Neither listening page needs an account, a model download or a network connection.

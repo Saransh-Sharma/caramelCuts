@@ -26,6 +26,16 @@ The sidebar keeps Studio, Compare, Benchmarks and Models in reach. The voice and
 
 The welcome sheet was captured in the Release app. The other mobile screens use the same views with a test driver and four local packages. These are iOS 26.5 simulator views. The audio in the welcome sheet was recorded separately on a physical iPhone 15 Plus. See the [test record](../Reports/Build-6.md) for hardware coverage.
 
+## Resizing and larger text
+
+At 1,210 points wide, Studio shows a persistent voice inspector and a sidebar. At 507 points, the voice controls move into the scrollable editor and generation stays under the script. Larger accessibility text stacks the heading, model and audio format.
+
+<img src="Images/iPad-Wide.png" width="72%" alt="Wide iPad Studio showing the voice inspector beside the script"> <img src="Images/iPad-Split.png" width="26%" alt="Dark split view layout with the primary action above bottom navigation">
+
+<img src="Images/Large-Type.png" width="30%" alt="Studio at the second accessibility type size with a stacked heading and large controls">
+
+These checks use the app’s SwiftUI views hosted at fixed sizes in the iPad simulator. They test layout at each width. Device rotation, the keyboard and external displays still need hands-on testing.
+
 ## The Listening Bench
 
 Open [the dashboard](../Reports/index.html) from disk. Choose a passage and voice, then compare a Caramel Cuts edition with Cloudy’s original. The source label identifies the recording. A separate evidence label describes what has been measured for the package.

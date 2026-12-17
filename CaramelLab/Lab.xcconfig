@@ -1,6 +1,6 @@
 PRODUCT_NAME = CaramelLab
 PRODUCT_BUNDLE_IDENTIFIER = studio.caramel.local.Lab
-CURRENT_PROJECT_VERSION = 5
+CURRENT_PROJECT_VERSION = 6
 MARKETING_VERSION = 1.0
 GENERATE_INFOPLIST_FILE = YES
 INFOPLIST_KEY_CFBundleDisplayName = Caramel Lab
@@ -23,8 +23,3 @@ CODE_SIGN_STYLE = Automatic
 LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @executable_path/../Frameworks
 ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
 SWIFT_OBJC_BRIDGING_HEADER = App/AudioRing.h
-// Keep iOS device builds independent from any particular simulator runtime.
-EXCLUDED_SOURCE_FILE_NAMES[sdk=iphone*] = Assets.xcassets
-EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*] = Caramel60*.png Caramel76*.png Caramel83*.png
-ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphone*] =
-INFOPLIST_FILE[sdk=iphone*] = iOSInfo.plist

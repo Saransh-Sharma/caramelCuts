@@ -47,7 +47,7 @@ struct Model: Identifiable, Hashable, Sendable {
         let info = try JSONDecoder().decode(Manifest.self, from: Data(contentsOf: manifestURL))
         guard info.format_version == 1, info.id.range(of: "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,80}$", options: .regularExpression) != nil,
               files.allSatisfy({ info.sha256[$0]?.count == 64 }) else {
-            throw LabError("This model needs a complete version 1 Caramel Mobile manifest.")
+            throw LabError("Choose a Caramel Cuts or Original folder with a complete version 1 manifest.json.")
         }
         if verify {
             for name in files {

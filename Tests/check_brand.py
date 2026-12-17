@@ -123,6 +123,7 @@ def app(bundle):
     if contents == bundle:
         assert sorted(plist["UIDeviceFamily"]) == [1, 2]
         assert "CFBundlePrimaryIcon" in plist["CFBundleIcons"]
+    assert b"Caramel Mobile" not in (contents / ("MacOS/CaramelLab" if contents != bundle else "CaramelLab")).read_bytes()
     for name in ["LICENSE", "NOTICE", "CaramelLab/App/ReferenceDigests.json", "Brand/catalog.json"]:
         assert digest(resources / Path(name).name) == digest(ROOT / name), name
     for folder in ["Fonts", "Samples"]:

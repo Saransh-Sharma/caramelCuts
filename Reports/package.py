@@ -39,6 +39,23 @@ def export_model(mid):
     for key,value in manifest['sha256'].items():
         with (path/key).open('rb') as f:assert sha(f)==value
     save(mid,entries,ZIP_STORED)
+def published_entries(files):
+    """Read committed bytes for files rewritten by a running local study."""
+    if not (root / '.git').exists():
+        return {key:root/key for key in files}
+    def paths(*args):
+        return set(subprocess.check_output(['git',*args],cwd=root).decode().split('\0'))
+    tracked=paths('ls-tree','-r','--name-only','-z','HEAD')
+    entries={}
+    for key in files:
+        if key not in tracked:
+            continue
+        if key.endswith(('.csv','.md','.json','.html')):
+            entries[key]=subprocess.check_output(['git','show','HEAD:'+key],cwd=root)
+        else:
+            entries[key]=root/key
+    return entries
+
 def pack_audio(source_root=root, curated=False):
     from bench_page import checked_bytes, media_path, render_dashboard
     from build import curated_snapshot, full_snapshot
@@ -48,10 +65,13 @@ def pack_audio(source_root=root, curated=False):
            'Reports/Quality-Performance.md','Reports/models.json','Reports/refinement.json',
            'Reports/Audio/Original-stream.wav','Reports/Audio/Original-default.wav',
            'Reports/upstream.json','Reports/vocoders.json','Brand/catalog.json']
+    required=set(files)
     for pattern in ('Brand/Fonts/*.txt','Brand/Headers/*.svg','Brand/Covers/*.svg','Brand/Samples/*',
                     'Reports/Models/*.md','Reports/Manifests/*.json','Reports/native-*.json'):
         files.extend(p.relative_to(root).as_posix() for p in root.glob(pattern) if not p.name.startswith('.'))
-    entries={name:root/name for name in files}
+    entries=published_entries(files)
+    if not required <= entries.keys():
+        raise ValueError('Missing published study exports')
     for take in data['samples']:
         relative=take['media']
         path=media_path(root if curated else source_root, relative)
@@ -72,7 +92,7 @@ def pack_audio(source_root=root, curated=False):
 def pack_sources():
     # Include only versioned project inputs. Ignored local models, user recordings,
     # worktrees, provisioning profiles and build artifacts never belong here.
-    names=subprocess.check_output(['git','ls-files','-z','--cached'],cwd=root).decode().split('\0')
+    names=subprocess.check_output(['git','ls-tree','-r','--name-only','-z','HEAD'],cwd=root).decode().split('\0')
     entries={}
     for k in names:
         if not k or k.startswith(('Benchmarks/Mac/', 'Benchmarks/iPhone/', 'Benchmarks/iPad/')):continue
@@ -88,7 +108,20 @@ def pack_sources():
                  'Brand/Fonts/OFL-geist.txt','Reports/bench_page.py','Reports/Snapshots/dashboard.json',
                  'CaramelLab/App/Assets.xcassets/AppIcon.appiconset/Contents.json']:
         if 'Caramel-Mobile/'+item not in entries:raise ValueError('Missing '+item)
-    save('Caramel-Mobile-source',entries,ZIP_DEFLATED)
+    dist.mkdir(parents=True,exist_ok=True)
+    target=dist/'Caramel-Mobile-source.zip'
+    temporary=target.with_suffix('.partial')
+    subprocess.run(['git','archive','--format=zip','--prefix=Caramel-Mobile/',
+                    '-o',str(temporary),'HEAD','--',*[p.relative_to(root).as_posix() for p in entries.values()]],
+                   cwd=root,check=True)
+    with ZipFile(temporary) as z:
+        if z.testzip() or {i.filename for i in z.infolist() if not i.is_dir()} != entries.keys():
+            raise ValueError('Unexpected source archive contents')
+    temporary.replace(target)
+    with target.open('rb') as stream:
+        digest=sha(stream)
+    target.with_suffix('.zip.sha256').write_text(f'{digest}  {target.name}\n')
+    print(target.name,len(entries),'files',target.stat().st_size,'bytes',flush=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model',action='append',default=[])

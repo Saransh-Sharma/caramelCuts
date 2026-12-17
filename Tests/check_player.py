@@ -70,12 +70,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--long",action="store_true",help="Also play the muted Wrong car script through Adaptive")
     p.add_argument("--profile",action="store_true",help="Include a separately instrumented benchmark")
-    p.add_argument("--output",type=Path,default=ROOT/"Reports/player-smoke.json")
+    p.add_argument("--output",type=Path,help="Save measurements here (defaults to .cache/player-<build>.json)")
     p.add_argument("--baseline",type=Path,help="Require exact PCM agreement with a saved player run")
     args=p.parse_args()
     version=plistlib.loads((APP/"Info.plist").read_bytes())["CFBundleVersion"]
     checks=["buffered","adaptive","raw","quick","narration-female","narration-male"]+(["long"] if args.long else [])+(["profile"] if args.profile else [])
     data=dict(build=version,executable=digest(EXE),model=MODEL.name,manifest=digest(MODEL/"manifest.json"),checks={})
+    (ROOT/".cache").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ROOT/".cache") as folder:
         for kind in checks:
             row=run(Path(folder),version,kind)
@@ -95,7 +96,7 @@ def main():
             if "pcm_sha256" in row:
                 assert row["pcm_sha256"]==baseline["checks"][name]["pcm_sha256"], name
         print("All rendered preview samples match build",baseline["build"])
-    path=args.output
+    path=args.output or ROOT/".cache"/f"player-{version}.json"
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
 

@@ -1,65 +1,221 @@
-"""Check the actual offline HTML, referenced recordings, exports and score identity."""
-import csv,hashlib,json,subprocess,tempfile,os
+"""Verify offline listening evidence, playback files and both browser interfaces."""
+import argparse
+import base64
+import csv
+from io import BytesIO
 from pathlib import Path
-from urllib.parse import unquote
-root=Path(__file__).resolve().parents[1]
-reports=root/'Reports'
-page=(reports/'index.html').read_text()
-data=json.loads(page.split('const D=',1)[1].split(';\nconst el=',1)[0])
-assert len(data['models'])==19 and len(data['native'])==19
-assert len({m['sha256'] for m in data['models']})==19
-models={m['id']:m for m in data['models']}
-def sha(path):
-    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-seen=set()
-for item in data['samples']:
-    identity=(item['id'],item['voice'],item.get('seed',697),item['model'])
-    assert identity not in seen
-    seen.add(identity)
-    ref=(*identity[:3],'Original')
-    assert any((s['id'],s['voice'],s.get('seed',697),s['model'])==ref for s in data['samples'])
-    if item['wav']:
-        f=(root/item['wav']).resolve()
-        assert f.is_relative_to(root/'Benchmarks/Mac') and f.is_file() and f.stat().st_size>44
-        if item.get('wav_sha256'):assert sha(f)==item['wav_sha256']
-    if item.get('model_hash'):assert item['model_hash']==models[item['model']]['sha256']
-assert len([s for s in seen if s[0].startswith('dev_')])==76
-assert len([s for s in seen if s[0]=='swift_001'])==19
-assert all(p['coverage']['complete'] and p['all']['n']==4 for p in data['runs']['pilot'].values())
-assert len(list(csv.DictReader((reports/'native.csv').open())))==19
-print('PASS',len(models),'packages and',len(seen),'matched recordings')
-chrome=Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-if not chrome.exists():print('No local Chrome. Skipping optional interaction test.');raise SystemExit
-smoke="""
-<script>
-(() => {
- function check(v){if(!v)throw Error('Failed live report check')}
- check(el('body').querySelectorAll('tr').length===19);
- check(el('pick').value==='Balanced-4D');
- for (let choice of el('phrase').options){
-  el('phrase').value=choice.value;listen();
-  check(el('pick').options.length>0);
-  for(let m of el('pick').options){
-   const target=m.value;el('pick').value=target;listen();
-   check(el('pick').value===target);
-   check(el('clips').querySelectorAll('article').length===2);
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'Reports'))
+from bench_page import checked_bytes, digest, media_path, read_payload, render_dashboard
+from build import curated_snapshot, full_snapshot
+from upgrade import frozen_blind, render_blind
+
+
+def dashboard(root):
+    reports = root/'Reports'
+    html = reports/'index.html'
+    data = read_payload(html)
+    models = {m['id']: m['sha256'] for m in data['models']}
+    assert len(models) == len(set(models.values())) == len(data['native']) == 19
+    assert all(p['coverage']['complete'] and p['all']['n'] == 4 for p in data['runs']['pilot'].values())
+    with (reports/'native.csv').open() as f:
+        assert len(list(csv.DictReader(f))) == 19
+    for suffix in ('stream', 'default'):
+        assert (reports/'Audio'/('Original-'+suffix+'.wav')).read_bytes().startswith(b'RIFF')
+    seen = {}
+    try:
+        import soundfile as sf
+    except ImportError:
+        sf = None
+    verified = 0
+    for row in data['samples']:
+        key = (row['id'], row['voice'], row.get('seed',697), row['model'])
+        assert key not in seen, key
+        seen[key] = row
+        assert row['model_hash'] == models[row['model']]
+        path = media_path(root, row['media'])
+        raw = checked_bytes(path, row['media_sha256'])
+        if path.suffix == '.flac':
+            assert raw.startswith(b'fLaC')
+            if sf:
+                pcm, hz = sf.read(BytesIO(raw), dtype='int32')
+                out = BytesIO()
+                sf.write(out, pcm, hz, format='WAV', subtype='PCM_24')
+                assert digest(out.getvalue()) == row['wav_sha256']
+                verified += 1
+        else:
+            assert raw.startswith(b'RIFF') and digest(raw) == row['wav_sha256']
+        assert len(row['bars']) == 128 and max(row['bars']) > 0
+    for key,row in seen.items():
+        assert seen[(*key[:3], 'Original')]['text'] == row['text']
+    assert sum(k[0].startswith('dev_') for k in seen) == 76
+    assert sum(k[0] == 'swift_001' for k in seen) == 19
+    if data.get('edition') in ('curated', 'full'):
+        frozen = curated_snapshot() if data['edition'] == 'curated' else full_snapshot(root)
+        assert render_dashboard(frozen) == html.read_text(), 'Regenerate the dashboard'
+    print('PASS', len(models), 'models,', len(seen), 'recordings,', verified, 'FLAC to original WAV round trips')
+
+
+def blind(root):
+    html = root/'Reports'/'Upgrade.html'
+    text = html.read_text()
+    data, assets = frozen_blind()
+    assert render_blind(data, assets) == text, 'Regenerate the blind report'
+    assert read_payload(html)['panels'] == data['panels']
+    embedded = re.findall(r'<script type="application/octet-stream" id="sound-([a-f0-9]+)">(.*?)</script>', text)
+    assert len(embedded) == len(dict(embedded)) == len(assets) == 58
+    for key,encoded in embedded:
+        raw = base64.b64decode(encoded, validate=True)
+        assert raw.startswith(b'fLaC') and digest(raw).startswith(key)
+    for panel in data['panels']:
+        for group in panel['groups']:
+            for pair in group['pairs']:
+                a,b = (group['clips'][i] for i in pair['indices'])
+                assert a['key'] != b['key']
+                assert abs(a['level']-b['level']) <= .041
+                assert max(a['peak'],b['peak']) <= -1
+    print('PASS 81 native comparisons, 58 embedded FLACs and matching published measurements')
+
+
+DASHBOARD = """
+check($('pick').value==='Balanced-4D','default');
+let count=0;
+for (const p of $('phrase').options) {
+  $('phrase').value=p.value;listen();
+  check($('pick').options.length,'no editions');
+  for(const m of Array.from($('pick').options)){
+    const target=m.value;listen(target);
+    check($('pick').value===target && $('players').children.length===2,'players');
+    const source=p.value.startsWith('swift_')?'Swift on Mac':p.value.startsWith('evaluation_')?'Mac evaluation':'Mac pilot';
+    const kickers=Array.from(document.querySelectorAll('#players .caps'));
+    check(kickers.length===2 && kickers.every(e=>e.textContent.includes(source)),'recording source');
+    if(D.catalog[target].evidence==='Experimental')
+      check($('players').lastChild.textContent.includes('Experimental'),'missing warning');
+    count++;
   }
- }
- for(let c of el('suite').options)for(let g of el('group').options){
-  el('suite').value=c.value;el('group').value=g.value;render();
-  check(el('body').querySelectorAll('tr').length===19);
- }
- el('filters').children[1].click();
- check(el('body').querySelectorAll('tr').length===5);
- el('heads').querySelector('button[data-key="wer_pct"]').click();
- selectModel('Nano-2'); check(el('pick').value==='Nano-2');
- document.body.setAttribute('data-check','passed');
-})()
-</script>
+}
+check(count+$('phrase').options.length===D.samples.length,'hidden recordings');
+for(const c of $('suite').options)for(const g of $('group').options){
+  $('suite').value=c.value;$('group').value=g.value;render();
+  check($('body').children.length===19,'table');
+}
+$('filters').children[1].click();check($('body').children.length===5,'size filter');
+$('heads').querySelector('button[data-key="wer_pct"]').click();
+check($('heads').querySelector('[aria-sort] button').dataset.key==='wer_pct','sort');
+selectModel('Nano-2');check($('pick').value==='Nano-2','select');
+$('find-model').click();
+for(const term of ['Core 4D','Balanced-4D']){
+  $('search').value=term;listen();
+  check($('pick').value==='Balanced-4D','search');
+}
+$('search').value='no such package';listen();check($('pick').disabled,'empty');
+search(false);
 """
-with tempfile.NamedTemporaryFile(mode='w',dir=reports,suffix='.html') as f:
-    f.write(page.replace('</html>',smoke+'</html>'));f.flush()
-    run=subprocess.run([str(chrome),'--headless','--no-first-run','--disable-background-networking','--disable-extensions','--disable-gpu',
-        '--user-data-dir='+str(root/'.cache/report-preview'),'--dump-dom',Path(f.name).as_uri()],capture_output=True,timeout=55)
-    assert run.returncode==0 and b'data-check="passed"' in run.stdout,run.stderr[-500:]
-print('PASS all listening menu choices, split filters, sorting and selection in Chrome')
+
+BLIND = """
+let count=0;
+for(const panel of D.panels){
+  selectPanel(panel.id);
+  for(const group of panel.groups){
+    $('prompt').value=group.id;changePrompt();
+    $('voice').value=group.voice;changeVoice();
+    check(ui.group===group,'wrong matched group');
+    for(let i=0;i<group.pairs.length;i++){
+      $('pair').value=String(i);shuffle();
+      check($('measurements').hidden && !$('results').children.length && !ui.vote,'stale results');
+      check(document.querySelectorAll('.wave.masked').length===2,'waveform leak');
+      check([...document.querySelectorAll('#players h3')].map(e=>e.textContent).join()==='Take A,Take B','identity');
+      check([...document.querySelectorAll('.digits')].every(e=>e.textContent==='0%'),'duration');
+      const visible=$('players').outerHTML;
+      for(const clip of group.clips){
+        check(!visible.includes(clip.model) && !visible.includes(clip.key) && !visible.includes('LUFS'),'hidden data');
+      }
+      document.querySelector('[data-vote=A]').click();
+      check(!ui.revealed && ui.vote==='A','premature reveal');
+      $('reveal').click();
+      check(!$('measurements').hidden && document.querySelectorAll('#results tr.picked').length===2,'rows');
+      [...document.querySelectorAll('#players h3')].forEach((e,j)=>{
+        const c=ui.side[j];check(e.textContent===named(c.model,c.model_hash).name,'wrong reveal');
+      });
+      count++;
+    }
+  }
+}
+check(count===81,'pair count');
+$('digits').click();check(ui.exact,'precision');
+$('shuffle').click();check(!ui.vote&&!ui.revealed,'reset');
+"""
+
+
+def browser(chrome, page, checks, width):
+    prefix = """
+<script>
+(async()=>{
+ const check=(ok,why)=>{if(!ok)throw Error(why)};
+ const end=msg=>{document.head.replaceChildren();document.body.replaceChildren(msg)};
+ try{
+  await document.fonts.ready;
+  check(document.documentElement.scrollWidth<=innerWidth,'horizontal overflow');
+  check(named('Balanced-4D','wrong').evidence==='Unverified','hash mismatch');
+  chooseTheme('dark');check(document.documentElement.dataset.theme==='dark','theme');
+  chooseTheme('system');check(!document.documentElement.dataset.theme,'reset theme');
+  await Promise.all(audioPlayers.map(({sound})=>sound.readyState>=1 ? null : new Promise((ok,fail)=>{
+    sound.addEventListener('loadedmetadata',ok);sound.addEventListener('error',()=>fail(Error('decode')));
+  })));
+  check(audioPlayers.every(p=>p.sound.duration>0),'no audio');
+"""
+    suffix = """
+  check(document.documentElement.scrollWidth<=innerWidth,'overflow after interaction');
+  end('PASS_BROWSER');
+ }catch(e){end('FAIL_BROWSER '+e.message+' '+e.stack)}
+})();
+</script></body>
+"""
+    with tempfile.TemporaryDirectory(dir=ROOT/'.cache') as profile, tempfile.NamedTemporaryFile(
+            mode='w', dir=page.parent, suffix='.html') as temp:
+        temp.write(page.read_text().replace('</body>', prefix+checks+suffix))
+        temp.flush()
+        args = [str(chrome),'--headless','--disable-extensions','--no-first-run','--disable-background-networking',
+                '--disable-gpu','--mute-audio','--no-default-browser-check','--force-prefers-reduced-motion',
+                '--user-data-dir='+profile,'--dump-dom','--window-size='+str(width)+',920',
+                '--virtual-time-budget=10000',Path(temp.name).as_uri()]
+        run = subprocess.run(args, capture_output=True, timeout=90)
+        if run.returncode or b'<body>PASS_BROWSER' not in run.stdout and b'>PASS_BROWSER</body>' not in run.stdout:
+            raise AssertionError((page.name, width, run.stdout[-500:], run.stderr[-300:]))
+        print('PASS Chrome', page.name, width, 'px')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT, help='Checkout or extracted listening archive')
+    parser.add_argument('--no-browser', action='store_true')
+    args = parser.parse_args()
+    root = args.root.resolve()
+    dashboard(root)
+    blind(root)
+    for path in ('../outside.wav','/absolute.wav','Reports/index.html'):
+        try:
+            media_path(root,path)
+        except ValueError:
+            continue
+        raise AssertionError(path)
+    if args.no_browser:
+        return
+    chrome = shutil.which('chromium') or shutil.which('google-chrome') or '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    if not Path(chrome).is_file():
+        print('No Chrome installation. Skipping optional browser tests.')
+        return
+    (ROOT/'.cache').mkdir(exist_ok=True)
+    for name,checks in [('index',DASHBOARD), ('Upgrade',BLIND)]:
+        for width in (1360,360):
+            browser(chrome,root/'Reports'/(name+'.html'),checks,width)
+
+
+if __name__ == '__main__':
+    main()

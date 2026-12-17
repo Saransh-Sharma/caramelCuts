@@ -1,0 +1,23 @@
+name: Speech quality
+description: Report missing words, unusual pauses, pronunciation changes or playback artifacts.
+title: "[Sound] "
+body:
+  - type: markdown
+    attributes:
+      value: Use a built-in script or a short, invented line. Public WAV files reveal the words spoken. Share only audio you have permission to publish.
+  - type: input
+    attributes:
+      label: Build, device and OS
+      description: Include the app build or commit, device model and OS version. Omit device identifiers.
+  - type: input
+    attributes:
+      label: Edition and manifest
+      description: Copy the package ID and manifest SHA-256 from Models if available.
+  - type: textarea
+    attributes:
+      label: Reproduce the take
+      description: Include script title or safe text, voice, tone, seed, mode, flow steps, playback policy, output route and thermal state if known.
+  - type: textarea
+    attributes:
+      label: What did you hear?
+      description: Give the timestamp and expected words or rhythm. Does it also happen in the saved WAV? You can attach an anonymized excerpt or a redacted take report.

@@ -1,0 +1,19 @@
+name: Interface and accessibility
+description: Report a problem in Caramel Lab, the model library or The Listening Bench.
+title: "[Interface] "
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Use a sample script and crop personal content, device identifiers, filenames and notifications out of attachments.
+  - type: input
+    attributes:
+      label: Build, device and screen
+      description: Include the build or commit, device, OS, browser if relevant, orientation and window size.
+  - type: textarea
+    attributes:
+      label: Steps and outcome
+      description: Which screen and control did you use? Describe the expected and actual result. For playback problems, include the policy, model ID, manifest SHA-256 and thermal state if known.
+  - type: textarea
+    attributes:
+      label: Appearance and accessibility
+      description: Note the color scheme, text size, Reduce Motion, keyboard or VoiceOver settings. If relevant, include the spoken label, focus order or a redacted screenshot.

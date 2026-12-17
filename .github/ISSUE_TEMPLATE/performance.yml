@@ -1,0 +1,23 @@
+name: Performance and reliability
+description: Report slow starts, audio gaps, high memory use or interrupted tests.
+title: "[Performance] "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Remove personal text, filenames, local paths, device identifiers and signing details before sharing evidence.
+  - type: input
+    attributes:
+      label: Build, device and OS
+      description: Include the build or commit, hardware model, OS version, thermal state and Low Power Mode.
+  - type: input
+    attributes:
+      label: Edition and manifest
+      description: Include the package ID and manifest SHA-256 from Models or the benchmark JSON.
+  - type: textarea
+    attributes:
+      label: How can we repeat the run?
+      description: Include suite or built-in script, mode, voice, seed, flow steps, playback policy, audio route and whether the model was already loaded.
+  - type: textarea
+    attributes:
+      label: Expected and observed performance
+      description: Include units, number of runs, failures and a previous build for comparison if available. Attach a redacted JSON report or a minimal log excerpt if useful.

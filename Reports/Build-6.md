@@ -4,15 +4,16 @@
 
 The app still uses `studio.caramel.local.Lab`. The signing team, model IDs, eight-file package layout, data locations, voices, synthesis engine, schedules and protocol 2 benchmark records carry forward. The name in the Dock and on the Home Screen is **Caramel Lab**. The publisher is **Bits & Breath**.
 
-## Verification scope
+## What was verified
 
-| Area | Check |
+| Area | Result |
 |---|---|
-| App bundles | Mac, iPhoneOS and Simulator Release builds. Verify the signature of the Mac and development-signed universal iPhone/iPad app. Inspect the compiled catalog's actual channels in both appearances, the displayed name, bundle ID, local fonts, samples and notices. |
-| Compatibility | Recheck all 19 frozen packages and the separate Core 4D Plus manifest. The 32 script texts, import folders and benchmark corpus remain unchanged. Search and controls use edition labels. Commands and machine-readable reports retain package IDs. |
-| Audio | Verify the three iPhone examples and 12 Mac reference hashes. Exercise long-take peak pooling, seeking, cancellation and waveform progress. Check a pair’s WAV digest before attributing its source after a vote. |
-| Listening | Open an extracted archive without a server, try both appearances, switch sources and play both sides. Verify all CSV cells against the embedded measurement rows, all model and audio digests, all 81 pairings and all 58 embedded clips. |
-| Hardware | The physical iPhone 15 Plus and 11-inch iPad Pro were unavailable during this check. Installation, in-place upgrade and on-device performance remain open. Simulator screenshots cannot establish mobile speed or memory limits. |
+| Native apps | Built Release for Apple silicon Mac, iPhoneOS and Simulator. Verified the Mac signature and the development signature of the universal iPhone/iPad app. Checked compiled color channels, names, fonts, samples and notices. All 48 tested foreground and background combinations met the contrast checks. |
+| Compatibility | Verified the 19 frozen packages and separate Core 4D Plus manifest. Checked known, modified and unknown identities. Package IDs, script text, cold-start rules, corpus and data locations remain stable. |
+| Studio | The 16 CaramelKit tests passed. The Studio tests covered all 32 drafts, undo, peak pooling, seeking, Stop, anonymous comparison, vote gating and error privacy. Hash checks covered three iPhone samples and 12 Mac references. |
+| Simulator | Captured the first launch on an iPhone 15 Plus and an 11-inch iPad Pro (M5) with iOS 26.5. Reinstalled a Build 6 test copy over a Build 6 Release copy on each. Four model manifests, one WAV and test files in Votes and Benchmarks were byte-identical afterwards. [View the screens](../Docs/Screens.md). |
+| Offline reports | Checked the extracted HTML locally in Chrome at 360 and 1,360 pixels, including theme selection, switching sources and playback. Checked CSV cells against the embedded measurements, model and media digests, 76 lossless round trips, 81 pairings and 58 embedded clips. |
+| Physical devices | The iPhone 15 Plus and 11-inch iPad Pro (3rd generation) were unavailable. A physical upgrade from an older build and on-device performance remain unverified. The simulator tests do not establish mobile latency, memory use or power consumption. |
 
 ## Packaged Mac player
 
@@ -27,13 +28,39 @@ The [Build 6 player run](build-6-player.json) used the packaged Release executab
 | Narration · Male · Adaptive | 164 ms | 710 ms | 3,689 ms |
 | Wrong car · Adaptive | 124 ms | 684 ms | 10,765 ms |
 
-An earlier run under load stopped during the Immediate Coffee preview. The temporary library had already been removed, so the cause is unknown. The table shows the complete retry. Keep Adaptive selected for uninterrupted narration. Both Quick and Profile intentionally use raw playback. Each recorded a gap in all three narration observations, including the warm-up, as in Build 5. Build 6 gaps lasted 53–75 ms. Live observations had no gaps. A successful protocol check alone does not certify smooth playback.
+An earlier run under load stopped during the Immediate Coffee preview. The temporary library had already been removed, so the cause is unknown. The table shows the complete retry. Adaptive avoided these gaps in both narration previews on this Mac. Both Quick and Profile intentionally use raw playback. Each recorded a gap in all three narration observations, including the warm-up, as in Build 5. Build 6 gaps lasted 53–75 ms. Live observations had no gaps. A successful protocol check alone does not certify smooth playback.
 
 ## Matched Studio runs on Mac
 
-Both builds produced **identical PCM for all 21 matched takes**. Adaptive playback finished without a gap in either build. This test covers Core 4D on one Mac. It does not establish a mobile ranking.
+### Final Build 6 measurements
 
-The [captured summary](build-6-studio.json) records 20 warm Coffee runs and one 31.04-second Wrong car run in each visible app. Both used the same Release engine objects, model hash, voice, seed, Reference schedule, output rate and render queue, with audio muted at output. The reported thermal state was fair throughout. Build 5 ran first and system load fell during the sequence. The timing differences cannot be attributed to the interface. The last clock formatting, keyboard shortcut and import-message edits came after this comparison.
+The [startup fix](https://github.com/Saransh-Sharma/caramelCuts/commit/4e790c2) starts a loaded engine before updating the editor. The final 20 Coffee takes and one Wrong car take **matched every Build 5 PCM sample** with **zero Adaptive underruns**. The test also stopped a new take immediately and after 450 ms. Both trials preserved the previous WAV, sidecar and library contents. The second Stop tested generation in progress, before the estimated audible start of the long passage.
+
+| Measurement | Build 5 | Build 6 final |
+|---|---:|---:|
+| Coffee, median wait before audio setup | 38 ms | 0.07 ms |
+| Coffee, median time to first PCM | 107 ms | 101 ms |
+| Coffee, p95 time to first PCM | 141 ms | 161 ms |
+| Coffee, median estimated request-to-audible | 456 ms | 419 ms |
+| Coffee, p95 estimated request-to-audible | 496 ms | 504 ms |
+| Coffee, median synthesis seconds per audio second | 0.363 | 0.368 |
+| Coffee, median process peak | 1,529 MB | 1,547 MB |
+| Wrong car, estimated request-to-audible | 838 ms | 801 ms |
+| Wrong car, process peak | 1,544 MB | 1,576 MB |
+
+The final pass reuses the nominal-state Build 5 captures from the reverse-order test below. A new Build 6 run also reported nominal thermal state throughout. The median wait before audio setup fell from 314 ms in the first nominal Build 6 pass to 0.07 ms. First PCM measures the engine after setup. Request-to-audible also includes scheduling, buffering, the start of speech and output latency. These are separate intervals.
+
+The short-take median improved, but p95 audible latency was 8 ms higher than Build 5. Peak process memory rose by 18.3 MB for Coffee and 32.6 MB for Wrong car. There is only one long take in each pass. The data supports a shorter startup path on this Mac. It cannot establish a general synthesis speedup or a mobile ranking.
+
+### How the problem was found
+
+The first two passes produced **identical PCM for all 42 matched takes**. Adaptive playback finished without a gap in either build. The comparison used Core 4D on one Mac.
+
+The [captured summary](build-6-studio.json) records 20 warm Coffee runs and one 31.04-second Wrong car run in each visible app per pass. Both used the same Release engine objects, model hash, voice, seed, Reference schedule, output rate and render queue, with audio muted at output.
+
+### First pass under load, before the startup fix
+
+The reported thermal state was fair throughout this pass. Build 5 ran first and system load fell during the sequence. The timing differences cannot be attributed to the interface. The last clock formatting, keyboard shortcut and import-message edits came after this comparison.
 
 | Measurement | Build 5 | Build 6 |
 |---|---:|---:|
@@ -46,6 +73,21 @@ The [captured summary](build-6-studio.json) records 20 warm Coffee runs and one 
 | Wrong car, process peak | 1,553 MB | 1,610 MB |
 
 **Remaining risks.** Audio can take several seconds to begin even when PCM arrives quickly. Adaptive mode reserves audio to avoid a gap. The extra 56.4 MB of peak process memory on the long take warrants repeat measurements under stable load and on mobile. Process peak includes the model, UI and runtime allocations. The run does not isolate their individual contributions.
+
+### Reverse order under lighter load, before the startup fix
+
+This time Build 6 ran first. Both builds reported nominal thermal state throughout. The short-take median synthesis speed was the same to three decimal places. However, the redesigned Studio added a variable wait before starting the audio pipeline.
+
+| Measurement | Build 5 | Build 6 before startup fix |
+|---|---:|---:|
+| Coffee, median time to first PCM | 107 ms | 106 ms |
+| Coffee, p95 time to first PCM | 141 ms | 111 ms |
+| Coffee, median estimated request-to-audible | 456 ms | 777 ms |
+| Coffee, p95 estimated request-to-audible | 496 ms | 1,051 ms |
+| Coffee, median synthesis seconds per audio second | 0.363 | 0.363 |
+| Coffee, median process peak | 1,529 MB | 1,543 MB |
+| Wrong car, estimated request-to-audible | 838 ms | 835 ms |
+| Wrong car, process peak | 1,544 MB | 1,568 MB |
 
 ## What stays on this Mac
 
@@ -62,6 +104,7 @@ Build and package locally as described in [the project guide](../README.md). Use
 .venv/bin/python Tests/check_report.py
 .venv/bin/python Tests/check_player.py --long --profile \
   --baseline Reports/player-smoke.json --output .cache/player-6.json
+CaramelLab/Tools/test_studio.sh
 python3 Tests/studio_regression.py prepare
 python3 Tests/studio_regression.py build
 python3 Tests/studio_regression.py run --model Models/Balanced/Balanced-4D

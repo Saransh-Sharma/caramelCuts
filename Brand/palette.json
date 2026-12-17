@@ -1,0 +1,16 @@
+{
+  "paper": ["#FAF8F3", "#281B15"],
+  "ink": ["#281B15", "#FFF4DC"],
+  "surface": ["#FFFFFF", "#392920"],
+  "panel": ["#FFF4DC", "#463129"],
+  "action": ["#174C3C", "#C4E0CC"],
+  "on-action": ["#FFFFFF", "#281B15"],
+  "accent": ["#9C3C14", "#FFAA68"],
+  "highlight": ["#FFAA68", "#FFAA68"],
+  "player": ["#281B15", "#160F0C"],
+  "player-text": ["#FFF4DC", "#FFF4DC"],
+  "muted": ["#67594F", "#D8C3AE"],
+  "line": ["#907C6C", "#AD9586"],
+  "warning": ["#8A400D", "#FFC37C"],
+  "danger": ["#A12B24", "#FFAC9E"]
+}

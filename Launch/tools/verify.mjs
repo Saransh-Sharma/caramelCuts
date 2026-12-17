@@ -65,6 +65,9 @@ assert.equal(
   takes.manifest_sha256,
 );
 assert.equal(script.length, 27);
+const expectedCues = JSON.parse(
+  read("player/cues.js").split("const cuts = ")[1].trim().replace(/;$/, ""),
+);
 const cache = {};
 function checkEdit(cut) {
   if (cache[cut]) return cache[cut];
@@ -74,6 +77,16 @@ function checkEdit(cut) {
     srt = read("sound/" + cut + ".srt");
   const rows = script.filter(([id]) => id[0] === cut[0].toUpperCase());
   assert.equal(rows.length, edit.lines.length);
+  assert.deepEqual(
+    expectedCues[cut],
+    edit.lines.map(({ speaker, start, end, text }) => ({
+      speaker,
+      start,
+      end,
+      text,
+    })),
+    "Refresh the player transcript with npm run cues",
+  );
   let prev = 0,
     n = 0;
   for (const [i, l] of edit.lines.entries()) {

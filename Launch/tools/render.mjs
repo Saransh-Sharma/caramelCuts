@@ -3,7 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, renameSync, statSync } from "node:fs";
 import { resolve } from "node:path";
-import { ff, hf, probe, masters, targets } from "./media.mjs";
+import { ff, ffmpeg, hf, probe, masters, targets } from "./media.mjs";
 const reuse = process.argv.includes("--encode-only");
 const jobs = targets();
 mkdirSync(masters, { recursive: true });
@@ -53,6 +53,30 @@ for (const name of jobs) {
     +video.nb_frames !== duration * 30
   )
     throw Error("Invalid HyperFrames capture for " + name);
+  // Reject an unpainted opening before it can replace a previous good export.
+  // All four edits start with a lit microphone in shot.
+  const stride = 64 * 36;
+  const opening = execFileSync(ffmpeg, [
+    "-nostdin",
+    "-v",
+    "error",
+    "-xerror",
+    "-i",
+    source,
+    "-an",
+    "-frames:v",
+    "30",
+    "-vf",
+    "scale=64:36:flags=fast_bilinear,format=gray",
+    "-f",
+    "rawvideo",
+    "pipe:1",
+  ]);
+  for (let i = 0; i < 30; i++) {
+    const frame = opening.subarray(i * stride, (i + 1) * stride);
+    if (frame.length !== stride || Math.max(...frame) <= 36)
+      throw Error("Incomplete first paint in " + name + " at frame " + i);
+  }
   const inputs = [
     "-i",
     source,

@@ -92,7 +92,12 @@ def run(folder, model):
     env.update(CARAMEL_LAB_HOME=str(home), CARAMEL_UI_MUTE="1", PROBE_MODEL=str(model))
     print("Keep Studio visible. Writing", home, flush=True)
     with (home / "run.log").open("w") as log:
-        subprocess.run([str(app), "-bb.introShown", "YES", "-ApplePersistenceIgnoreState", "YES"],
+        # LaunchServices activates the foreground window even when this script
+        # is started by a background developer tool.
+        subprocess.run(["open", "-n", "-W", "--env", "CARAMEL_LAB_HOME=" + str(home),
+                        "--env", "CARAMEL_UI_MUTE=1", "--env", "PROBE_MODEL=" + str(model),
+                        str(app.parents[2]), "--args", "-bb.introShown", "YES",
+                        "-ApplePersistenceIgnoreState", "YES"],
                        env=env, cwd=folder, check=True, stdout=log, stderr=subprocess.STDOUT, timeout=1800)
     if not (home / "finished").is_file():
         failure = home / "failed"

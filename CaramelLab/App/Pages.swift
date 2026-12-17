@@ -1,224 +1,215 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-struct ModelsPage: View {
-    @Bindable var lab: Studio
-    @Binding var importModel: Bool
-    @Binding var showLicence: Bool
-    @State private var remove: Model?
-    var body: some View {
-        Panel {
-            Text("Your library").font(.headline)
-            Text("Import the folder containing manifest.json and the model weights. Caramel Lab checks each file before installing it on this device.")
-                .foregroundStyle(.secondary)
-            Button { importModel = true } label: { Label("Import model folder", systemImage: "folder.badge.plus") }
-                .buttonStyle(MainButton()).disabled(lab.running)
-        }
-        if !lab.models.isEmpty {
-            Panel {
-                HStack {
-                    Text("Installed").font(.headline)
-                    Spacer()
-                    Text(String(format: "%.2f GB", Double(lab.models.reduce(0) { $0 + $1.size }) / 1e9))
-                        .font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
-                }
-                ForEach(lab.models) { model in
-                    Divider()
-                    HStack(spacing: 12) {
-                        Button { lab.select(model) } label: {
-                            HStack {
-                                Image(systemName: lab.selected == model.id ? "checkmark.circle.fill" : "circle")
-                                    .font(.title2).foregroundStyle(lab.selected == model.id ? Color.accentColor : .secondary)
-                                VStack(alignment: .leading, spacing: 5) {
-                                    Text(model.id).font(.headline)
-                                    Text("\(model.sizeLabel) · \(model.vocoder.uppercased()) vocoder").font(.caption)
-                                        .foregroundStyle(.secondary)
-                                    if model.experimental { Label("Experimental", systemImage: "exclamationmark.triangle").font(.caption) }
-                                    if model.id == lab.activeModelID { Text("In memory").font(.caption).foregroundStyle(.secondary) }
-                                }
-                                Spacer()
-                            }.contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        Menu {
-                            Button("Use in Studio", systemImage: "waveform") { lab.select(model); lab.tab = .play }
-                            if model.id == lab.activeModelID { Button("Unload from memory") { lab.unload() } }
-                            Button("Remove model", systemImage: "trash", role: .destructive) { remove = model }
-                        } label: { Image(systemName: "ellipsis.circle").font(.title3).frame(width: 36, height: 40) }
-                        .accessibilityLabel("Manage \(model.id)").fixedSize()
-                    }
-                    .disabled(lab.running)
-                }
-            }
-        }
-        Button("Caramel-2 by Cloudy · Credits and license", systemImage: "info.circle") { showLicence = true }
-            .buttonStyle(.borderless).font(.footnote)
-            .confirmationDialog("Remove \(remove?.id ?? "model") from this library?", isPresented: Binding(get: { remove != nil }, set: { if !$0 { remove = nil } }), titleVisibility: .visible, presenting: remove) { model in
-                Button("Remove \(model.id)", role: .destructive) { lab.remove(model) }
-            } message: { _ in Text("Your source files, recordings and benchmark history will be kept.") }
-    }
-}
-
-struct LicencePage: View {
-    @Environment(\.dismiss) var dismiss
-    var body: some View {
-        VStack(spacing: 16) {
-            HStack { Text("Credits and license").font(.title2.weight(.semibold)); Spacer(); Button("Done") { dismiss() } }
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text("Caramel Lab adapts the original inference code and supports modified, quantized Caramel-2 weights.")
-                    Link("Cloudy", destination: URL(string: "https://cloudy.so/caramel")!)
-                    ForEach(["NOTICE", "LICENSE"], id: \.self) { name in
-                        if let file = Bundle.main.url(forResource: name, withExtension: nil),
-                           let contents = try? String(contentsOf: file, encoding: .utf8) {
-                            Text(contents).font(.callout).textSelection(.enabled)
-                        }
-                    }
-                }
-            }
-        }.padding(24)
-        #if os(macOS)
-        .frame(width: 560, height: 530)
-        #endif
-    }
-}
-
-struct ReferencePanel: View {
-    @Bindable var lab: Studio
-    @State private var model = "Balanced-4D"
-    @State private var sample = "live"
-    var body: some View {
-        Panel {
-            Label("Compare with the original", systemImage: "headphones").font(.title3.weight(.semibold))
-            Text("These matched clips were generated with the Swift engine on Mac. Listen and vote to reveal the models.")
-                .font(.subheadline).foregroundStyle(.secondary)
-            HStack {
-                Text("Model")
-                Spacer()
-                Picker("Model", selection: $model) {
-                    ForEach(Studio.referenceIDs, id: \.self) { Text($0).tag($0) }
-                }.labelsHidden().pickerStyle(.menu)
-            }
-            Picker("Recording", selection: $sample) {
-                Text("Live · Female").tag("live")
-                Text("Narration · Female").tag("female")
-                Text("Narration · Male").tag("male")
-            }.pickerStyle(.menu).labelsHidden()
-            Button {
-                lab.compare([Studio.reference("Original",sample), Studio.reference(model,sample)])
-            } label: { Label("Shuffle and compare", systemImage: "shuffle") }.buttonStyle(MainButton())
-        }.disabled(lab.running)
-    }
-}
-
 struct ComparePage: View {
     @Bindable var lab: Studio
     @State private var importing = false
+    @State private var model = "Balanced-4D"
+    @State private var sample = "live"
+
     var body: some View {
-        if lab.pair == nil && lab.hasReference { ReferencePanel(lab: lab) }
-        if lab.matchedTakes.count == 2 && lab.pair == nil {
-            Button("Compare my last two takes", systemImage: "headphones", action: lab.compareLastTakes)
-                .buttonStyle(.bordered).disabled(lab.running)
-        }
-        Panel {
-            Label("Blind listening", systemImage: "headphones").font(.title3.weight(.semibold))
-            Text("Select two takes of the same line. The app randomizes their order and matches loudness before you listen.")
-                .foregroundStyle(.secondary)
-            Button { importing = true } label: {
-                Label(lab.pair == nil ? "Choose two WAV files" : "Choose another pair", systemImage: "waveform.badge.plus")
-            }.buttonStyle(MainButton()).disabled(lab.running)
-            Text("Use 48 kHz mono WAVs, 0.4–120 seconds each.").font(.caption).foregroundStyle(.secondary)
+        Group {
+            if let pair = lab.pair {
+                blindPair(pair)
+            } else if lab.busy == "listen" {
+                Panel { OperationStrip(lab: lab) }
+            } else {
+                if lab.hasReference {
+                    Panel {
+                        Kicker("Mac recordings  /  Reference")
+                        Text("Can you hear the difference?").font(BB.display(37))
+                        Text("Compare a smaller edition with the original Caramel-2. Both clips were recorded with the Swift engine on Mac.")
+                            .font(BB.body(15)).foregroundStyle(BB.muted)
+                        Picker("Edition", selection: $model) {
+                            ForEach(Studio.referenceIDs, id: \.self) { id in
+                                Text(BrandCatalog.editions.first { $0.id == id }?.shortName ?? id).tag(id)
+                            }
+                        }.pickerStyle(.menu)
+                        Picker("Recording", selection: $sample) {
+                            Text("Live · Female").tag("live")
+                            Text("Narration · Female").tag("female")
+                            Text("Narration · Male").tag("male")
+                        }.pickerStyle(.menu)
+                        Button {
+                            lab.compare([Studio.reference("Original", sample), Studio.reference(model, sample)])
+                        } label: {
+                            Label("Shuffle and compare", systemImage: "shuffle")
+                        }.buttonStyle(MainButton()).accessibilityIdentifier("compare.shuffle")
+                    }.disabled(lab.running)
+                }
+                Panel {
+                    Kicker("Your recordings")
+                    Text("Choose two takes of the same line. The app matches their loudness and hides their order until you vote.")
+                    if lab.matchedTakes.count == 2 {
+                        Button("Compare my last two takes", systemImage: "headphones", action: lab.compareLastTakes)
+                            .buttonStyle(MainButton())
+                    }
+                    Button { importing = true } label: {
+                        Label("Choose two WAV files", systemImage: "waveform.badge.plus")
+                    }.buttonStyle(MainButton(secondary: lab.hasReference || lab.matchedTakes.count == 2))
+                        .accessibilityIdentifier("compare.import")
+                    Text("Use 48 kHz mono WAVs, 0.4–120 seconds each.").font(BB.body(13)).foregroundStyle(BB.muted)
+                }.disabled(lab.running)
+            }
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.wav], allowsMultipleSelection: true) { result in
-            do { lab.compare(try result.get()) } catch { lab.message = error.localizedDescription }
+            do { lab.compare(try result.get()) }
+            catch { if (error as NSError).code != NSUserCancelledError { lab.message = error.localizedDescription } }
         }
-        if let pair = lab.pair {
-            Panel {
-                HStack(spacing: 12) {
-                    ForEach(["A", "B"], id: \.self) { side in
-                        let active = lab.playing == side
-                        Button {
-                            if active { lab.stop() } else { lab.play(side) }
-                        } label: {
-                            VStack(spacing: 13) {
-                                Text(side).font(.system(.largeTitle, design: .rounded, weight: .bold))
-                                Image(systemName: active ? "stop.circle.fill" : "play.circle.fill").font(.largeTitle)
-                                Label(active ? "Stop" : (lab.heard.contains(side) ? "Replay" : "Listen"), systemImage: lab.heard.contains(side) ? "checkmark" : "headphones")
-                                    .font(.subheadline.weight(.medium))
-                            }
-                            .frame(maxWidth: .infinity).padding(.vertical, 20).background(Paint.coffee, in: RoundedRectangle(cornerRadius: 18))
-                            .foregroundStyle(active ? Paint.amber : .white)
-                        }.buttonStyle(.plain).disabled(lab.running && !active)
-                    }
-                }
-                Text(String(format: "Listening level %.1f LUFS", pair.target)).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                if let vote = lab.vote {
-                    Text(vote.preference == "Tie" ? "No preference" : "You preferred \(vote.preference)").font(.headline)
-                    Text("A · \(vote.fileA)").textSelection(.enabled)
-                    Text("B · \(vote.fileB)").textSelection(.enabled)
-                    if let url = lab.voteURL { ShareLink(item: url) { Label("Export vote", systemImage: "square.and.arrow.up") } }
-                } else {
-                    if lab.heard.count == 2 {
-                        DisclosureGroup("Rate the details (optional)") {
-                            ForEach(Studio.criteria, id: \.self) { key in
-                                VStack(alignment: .leading) {
-                                    Text(key).font(.caption)
-                                    Picker(key, selection: Binding(get: { lab.judgements[key] ?? "" },
-                                        set: { value in lab.judgements[key] = value.isEmpty ? nil : value })) {
-                                        Text("Skip").tag("")
-                                        ForEach(["A", "Tie", "B"], id: \.self) { Text($0).tag($0) }
-                                    }.pickerStyle(.segmented)
-                                }
-                            }
-                        }
-                    }
-                    Text(lab.heard.count == 2 ? "Which sounds more natural?" : "Listen to both clips to vote.").font(.headline)
-                    HStack {
-                        ForEach(["A", "Tie", "B"], id: \.self) { item in
-                            Button { lab.choose(item) } label: {
-                                Text(item == "Tie" ? "Tie" : "Prefer \(item)").frame(maxWidth: .infinity, minHeight: 32)
-                            }.buttonStyle(.bordered)
-                        }
-                    }.disabled(lab.heard.count < 2 || lab.running)
-                }
+    }
+
+    @ViewBuilder private func blindPair(_ pair: BlindPair) -> some View {
+        FlexibleRow {
+            ForEach(["A", "B"], id: \.self) { side in
+                BlindControl(lab: lab, side: side)
             }
-            Button("New comparison", systemImage: "arrow.counterclockwise") {
-                lab.pair = nil; lab.vote = nil; lab.heard = []; lab.voteURL = nil
-            }.buttonStyle(.bordered).disabled(lab.running)
-        } else if lab.busy == "listen" { ProgressView("Matching loudness") }
+        }
+        Text(String(format: "Matched listening level  /  %.1f LUFS", pair.target))
+            .font(BB.mono(12)).foregroundStyle(BB.muted)
+        Panel {
+            if let vote = lab.vote {
+                Kicker("Vote saved")
+                Text(vote.preference == "Tie" ? "No preference" : "You preferred \(vote.preference)").font(BB.display(34))
+                ForEach(["A", "B"], id: \.self) { side in
+                    if let identity = lab.revealedTake(side) {
+                        LabRule()
+                        reveal(side, identity)
+                    }
+                }
+                if let url = lab.voteURL {
+                    ShareLink(item: url) { Label("Export vote", systemImage: "square.and.arrow.up") }
+                        .buttonStyle(.borderless)
+                }
+            } else {
+                let ready = lab.heard.count == 2
+                Kicker(ready ? "Your vote" : "Blind test   /   \(lab.heard.count) of 2 heard")
+                Text(ready ? "Which sounds more natural?" : "Listen to both clips in full to vote.")
+                    .font(BB.display(33))
+                if ready {
+                    DisclosureGroup("Rate the details (optional)") {
+                        ForEach(Studio.criteria, id: \.self) { key in
+                            VStack(alignment: .leading) {
+                                Text(key).font(BB.body(14))
+                                Picker(key, selection: Binding(get: { lab.judgements[key] ?? "" },
+                                    set: { value in lab.judgements[key] = value.isEmpty ? nil : value })) {
+                                    Text("Skip").tag("")
+                                    ForEach(["A", "Tie", "B"], id: \.self) { Text($0).tag($0) }
+                                }.pickerStyle(.segmented).labelsHidden()
+                            }.padding(.top, 8)
+                        }
+                    }
+                }
+                FlexibleRow(spacing: 8) {
+                    ForEach(["A", "Tie", "B"], id: \.self) { item in
+                        Button { lab.choose(item) } label: { Text(item) }
+                            .buttonStyle(MainButton(secondary: true))
+                            .accessibilityLabel(item == "Tie" ? "Tie" : "Prefer \(item)")
+                            .accessibilityIdentifier("compare.vote.\(item)")
+                    }
+                }.disabled(!ready || lab.running)
+            }
+        }
+        Button("New comparison", systemImage: "arrow.counterclockwise", action: lab.newComparison)
+            .buttonStyle(.borderless).disabled(lab.running).frame(minHeight: 44)
+    }
+
+    private func reveal(_ side: String, _ take: RevealedTake) -> some View {
+        let label = take.modelID.map { id in
+            if take.source == "Mac reference" {
+                return BrandCatalog.editions.first { $0.id == id }?.displayName ?? id
+            }
+            return BrandCatalog.label(id, hash: take.manifest)
+        }
+        return VStack(alignment: .leading, spacing: 7) {
+            Text("\(side)  ·  \(label ?? take.source)").font(BB.body(18, weight: .semibold))
+            Text(take.file).font(BB.mono(12)).textSelection(.enabled)
+            if let id = take.modelID { Text(take.source + "  ·  " + id).font(BB.body(14)) }
+            if let steps = take.steps { Text("\(steps) flow steps").font(BB.mono(12)) }
+            if let hash = take.manifest { Text(hash).font(BB.mono(12)).textSelection(.enabled) }
+        }
+    }
+}
+
+/// Side controls deliberately receive no file, duration, waveform or model fields.
+private struct BlindControl: View {
+    let lab: Studio
+    let side: String
+    var body: some View {
+        let active = lab.playing == side, heard = lab.heard.contains(side)
+        let title = active ? "Stop" : heard ? "Replay" : "Listen"
+        Button {
+            if active { lab.stop() } else { lab.play(side) }
+        } label: {
+            VStack(spacing: 13) {
+                Text(side).font(BB.display(56))
+                Image(systemName: active ? "stop.circle.fill" : "play.circle.fill")
+                    .font(.system(size: 45)).foregroundStyle(BB.highlight)
+                Label(title, systemImage: heard ? "checkmark" : "headphones").font(BB.body(15, weight: .medium))
+                ProgressView(value: active ? lab.comparisonProgress : heard ? 1 : 0)
+                    .tint(BB.highlight).frame(maxWidth: 175)
+            }.padding(20).frame(maxWidth: .infinity).foregroundStyle(BB.playerText)
+                .background(BB.player, in: RoundedRectangle(cornerRadius: 22))
+        }.buttonStyle(.plain).disabled(lab.running && !active)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(title) clip \(side)")
+            .accessibilityValue(heard ? "Heard" : "Not yet heard")
+            .accessibilityIdentifier("compare.play.\(side)")
     }
 }
 
 struct BenchmarkPage: View {
     @Bindable var lab: Studio
     @Binding var importModel: Bool
+    @State private var query = ""
+    private var history: [Report] {
+        lab.reports.filter { row in
+            let name = BrandCatalog.label(row.model, hash: row.manifestSha256)
+            return query.isEmpty || [name, row.model, row.device, row.suite.title, row.status, row.schedule ?? ""]
+                .joined(separator: " ").localizedCaseInsensitiveContains(query)
+        }
+    }
+
     var body: some View {
         Panel {
+            HStack(spacing: 10) {
+                BrandMark(width: 39, bench: true).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    Kicker("The Listening Bench")
+                    Text(lab.busy == "benchmark" ? "Testing locally" : "On-device test").font(BB.display(32))
+                }
+            }
             if lab.busy == "benchmark" {
-                HStack { Text(lab.model?.id ?? "Benchmark").font(.headline); Spacer(); ProgressView().controlSize(.small) }
+                Text(lab.model?.displayName ?? "Benchmark").font(BB.body(17, weight: .semibold))
                 ProgressView(value: lab.fraction)
-                Text(lab.status).font(.subheadline).monospacedDigit()
-                Button("Stop benchmark", role: .destructive) { lab.stop() }.buttonStyle(.bordered)
+                Text(lab.status).font(BB.mono(13))
+                Button("Stop benchmark", systemImage: "stop.fill", action: lab.stop)
+                    .buttonStyle(MainButton(stop: true)).accessibilityIdentifier("tests.stop")
             } else if lab.model == nil {
-                Text("Choose a model to test on this device.").font(.headline)
+                Text("Choose a model to test on this device.")
                 Button { importModel = true } label: { Label("Import model", systemImage: "folder.badge.plus") }
                     .buttonStyle(MainButton()).disabled(lab.running)
             } else {
-                Text("On-device test").font(.headline)
-                Picker("Suite", selection: $lab.suite) {
-                    ForEach([Suite.quick, .full, .soak, .profile], id: \.self) { Text($0.title).tag($0) }
-                }.pickerStyle(.menu)
-                SchedulePicker(lab: lab)
-                Text(lab.suite.details)
-                Button { lab.benchmark() } label: { Label("Run benchmark", systemImage: "play.fill") }
-                    .buttonStyle(MainButton()).disabled(lab.running)
-                Text("Immediate streaming is muted for this test. Keep the app in front and the audio route unchanged.")
-                    .font(.caption).foregroundStyle(.secondary)
+                Group {
+                    Picker("Suite", selection: $lab.suite) {
+                        // A genuine fresh-process request is run by the launch harness.
+                        ForEach([Suite.quick, .full, .soak, .profile], id: \.self) { Text($0.title).tag($0) }
+                    }.pickerStyle(.menu).accessibilityIdentifier("tests.suite")
+                    Text(lab.suite.details).font(BB.body(15)).foregroundStyle(BB.muted)
+                    SchedulePicker(lab: lab)
+                    Button { lab.benchmark() } label: { Label("Run benchmark", systemImage: "play.fill") }
+                        .buttonStyle(MainButton()).accessibilityIdentifier("tests.start")
+                    Text("Playback is muted. Keep the app in front and leave the audio route unchanged.")
+                        .font(BB.body(13)).foregroundStyle(BB.muted)
+                }.disabled(lab.running)
             }
         }
         if !lab.reports.isEmpty {
-            Text("Recent results").font(.title3.weight(.semibold)).padding(.top, 5)
-            ForEach(lab.reports) { report in ReportView(report: report) }
+            Kicker("Recent results  /  \(lab.reports.count)").padding(.top, 5)
+            SearchInput(label: "Search runs", query: $query)
+            if history.isEmpty { ContentUnavailableView.search(text: query) }
+            LazyVStack(spacing: 13) {
+                ForEach(history) { report in ReportView(report: report) }
+            }
         }
     }
 }
@@ -232,16 +223,19 @@ struct ReportView: View {
         Panel {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(report.model).font(.headline)
-                    Text("\(report.suite.title) · \(report.status.capitalized)").font(.caption).foregroundStyle(.secondary)
+                    Text(BrandCatalog.label(report.model, hash: report.manifestSha256)).font(BB.body(20, weight: .semibold))
+                    Text(Date(timeIntervalSince1970: report.started).formatted(date: .abbreviated, time: .shortened))
+                        .font(BB.mono(12)).foregroundStyle(BB.muted)
+                    Text("\(report.suite.title) · \(report.status == "running" ? "Interrupted" : report.status.capitalized)")
+                        .font(BB.body(14, weight: .medium)).foregroundStyle(report.status == "complete" ? BB.action : BB.warning)
                 }
                 Spacer()
-                ShareLink(item: report.url) { Image(systemName: "square.and.arrow.up").frame(width: 36, height: 36) }
+                ShareLink(item: report.url) { Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44) }
                     .buttonStyle(.borderless).accessibilityLabel("Export benchmark JSON")
             }
-            if let error = report.error { Text(error).font(.callout).foregroundStyle(.red) }
+            if let error = report.error { Text(error).font(.callout).foregroundStyle(BB.danger) }
             if !report.warm.isEmpty {
-                HStack {
+                FlexibleRow {
                     NumberTile(title: "Live onset p50", value: display(report.audible(0.5, mode: "live"), format: "%.0f ms"))
                     NumberTile(title: "Median RTF", value: display(report.p(0.5, \.rtf, mode: "live"), format: "%.2f"))
                     NumberTile(title: "Audio gaps", value: "\(report.underruns)")
@@ -261,11 +255,21 @@ struct ReportView: View {
             }
             DisclosureGroup("Measurement details") {
                 VStack(spacing: 12) {
+                    LabeledContent("Model ID", value: report.model)
+                    Text(report.manifestSha256).font(BB.mono(12)).textSelection(.enabled)
                     LabeledContent("Hardware", value: report.device)
+                    LabeledContent("Operating system", value: report.system)
+                    LabeledContent("Thermal state at start", value: report.startingThermal)
+                    LabeledContent("Low power mode", value: report.lowPowerMode ? "On" : "Off")
+                    LabeledContent("Fresh process", value: report.freshProcess ? "Yes" : "No")
+                    if let first = report.observations.first(where: { $0.phase == "first" })?.metrics {
+                        LabeledContent("First request PCM", value: display(first.firstPcmMs, format: "%.0f ms"))
+                        LabeledContent("First request onset", value: display(first.estimatedAudibleMs, format: "%.0f ms"))
+                    }
                     LabeledContent("Build", value: report.build ?? "Legacy")
                     LabeledContent("Schedule", value: report.schedule ?? "Legacy")
                     Text("Estimated onset includes audio setup and output latency, excluding model load. P95 requires 20 timed observations per mode.")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(BB.body(13)).foregroundStyle(BB.muted)
                     LabeledContent("Run", value: Date(timeIntervalSince1970: report.started).formatted(date: .abbreviated, time: .shortened))
                     LabeledContent("Load time", value: display(report.loadMs, format: "%.0f ms"))
                     LabeledContent("Process peak", value: display(report.peakBytes.map { Double($0) / 1e6 }, format: "%.1f MB"))
@@ -282,12 +286,19 @@ struct ReportView: View {
                             }
                         }
                     }
+                    if report.failures > 0 {
+                        ForEach(report.observations.indices, id: \.self) { i in
+                            if let failure = report.observations[i].failure {
+                                Text(report.observations[i].prompt + " · " + failure).foregroundStyle(BB.warning)
+                            }
+                        }
+                    }
                     if let stop = report.cancellation?["render_stop_ms"] {
                         LabeledContent("Render stop", value: display(stop, format: "%.1f ms"))
                     }
                     Text("A real-time factor below 1 means the model generated audio faster than playback. First audio is measured when PCM is ready.")
-                        .font(.caption).foregroundStyle(.secondary)
-                }.font(.callout).monospacedDigit().padding(.top, 10)
+                        .font(BB.body(13)).foregroundStyle(BB.muted)
+                }.font(BB.body(14)).monospacedDigit().padding(.top, 10)
             }
         }
     }

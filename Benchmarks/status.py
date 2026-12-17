@@ -25,7 +25,7 @@ def main():
             except BlockingIOError:active=True
         if not active:state='interrupted'
     if active:state='pausing' if (root/'logs/PAUSE').exists() else 'running'
-    print('Caramel Mobile   /   '+state.upper()+'   /   '+datetime.datetime.now().strftime('%d %b %Y, %H:%M'))
+    print('The Listening Bench   /   Bits & Breath   /   '+state.upper()+'   /   '+datetime.datetime.now().strftime('%d %b %Y, %H:%M'))
     print('Panel               Attempted    Scored')
     for split,(n,k) in groups.items():
         if n or split=='evaluation':print(f'{split:<20}{n:>7,}   {k:>7,}')

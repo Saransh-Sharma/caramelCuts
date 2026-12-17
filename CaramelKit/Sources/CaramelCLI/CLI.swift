@@ -14,6 +14,7 @@ private struct Options {
     var noise, out: URL?
     var early = false, narrate = false, script = false, profile = false
     static let usage = """
+    CaramelKit by Bits & Breath · Local speech with Caramel-2 by Cloudy
     CaramelCLI MODEL_DIRECTORY "Text to speak" [--out output.wav] [--voice female|male]
         [--tone normal|thinking|happy|excited|serious|shout] [--seed 697] [--steps 7]
         [--repeat 1] [--noise FILE.safetensors] [--early] [--narrate | --script] [--profile]

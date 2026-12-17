@@ -1,8 +1,10 @@
 """Regenerate the local, network-free listening and measurement report."""
-import sys,json,csv,datetime,statistics,os
+import argparse,json,csv,datetime,statistics
 if __package__:
+    from .bench_page import checked_bytes, media_path, render_dashboard, snapshot, write_text
     from .rank import pct95,positive,snake,TARGETS
 else:
+    from bench_page import checked_bytes, media_path, render_dashboard, snapshot, write_text
     from rank import pct95,positive,snake,TARGETS
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -41,9 +43,9 @@ def device_summary(info):
             out['onset_p95_ms']=pct95(audible) if len(audible)>=20 and len(audible)==len(g) else None
     return out
 
-def main():
+def live_dashboard():
     packages=read(HERE/'models.json',[])
-    data=dict(models=packages,runs={},samples=[],native=native_summary(),vocoders=read(HERE/'vocoders.json',[]),
+    data=dict(version=1,snapshot='Live study',models=packages,runs={},samples=[],native=native_summary(),vocoders=read(HERE/'vocoders.json',[]),
               timestamp=datetime.datetime.now().astimezone().strftime('%d %b %Y · %H:%M %Z'),devices={})
     rows=[]
     for device in ['iPhone','iPad']:
@@ -74,7 +76,7 @@ def main():
                 s=json.loads(line)
                 if split=='evaluation' and s['id'] not in ('evaluation_006','evaluation_022','evaluation_063','evaluation_086'):
                     continue
-                data['samples'].append({k:s.get(k) for k in ('model','id','voice','seed','text','transcript','wav','rtf','ttfa_ms','audio_s','cap_hit','lufs')})
+                data['samples'].append({k:s.get(k) for k in ('model','id','voice','seed','text','transcript','wav','rtf','ttfa_ms','audio_s','cap_hit','lufs','model_hash','wav_sha256','tone','steps','status','scorer','safety_cutoff')})
     swift=read(HERE/'native-speech.json',[])
     data['samples']+=swift
     narrative=read(HERE/'native-narration.json',[])
@@ -93,7 +95,79 @@ def main():
             first_run_edits=clip.get('n_edits'),first_run_utmos=clip.get('utmos'),first_run_cap_hit=clip.get('cap_hit')))
     write_csv(HERE/'native.csv',native_rows)
     write_csv(HERE/'comparison.csv',rows)
-    html=(HERE/'template.html').read_text().replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('</','<\\/'))
-    tmp=HERE/f'index-{os.getpid()}.partial';tmp.write_text(html);tmp.replace(HERE/'index.html')
-    print('Report:',len(packages),'packages,',len(rows),'summary rows')
-if __name__=='__main__':main()
+    # Preserve scientific exports above, even when only some clips are playable.
+    known = {r['wav_sha256']: r['bars'] for r in snapshot('dashboard')['samples']}
+    for row in data['samples']:
+        if not row.get('wav'):
+            continue
+        row.update(media=row['wav'], media_sha256=row['wav_sha256'])
+        if row['wav_sha256'] in known:
+            row['bars'] = known[row['wav_sha256']]
+        else:
+            row['bars'] = waveform(media_path(ROOT, row['wav']), row['wav_sha256'])
+    return data
+
+
+def waveform(path, expected):
+    """Real mono peaks over the whole recording. Never synthesize or rate audio."""
+    import io
+    import numpy as np
+    import soundfile as sf
+    samples, rate = sf.read(io.BytesIO(checked_bytes(path, expected)), dtype='float32')
+    if rate != 48000 or samples.ndim != 1 or not np.isfinite(samples).all() or len(samples) < 128:
+        raise ValueError(f'Unexpected audio in {path}')
+    peaks = np.abs(samples[:len(samples)//128*128]).reshape(128,-1).max(axis=1)
+    return np.rint(100*np.sqrt(peaks/max(float(peaks.max()),1.e-9))).astype(int).tolist()
+
+
+def _frozen(source_root, full):
+    data = snapshot('dashboard')
+    expected = {m['id']: m['sha256'] for m in data['models']}
+    playable = []
+    for row in data['samples']:
+        if full:
+            row.update(media=row['wav'], media_sha256=row['wav_sha256'])
+        elif not row.get('media'):
+            continue
+        if row['model_hash'] != expected[row['model']]:
+            raise ValueError(f"Mismatched model for {row['id']}")
+        checked_bytes(media_path(source_root, row['media']), row['media_sha256'])
+        playable.append(row)
+    if len(playable) != (407 if full else 103):
+        raise ValueError('Incomplete Build 5 listening collection')
+    data.update(samples=playable, edition='full' if full else 'curated')
+    return data
+
+
+def full_snapshot(source_root=ROOT):
+    """All 407 original WAVs, verified against the same frozen measurement rows."""
+    return _frozen(source_root, True)
+
+
+def curated_snapshot():
+    """The 103 redistributable pilot and Swift examples, available in a clean clone."""
+    return _frozen(ROOT, False)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--mode', choices=['auto','snapshot','full','live'], default='auto',
+                   help='Use the published snapshot outside an active local study.')
+    p.add_argument('--source-root', type=Path, default=ROOT, help='Original WAV root for --mode full')
+    p.add_argument('--output', type=Path, default=HERE/'index.html')
+    args = p.parse_args()
+    mode = args.mode
+    if mode == 'auto':
+        mode = 'live' if (ROOT/'Benchmarks/Mac/pilot/summary.json').is_file() else 'snapshot'
+    if mode == 'full':
+        data = full_snapshot(args.source_root)
+    elif mode == 'snapshot':
+        data = curated_snapshot()
+    else:
+        data = live_dashboard()
+    write_text(args.output, render_dashboard(data, portable=mode!='live'))
+    print(f"{args.output.name} · {mode} · {len(data['models'])} packages · {len(data['samples'])} takes")
+
+
+if __name__=='__main__':
+    main()

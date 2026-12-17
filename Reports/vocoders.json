@@ -1,0 +1,162 @@
+[
+  {
+    "vocoder": "f32",
+    "id": "dev_001__female__697",
+    "snr_db": 120.202,
+    "spec_mae_db": 0.0,
+    "high_band_mae_db": 0.0,
+    "boundary_error_max": 2.9802322387695312e-08,
+    "peak": 0.542579710483551,
+    "samples": 69120
+  },
+  {
+    "vocoder": "f32",
+    "id": "dev_001__male__697",
+    "snr_db": 116.339,
+    "spec_mae_db": 0.0,
+    "high_band_mae_db": 0.0,
+    "boundary_error_max": 1.4901161193847656e-07,
+    "peak": 0.8100634813308716,
+    "samples": 69120
+  },
+  {
+    "vocoder": "f32",
+    "id": "dev_013__female__697",
+    "snr_db": 121.842,
+    "spec_mae_db": 0.0,
+    "high_band_mae_db": 0.0,
+    "boundary_error_max": 3.259629011154175e-07,
+    "peak": 0.6450838446617126,
+    "samples": 414720
+  },
+  {
+    "vocoder": "f32",
+    "id": "dev_013__male__697",
+    "snr_db": 121.104,
+    "spec_mae_db": 0.0,
+    "high_band_mae_db": 0.0,
+    "boundary_error_max": 5.960464477539063e-08,
+    "peak": 0.7697202563285828,
+    "samples": 322560
+  },
+  {
+    "vocoder": "f16",
+    "id": "dev_001__female__697",
+    "snr_db": 64.114,
+    "spec_mae_db": 0.0053,
+    "high_band_mae_db": 0.0024,
+    "boundary_error_max": 1.1846423149108887e-05,
+    "peak": 0.5424557328224182,
+    "samples": 69120
+  },
+  {
+    "vocoder": "f16",
+    "id": "dev_001__male__697",
+    "snr_db": 62.066,
+    "spec_mae_db": 0.0072,
+    "high_band_mae_db": 0.005,
+    "boundary_error_max": 5.751848220825195e-06,
+    "peak": 0.8098657727241516,
+    "samples": 69120
+  },
+  {
+    "vocoder": "f16",
+    "id": "dev_013__female__697",
+    "snr_db": 66.5,
+    "spec_mae_db": 0.0042,
+    "high_band_mae_db": 0.0023,
+    "boundary_error_max": 3.752857446670532e-05,
+    "peak": 0.6449665427207947,
+    "samples": 414720
+  },
+  {
+    "vocoder": "f16",
+    "id": "dev_013__male__697",
+    "snr_db": 66.34,
+    "spec_mae_db": 0.0053,
+    "high_band_mae_db": 0.0033,
+    "boundary_error_max": 1.560896635055542e-05,
+    "peak": 0.7694220542907715,
+    "samples": 322560
+  },
+  {
+    "vocoder": "v8",
+    "id": "dev_001__female__697",
+    "snr_db": 39.868,
+    "spec_mae_db": 0.1157,
+    "high_band_mae_db": 0.0603,
+    "boundary_error_max": 0.00025757402181625366,
+    "peak": 0.5396791696548462,
+    "samples": 69120
+  },
+  {
+    "vocoder": "v8",
+    "id": "dev_001__male__697",
+    "snr_db": 35.207,
+    "spec_mae_db": 0.1859,
+    "high_band_mae_db": 0.1303,
+    "boundary_error_max": 0.000241108238697052,
+    "peak": 0.8060123920440674,
+    "samples": 69120
+  },
+  {
+    "vocoder": "v8",
+    "id": "dev_013__female__697",
+    "snr_db": 40.924,
+    "spec_mae_db": 0.0993,
+    "high_band_mae_db": 0.0557,
+    "boundary_error_max": 0.00045892316848039627,
+    "peak": 0.6426226496696472,
+    "samples": 414720
+  },
+  {
+    "vocoder": "v8",
+    "id": "dev_013__male__697",
+    "snr_db": 41.083,
+    "spec_mae_db": 0.1375,
+    "high_band_mae_db": 0.0855,
+    "boundary_error_max": 0.0002652108669281006,
+    "peak": 0.7677777409553528,
+    "samples": 322560
+  },
+  {
+    "vocoder": "v4",
+    "id": "dev_001__female__697",
+    "snr_db": 24.07,
+    "spec_mae_db": 0.6016,
+    "high_band_mae_db": 0.3377,
+    "boundary_error_max": 0.0011494543286971748,
+    "peak": 0.5403050780296326,
+    "samples": 69120
+  },
+  {
+    "vocoder": "v4",
+    "id": "dev_001__male__697",
+    "snr_db": 19.833,
+    "spec_mae_db": 0.9988,
+    "high_band_mae_db": 0.722,
+    "boundary_error_max": 0.0020932243205606937,
+    "peak": 0.7950459122657776,
+    "samples": 69120
+  },
+  {
+    "vocoder": "v4",
+    "id": "dev_013__female__697",
+    "snr_db": 25.128,
+    "spec_mae_db": 0.5671,
+    "high_band_mae_db": 0.3462,
+    "boundary_error_max": 0.011205347254872322,
+    "peak": 0.6396493315696716,
+    "samples": 414720
+  },
+  {
+    "vocoder": "v4",
+    "id": "dev_013__male__697",
+    "snr_db": 24.762,
+    "spec_mae_db": 0.7865,
+    "high_band_mae_db": 0.5244,
+    "boundary_error_max": 0.003834828734397888,
+    "peak": 0.7552604675292969,
+    "samples": 322560
+  }
+]

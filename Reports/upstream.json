@@ -1,0 +1,17 @@
+{
+  "stream": {
+    "audio_s": 2.24,
+    "wall_s": 1.3268992500379682,
+    "ttfa_ms": 208.41312501579523,
+    "peak_mlx_bytes": 2775938600
+  },
+  "default": {
+    "audio_s": 2.24,
+    "wall_s": 5.519148374907672,
+    "best_of": 4,
+    "ffmpeg": "ffmpeg version 9.0 Copyright (c) 2000-2026 the FFmpeg developers",
+    "peak_mlx_bytes": 2989131176
+  },
+  "matched_stream_snr_db": 121.50070190429688,
+  "text": "Honestly, you can make me say anything."
+}

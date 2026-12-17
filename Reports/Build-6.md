@@ -21,14 +21,20 @@ The [Build 6 player run](build-6-player.json) used the packaged Release executab
 
 | Script and playback | First PCM | Estimated audible | Generation |
 |---|---:|---:|---:|
-| Coffee break · Buffered | 110 ms | 1,284 ms | 990 ms |
-| Coffee break · Adaptive | 117 ms | 519 ms | 997 ms |
-| Coffee break · Immediate | 118 ms | 402 ms | 991 ms |
-| Narration · Female · Adaptive | 157 ms | 712 ms | 3,941 ms |
-| Narration · Male · Adaptive | 164 ms | 710 ms | 3,689 ms |
-| Wrong car · Adaptive | 124 ms | 684 ms | 10,765 ms |
+| Coffee break · Smooth | 130 ms | 1,382 ms | 1,063 ms |
+| Coffee break · Adaptive | 131 ms | 556 ms | 1,129 ms |
+| Coffee break · Immediate | 123 ms | 433 ms | 1,085 ms |
+| Narration · Female · Adaptive | 242 ms | 1,937 ms | 6,225 ms |
+| Narration · Male · Adaptive | 248 ms | 2,749 ms | 5,834 ms |
+| Wrong car · Adaptive | 182 ms | 992 ms | 22,042 ms |
 
-An earlier run under load stopped during the Immediate Coffee preview. The temporary library had already been removed, so the cause is unknown. The table shows the complete retry. Adaptive avoided these gaps in both narration previews on this Mac. Both Quick and Profile intentionally use raw playback. Each recorded a gap in all three narration observations, including the warm-up, as in Build 5. Build 6 gaps lasted 53–75 ms. Live observations had no gaps. A successful protocol check alone does not certify smooth playback.
+### Raw streaming stress tests
+
+The unprofiled Quick suite ran in a nominal thermal state. Its four Live requests played without gaps. Three narration requests including warm-up had five underruns in total. The worst request stalled for 149 ms in total. The [Build 5 Quick suite](player-smoke.json) had three underruns across the same narration requests.
+
+The thermal state changed from nominal to fair during the female Adaptive narration preview. The subsequent Profile suite, which also instruments the engine stages, recorded 51 raw underruns. Three of four Live requests had one each. All three narration requests had 16 each and lost 1.40–2.54 seconds per request to stalls. These observations include warm-up. Thermal state, system load and profiling overhead confound comparisons. The test shows why raw streaming is unsuitable as a playback default. It cannot isolate a change in model speed.
+
+An earlier run under load stopped during the Immediate Coffee preview. Its temporary library was removed before the cause could be identified. The complete retry and the final packaged build both passed. The table and binary digest refer to the final build.
 
 ## Matched Studio runs on Mac
 
